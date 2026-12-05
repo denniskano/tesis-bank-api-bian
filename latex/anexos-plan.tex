@@ -67,13 +67,13 @@ E1 es OpenAPI como estándar. E2, matching estructural. E3, similitud y ontolog�
 \chapter{Matriz de consistencia}
 \label{anexo:consistencia}
 
-La matriz del grupo tiene diez columnas. En el borrador anterior se había quedado en cuatro. Aquí va completa, en horizontal, con las cinco fases. La Fase 1 fija el diseño. El prototipo y las siete instancias entran. La corrida de todo el corpus contra los 258 dominios no entra.
+La matriz del grupo tiene diez columnas. En el borrador anterior se había quedado en cuatro. Aquí va completa, en horizontal, con las cinco fases. La Fase 1 fija el diseño. El procedimiento recorre cada archivo firmado contra los 242 dominios. T1 a T14 fijan el dominio de antemano. El banco emisor y el despliegue no entran.
 
 La situación real (TSB, los nueve bancos, los YAML públicos) no es una fila. La situación subyacente son las dos jerarquías, el contrato y el Service Domain.
 
 El problema tecnológico: no existe un método reproducible que cuantifique en qué medida un contrato OpenAPI bancario se alinea con un Service Domain BIAN y bajo qué tipologías se desalinea.
 
-El objetivo general: diseñar el modelo que calcula S, E, C y el AlignmentScore. Esta tesis entrega el modelo, el prototipo y el piloto de siete instancias. El objetivo de más arriba, el del sector, es que un equipo pueda leer esa coherencia antes del despliegue. No lo implementamos en un banco.
+El objetivo general: diseñar el modelo que calcula S, E, C y el AlignmentScore. Esta tesis entrega el modelo, el procedimiento y el score de cada archivo firmado del corpus. T1 a T14 fijan el dominio de antemano. El objetivo de más arriba, el del sector, es que un equipo pueda leer esa coherencia antes del despliegue. No lo implementamos en un banco.
 
 \begin{landscape}
 \scriptsize
@@ -105,7 +105,7 @@ No aplica &
 Si el diseño alcanza &
 Un modelo por componentes S, E y C deja un score repetible. &
 Etapas definidas, traza de la entrada a la salida, cortes de nivel escritos. &
-OpenAPI bancario contra Service Domains BIAN. El prototipo ejecuta el procedimiento. Fuera: el despliegue y la corrida 38$\times$258. Cortes 0,80 / 0,60 / 0,40, convención hasta que haya etiquetas. \\
+OpenAPI bancario contra Service Domains BIAN. El procedimiento puntúa cada archivo firmado contra los 242 dominios e informa el de mayor E. Fuera: el despliegue y el YAML de un banco emisor. Cortes 0,80 / 0,60 / 0,40, convención de diseño. \\
 2. OE1 &
 El contrato y el dominio no se comparan directo: uno es REST y el otro es negocio (P1, P2). &
 Pasar los dos a una tabla común. &
@@ -115,17 +115,17 @@ Elegida: tabla (operación, ruta, verbo, esquema, texto). Descartados: grafo y R
 Completitud de la extracción &
 Esa tabla habilita S, E y C. &
 Elementos extraídos frente a los declarados en el YAML. Integridad de la ruta, el verbo y el texto. &
-38 YAML de Open Finance Brasil y 258 dominios BIAN v14. El parser firma 296/296. El score no es ese producto. Es I1 a I6. I1 e I2 comparten el YAML de accounts. I3a e I3b comparten opendata-accounts. \\
+Firma 64 de 70 archivos el 5 de diciembre de 2026: 61 de 67 en las carpetas, más tres dominios que T1 a T14 fijan. El score del procedimiento es el dominio de mayor E. T1 a T14 fijan el dominio y comparten archivo en varias filas. \\
 3. OE2, P1 &
 No se conocen las correspondencias de jerarquía entre el contrato y el Service Domain. &
 Calcular E. &
 Pares estructurales y E en $[0,1]$. &
 Matching &
-Greedy uno a uno. Entra si el Jaccard del nombre llega a 0,40, o el último tramo de la ruta toca el recurso, o el verbo es el mismo y el Jaccard llega a 0,25. $e_{\mathrm{pair}} = 0{,}40$ nombre $+ 0{,}25$ ruta $+ 0{,}20$ verbo $+ 0{,}15$ profundidad. El verbo suma 1 si es idéntico y 0,5 si los dos son de lectura o los dos de escritura. Sin par, la operación vale 0. &
+Asignación en bloque. Entra si el Jaccard del recurso llega a 0,40, o el último tramo de la ruta es la cabeza del dominio, o el verbo es el mismo, el Jaccard llega a 0,25 y la cabeza coincide. $e_{\mathrm{pair}} = 0{,}25$ recurso $+ 0{,}10$ acción $+ 0{,}20$ ruta $+ 0{,}15$ verbo $+ 0{,}15$ profundidad $+ 0{,}15$ esquema. El verbo suma 1 si es idéntico y 0,5 si caen en la misma familia. Sin par, la operación vale 0. &
 E &
 El schema matching deja un E de la correspondencia REST--dominio. &
-Media de $e_{\mathrm{pair}}$ sobre las operaciones del contrato. La que no tiene par entra como 0. Número de pares del greedy. &
-Los mismos archivos de la fase 2. Esos pares quedan congelados para S. I6 es el control negativo: enrollments no comparte recurso con Payment Order Initiation. \\
+Media de $e_{\mathrm{pair}}$ sobre las operaciones del contrato. La que no tiene par entra como 0. Número de pares de la asignación. &
+Los mismos archivos de la fase 2. Esos pares quedan congelados para S. T3, T5, T12 y T14 no abren PaymentOrderInitiation: la ruta termina en \texttt{payment}. \\
 4. OE3, P2 &
 No se sabe el parecido entre los términos del dominio y los nombres del contrato. &
 Calcular S. &
@@ -135,17 +135,17 @@ Sobre los pares que congeló E. v0: (Jaccard + coseno TF-IDF) / 2. v1: coseno de
 S &
 S separa un concepto alineado de uno que no lo está. &
 S v0 y S v1, cada uno en $[0,1]$. Los cortes de coseno 0,45 / 0,55 / 0,65 no recortan el S oficial. &
-Los mismos pares de la fase 3. OFB en portugués, BIAN en inglés. Sin ajuste y sin GPU obligatoria. \\
+Los mismos pares de la fase 3. Sin ajuste y sin GPU obligatoria. \\
 5. OE4, P4 &
 No hay un indicador que junte S, E y la cobertura, ni una escala para leerlo. P3, las tipologías, se lee en los pares. No es un quinto score. &
-Calcular C, el AlignmentScore y el nivel. La sensibilidad de los pesos ya está. Precision, recall, F1 y kappa esperan etiquetas. &
-C, el score, el nivel (Alta $\geq 0{,}80$, Media 0,60--0,79, Baja 0,40--0,59, Nula menor que 0,40). F1 y kappa cuando el etiquetado cierre. &
+Calcular C, el AlignmentScore y el nivel. La sensibilidad de los pesos ya está. Hay dos F1 y un kappa. El F1 único espera al asesor. &
+C, el score, el nivel (Alta $\geq 0{,}80$, Media 0,60--0,79, Baja 0,40--0,59, Nula menor que 0,40). Dos F1 y kappa 0,51. El F1 único sigue abierto. &
 Pesos $\alpha$, $\beta$, $\gamma$ &
 Oficial: los tres valen $1/3$. Sensibilidad: $(0{,}50,\ 0{,}30,\ 0{,}20)$ y $(0{,}20,\ 0{,}50,\ 0{,}30)$. &
 AlignmentScore &
 La media de S, E y C se puede clasificar por nivel. &
-C es tags CR/BQ con par sobre tags del dominio. Score $(S+E+C)/3$. Un verdadero positivo es un par del greedy que confirmamos. Un falso positivo, un par que rechazamos. Un falso negativo, un par nuestro que el greedy no armó. &
-Los pesos oficiales son los del número que se reporta. Etiquetamos por recurso de negocio, no por el verbo. El asesor adjudica el desacuerdo. Sigue por designar. I6 en cero no es nuestra etiqueta. \\
+C es tags CR/BQ con par sobre tags del dominio. Score $(S+E+C)/3$. En M1, un acierto es una fila asignada marcada coincide. Un falso positivo es una fila asignada marcada no coincide. Un falso negativo es una fila no asignada marcada coincide. &
+Los pesos oficiales son los del número que se reporta. Etiquetamos por recurso de negocio, no por el verbo. El asesor adjudica el desacuerdo. Sigue por designar. \\
 \end{longtable}
 \end{landscape}
 
@@ -168,9 +168,9 @@ Los pesos oficiales son los del número que se reporta. Etiquetamos por recurso 
     P2 & Parecido de significado, lo responde OE3 & \S 1.3 \\
     P3 & Tipologías. Se leen en los pares. No hay un cuarto score & \S 1.3 \\
     P4 & El indicador por instancia & \S 1.4 y fase 5 \\
-    Prototipo & Parser, greedy y MiniLM, sobre I1--I6 & Capítulo III \\
-    Muestra & Siete instancias. Fuera: 38$\times$258 y el banco emisor & \S 1.8 y capítulo III \\
-    Etiquetas & Kappa, precision, recall y F1. Sin número todavía & \S 1.5 \\
+    Prototipo & Parser, asignación en bloque y MiniLM. Cada archivo firmado contra los 242 dominios & Capítulo III \\
+    Muestra & Las carpetas de \path{config/process.yml}. T1 a T14 fijan el dominio. Fuera: el banco emisor & \S 1.8 y capítulo III \\
+    Etiquetas & Dos F1 (0,8000 y 0,8485) y kappa 0,51. Sin F1 único & \S 1.5 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -194,20 +194,20 @@ Ratio & Definición & Escala & Cálculo & Control \\
 \endfoot
 \bottomrule
 \endlastfoot
-E & Correspondencia estructural & $[0,1]$ & Media de $e_{\mathrm{pair}}$ sobre todas las operaciones del contrato. Sin par, entra 0 & Pesos 0,40 / 0,25 / 0,20 / 0,15 \\
+E & Correspondencia estructural & $[0,1]$ & Media de $e_{\mathrm{pair}}$ sobre todas las operaciones del contrato. Sin par, entra 0 & Pesos 0,25 / 0,10 / 0,20 / 0,15 / 0,15 / 0,15 \\
 S & Parecido de los textos emparejados & $[0,1]$ & v0: media de Jaccard y coseno TF-IDF. v1: coseno MiniLM. Solo los pares & Mismos pares. Sin fine-tuning \\
 C & Tags CR/BQ del dominio con al menos un par & $[0,1]$ & Tags con par / tags del dominio & No se copian tags al YAML de origen \\
 AlignmentScore & Indicador de la instancia & $[0,1]$ & $(S+E+C)/3$ & Los tres pesos suman 1 \\
-Nivel & Lectura del score & 4 clases & 0,80 / 0,60 / 0,40 & Convención, hasta que haya F1 \\
-Extracción & Completitud del parser & ratio & Extraídos / declarados en el YAML & Firma 296/296 en el piloto \\
+Nivel & Lectura del score & 4 clases & 0,80 / 0,60 / 0,40 & Convención de diseño. M1 no la movió \\
+Extracción & Completitud del parser & ratio & Extraídos / declarados en el archivo & Firma 64/70, 5 de diciembre de 2026 \\
 \end{longtable}
 
-Los factores ya elegidos: tabla (no grafo ni RDF); greedy uno a uno; Jaccard con TF-IDF y MiniLM; pesos iguales en el número oficial, y dos juegos de sensibilidad que no lo reemplazan.
+Los factores de la tabla son los de T1 a T14, corrida del 5 de diciembre: tabla (no grafo ni RDF); asignación en bloque; Jaccard con TF-IDF y MiniLM; pesos iguales en el número oficial, y dos juegos de sensibilidad que no lo reemplazan.
 
 \chapter{Diseño factorial}
 \label{anexo:factorial}
 
-El diseño factorial completo no aplica. El producto es el procedimiento y los scores, no un experimento que cruce todas las alternativas. Los factores ya tienen una configuración (anexo anterior). Lo que sí entra es la sensibilidad de los tres pesos y, cuando haya etiquetas, el F1 del emparejamiento.
+El diseño factorial completo no aplica. El producto es el procedimiento y los scores, no un experimento que cruce todas las alternativas. Los factores ya tienen una configuración (anexo anterior). Lo que sí entra es la sensibilidad de los tres pesos. El F1 de M1 es el de cada especialista. No es un F1 único del emparejamiento.
 
 \chapter{Administración del trabajo}
 \label{anexo:admin}
@@ -224,11 +224,11 @@ El plazo de los datos generales es septiembre 2026 a enero 2027. El asesor sigue
     Fase & Actividad & Cuándo & Quién \\
     \midrule
     0 & Bibliografía, cadenas de búsqueda y brecha & Sep 2026 & Alex \\
-    0 & YAML del piloto y parser de los 296 contratos & Sep--oct 2026 & Jack \\
+    0 & Corpus público y referencia BIAN v14 & 2 dic 2026 & Jack \\
     1 & Planteamiento, objeto, justificación y clasificación & Sep--oct 2026 & Alex \\
-    2 & Matching v0 de I1--I6 (E, S léxico, C) & Oct--nov 2026 & Jack \\
-    3 & S con MiniLM sobre los pares congelados & Nov 2026 & Jack \\
-    3 & Lectura de I1--I6, control I6 y figuras & Nov 2026 & Alex \\
+    2 & Protocolo 2 sobre T1 a T14 (E, S, C) & 5 dic 2026 & Jack \\
+    3 & Cada archivo del corpus contra 242 dominios & 5 dic 2026 & Jack \\
+    3 & Lectura del dominio informado y de las tipologías & Dic 2026 & Alex \\
     4 & Etiquetado independiente, por recurso de negocio & Dic 2026 & Ambos \\
     5 & Rúbrica, sensibilidad de pesos y F1 & Dic 2026--ene 2027 & Ambos \\
     6 & Cierre del borrador y revisión con el asesor & Ene 2027 & Ambos \\
@@ -236,8 +236,8 @@ El plazo de los datos generales es septiembre 2026 a enero 2027. El asesor sigue
   \end{tabular}
 \end{table}
 
-El presupuesto de licencias y de despliegue es cero soles: \LaTeX{}, Python, Zotero y Git. El acceso a IEEE y ACM sale de la matrícula. La impresión, si hace falta, no pasa de 30 soles y la pagan los dos. No hay financiamiento externo. El piloto corre en los equipos de los dos.
+El presupuesto de licencias y de despliegue es cero soles: \LaTeX{}, Python, Zotero y Git. El acceso a IEEE y ACM sale de la matrícula. La impresión, si hace falta, no pasa de 30 soles y la pagan los dos. No hay financiamiento externo. La corrida está en los equipos de los dos. No calculamos VAN, TIR, ROI ni costo evitado.
 
 Alex lleva los capítulos I y II, la cadena de búsqueda, la brecha y la lectura de los niveles. Jack lleva el prototipo, los capítulos III y IV, y los anexos de operación. El corpus público, las figuras y el etiquetado son de los dos. Cada uno revisa el bloque del otro antes de cerrar el borrador.
 
-El riesgo que ya vimos, y que el cronograma deja abierto, es el etiquetado: sin asesor no hay quien adjudique el desacuerdo, y sin ese cierre no hay kappa ni F1.
+El etiquetado externo ya está: dos F1 y un kappa de 0,51. El riesgo que el cronograma deja abierto es la adjudicación. Sin asesor no hay quien resuelva las 14 filas, y sin ese cierre no hay F1 único.

@@ -1,0 +1,52 @@
+# What the thesis runs. The score numbers are in config/protocol.yml.
+# Each sample row is one whole contract against one Service Domain.
+
+protocol: config/protocol.yml
+
+bian:
+  folder: "bian/release14.0.0/semantic-apis/oas3 /yamls"
+  pin: corpus/bian-pin.json
+
+output: resultados
+
+signature:
+  folders:
+    - reino-unido
+    - berlin-group-xs2a
+    - berlin-group-openfinance
+    - francia-stet
+    - polonia-polishapi
+    - chequia-cobs
+    - australia-cdr
+    - nueva-zelanda
+    - barein
+    - emiratos-nebras
+    - india-rebit
+    - eslovaquia-vub
+    - mexico-cnbv
+
+sample:
+  - {id: T1, contract: reino-unido/account-info-openapi.yaml, domain: SavingsAccount.yaml}
+  - {id: T2, contract: reino-unido/account-info-openapi.yaml, domain: CurrentAccount.yaml}
+  - {id: T3, contract: reino-unido/payment-initiation-openapi.yaml, domain: PaymentOrderInitiation.yaml}
+  - {id: T4, contract: berlin-group-xs2a/core/psd2-api_v1.3.16-2025-11-27.openapi.yaml, domain: SavingsAccount.yaml}
+  - {id: T5, contract: berlin-group-xs2a/core/psd2-api_v1.3.16-2025-11-27.openapi.yaml, domain: PaymentOrderInitiation.yaml}
+  - {id: T6, contract: berlin-group-openfinance/core/BG_oFA_AIS_v2.4.1_20260713.openapi.yaml, domain: SavingsAccount.yaml}
+  - {id: T7, contract: berlin-group-openfinance/core/BG_oFA_AIS_v2.4.1_20260713.openapi.yaml, domain: CurrentAccount.yaml}
+  - {id: T8, contract: berlin-group-openfinance/core/BG_oFA_PIS_v2.4.1_20260713.openapi.yaml, domain: PaymentOrderInitiation.yaml}
+  - {id: T9, contract: francia-stet/stetpsd2api-1.6.3.2.final-oas3.json, domain: SavingsAccount.yaml}
+  - {id: T10, contract: francia-stet/stetpsd2api-1.6.3.2.final-oas3.json, domain: PaymentOrderInitiation.yaml}
+  - {id: T11, contract: chequia-cobs/COBS_RuleBook_AISP_PISP_V09.0.0.0.yaml, domain: SavingsAccount.yaml}
+  - {id: T12, contract: chequia-cobs/COBS_RuleBook_AISP_PISP_V09.0.0.0.yaml, domain: PaymentOrderInitiation.yaml}
+  - {id: T13, contract: australia-cdr/cds_banking.json, domain: SavingsAccount.yaml}
+  - {id: T14, contract: australia-cdr/cds_banking.json, domain: PaymentOrderInitiation.yaml}
+
+evaluation:
+  order:
+    - {field: E, direction: desc}
+    - {field: AlignmentScore, direction: desc}
+    - {field: n_pairs, direction: desc}
+    - {field: bian, direction: asc}
+  tie: [E, AlignmentScore]
+  top: 5
+  extensions: [".yaml", ".yml", ".json"]

@@ -1,0 +1,343 @@
+{
+  "muestra": "M1",
+  "protocolo": "2",
+  "fecha": "2026-12-05T04:23:09Z",
+  "junior": {
+    "nombre": "Junior Sanchez Encalada",
+    "archivo": "etiquetado/muestra-especialista-done.xlsx",
+    "fecha_tapa": "04/12/2026",
+    "coincide": 19,
+    "no_coincide": 53,
+    "no_puedo_decirlo": 1,
+    "TP": 14,
+    "FP": 2,
+    "FN": 5,
+    "TN": 51,
+    "fuera_de_F1": 1,
+    "precision": 0.875,
+    "recall": 0.7368,
+    "F1": 0.8
+  },
+  "daniel": {
+    "nombre": "Daniel Olano Burga",
+    "archivo": "etiquetado/muestra-especialista-Daniel.xlsx",
+    "fecha_tapa": "04/12/2026",
+    "coincide": 17,
+    "no_coincide": 55,
+    "no_puedo_decirlo": 1,
+    "TP": 14,
+    "FP": 2,
+    "FN": 3,
+    "TN": 53,
+    "fuera_de_F1": 1,
+    "precision": 0.875,
+    "recall": 0.8235,
+    "F1": 0.8485
+  },
+  "filas": 73,
+  "acuerdo": 59,
+  "po": 0.8082,
+  "pe": 0.6078,
+  "kappa": 0.511,
+  "desacuerdos": 14,
+  "F1_unico": null,
+  "motivo_F1_unico": "Las 14 filas en desacuerdo las resuelve el asesor. Hasta entonces el resultado son los dos F1 y el kappa.",
+  "definicion": "La unidad es la fila de M1. TP: el protocolo asignó el par y el especialista marcó coincide. FP: el protocolo asignó y marcó no coincide. FN: marcó coincide y el protocolo no asignó. no puedo decirlo queda fuera del F1. TN no entra. Kappa de Cohen con tres categorías: coincide, no coincide, no puedo decirlo.",
+  "hoja_asesor": "etiquetado/desacuerdos-m1.xlsx",
+  "detalle_desacuerdos": [
+    {
+      "id_fila": "M1-004",
+      "grupo": "C02",
+      "estandar": "Reino Unido · cuentas",
+      "method": "GET",
+      "path": "/accounts",
+      "dominio": "VirtualAccount.yaml",
+      "bian_operation_id": "Retrieve",
+      "protocolo_asigno": true,
+      "junior": {
+        "veredicto": "no coincide",
+        "confianza": "media",
+        "comentario": "Una cuenta virtual es un tipo particular de cuenta, y el listado del banco trae cuentas de cualquier tipo."
+      },
+      "daniel": {
+        "veredicto": "coincide",
+        "confianza": "alta",
+        "comentario": "La API del banco es genérica para cuentas y BIAN la especializa en cuenta virtual."
+      },
+      "decision_asesor": null
+    },
+    {
+      "id_fila": "M1-034",
+      "grupo": "C09",
+      "estandar": "Reino Unido · cuentas",
+      "method": "GET",
+      "path": "/accounts/{AccountId}/product",
+      "dominio": "CurrentAccount.yaml",
+      "bian_operation_id": "Retrieve",
+      "protocolo_asigno": false,
+      "junior": {
+        "veredicto": "no puedo decirlo",
+        "confianza": "baja",
+        "comentario": "El producto de la cuenta podría ser un atributo del detalle de la cuenta corriente y el texto no alcanza para decidirlo."
+      },
+      "daniel": {
+        "veredicto": "no coincide",
+        "confianza": "alta",
+        "comentario": ""
+      },
+      "decision_asesor": null
+    },
+    {
+      "id_fila": "M1-036",
+      "grupo": "C10",
+      "estandar": "Reino Unido · cuentas",
+      "method": "GET",
+      "path": "/accounts/{AccountId}/statements",
+      "dominio": "SavingsAccount.yaml",
+      "bian_operation_id": "Retrieve",
+      "protocolo_asigno": false,
+      "junior": {
+        "veredicto": "coincide",
+        "confianza": "alta",
+        "comentario": ""
+      },
+      "daniel": {
+        "veredicto": "no coincide",
+        "confianza": "alta",
+        "comentario": ""
+      },
+      "decision_asesor": null
+    },
+    {
+      "id_fila": "M1-042",
+      "grupo": "P02",
+      "estandar": "Reino Unido · pagos",
+      "method": "POST",
+      "path": "/domestic-payments",
+      "dominio": "PaymentOrderInitiation.yaml",
+      "bian_operation_id": "Initiate",
+      "protocolo_asigno": false,
+      "junior": {
+        "veredicto": "no coincide",
+        "confianza": "alta",
+        "comentario": ""
+      },
+      "daniel": {
+        "veredicto": "coincide",
+        "confianza": "alta",
+        "comentario": "Ambas inician una operación de pago doméstico, aunque el contrato de UK especifica un pago ya aprobado por el PSU."
+      },
+      "decision_asesor": null
+    },
+    {
+      "id_fila": "M1-045",
+      "grupo": "P03",
+      "estandar": "Reino Unido · pagos",
+      "method": "GET",
+      "path": "/domestic-payments/{DomesticPaymentId}",
+      "dominio": "PaymentOrderInitiation.yaml",
+      "bian_operation_id": "Retrieve",
+      "protocolo_asigno": false,
+      "junior": {
+        "veredicto": "coincide",
+        "confianza": "alta",
+        "comentario": ""
+      },
+      "daniel": {
+        "veredicto": "no coincide",
+        "confianza": "alta",
+        "comentario": ""
+      },
+      "decision_asesor": null
+    },
+    {
+      "id_fila": "M1-047",
+      "grupo": "P04",
+      "estandar": "Reino Unido · pagos",
+      "method": "POST",
+      "path": "/domestic-standing-orders",
+      "dominio": "StandingOrder.yaml",
+      "bian_operation_id": "InitiateStandingOrderPayment",
+      "protocolo_asigno": true,
+      "junior": {
+        "veredicto": "coincide",
+        "confianza": "alta",
+        "comentario": ""
+      },
+      "daniel": {
+        "veredicto": "no coincide",
+        "confianza": "media",
+        "comentario": "El banco registra la orden permanente aprobada por el cliente, mientras el BQ de BIAN instancia un pago individual dentro de una facilidad existente."
+      },
+      "decision_asesor": null
+    },
+    {
+      "id_fila": "M1-048",
+      "grupo": "P04",
+      "estandar": "Reino Unido · pagos",
+      "method": "POST",
+      "path": "/domestic-standing-orders",
+      "dominio": "StandingOrder.yaml",
+      "bian_operation_id": "Initiate",
+      "protocolo_asigno": false,
+      "junior": {
+        "veredicto": "no coincide",
+        "confianza": "alta",
+        "comentario": ""
+      },
+      "daniel": {
+        "veredicto": "coincide",
+        "confianza": "alta",
+        "comentario": "Ambas corresponden a la creación de una orden permanente, aunque el banco especifica una orden doméstica ya aprobada."
+      },
+      "decision_asesor": null
+    },
+    {
+      "id_fila": "M1-051",
+      "grupo": "P05",
+      "estandar": "Reino Unido · pagos",
+      "method": "GET",
+      "path": "/domestic-standing-orders/{DomesticStandingOrderId}",
+      "dominio": "StandingOrder.yaml",
+      "bian_operation_id": "Control",
+      "protocolo_asigno": true,
+      "junior": {
+        "veredicto": "coincide",
+        "confianza": "alta",
+        "comentario": ""
+      },
+      "daniel": {
+        "veredicto": "no coincide",
+        "confianza": "alta",
+        "comentario": "La API consulta el estado de una orden permanente (GET), mientras Control en BIAN gobierna el procesamiento operativo de la facilidad (PUT)."
+      },
+      "decision_asesor": null
+    },
+    {
+      "id_fila": "M1-052",
+      "grupo": "P05",
+      "estandar": "Reino Unido · pagos",
+      "method": "GET",
+      "path": "/domestic-standing-orders/{DomesticStandingOrderId}",
+      "dominio": "StandingOrder.yaml",
+      "bian_operation_id": "Retrieve",
+      "protocolo_asigno": false,
+      "junior": {
+        "veredicto": "no coincide",
+        "confianza": "alta",
+        "comentario": ""
+      },
+      "daniel": {
+        "veredicto": "coincide",
+        "confianza": "alta",
+        "comentario": "Ambas consultan una orden permanente, aunque el banco se centra en el estado de su ejecución y BIAN en la facilidad general."
+      },
+      "decision_asesor": null
+    },
+    {
+      "id_fila": "M1-068",
+      "grupo": "O2P01",
+      "estandar": "STET",
+      "method": "POST",
+      "path": "/payment-requests",
+      "dominio": "PaymentOrderInitiation.yaml",
+      "bian_operation_id": "Initiate",
+      "protocolo_asigno": false,
+      "junior": {
+        "veredicto": "coincide",
+        "confianza": "media",
+        "comentario": "STET cubre pago, transferencia y orden permanente, y PaymentOrderInitiation cubre el pago pero no todas esas variantes."
+      },
+      "daniel": {
+        "veredicto": "no coincide",
+        "confianza": "alta",
+        "comentario": ""
+      },
+      "decision_asesor": null
+    },
+    {
+      "id_fila": "M1-070",
+      "grupo": "O3P01",
+      "estandar": "Chequia COBS",
+      "method": "POST",
+      "path": "/my/payments",
+      "dominio": "PaymentOrderInitiation.yaml",
+      "bian_operation_id": "Initiate",
+      "protocolo_asigno": false,
+      "junior": {
+        "veredicto": "coincide",
+        "confianza": "baja",
+        "comentario": "La descripción dice solo nuevo pago y no precisa de qué tipo de pago se trata."
+      },
+      "daniel": {
+        "veredicto": "no coincide",
+        "confianza": "alta",
+        "comentario": ""
+      },
+      "decision_asesor": null
+    },
+    {
+      "id_fila": "M1-071",
+      "grupo": "O4C01",
+      "estandar": "Australia CDR",
+      "method": "GET",
+      "path": "/banking/accounts",
+      "dominio": "SavingsAccount.yaml",
+      "bian_operation_id": "RetrieveDeposit",
+      "protocolo_asigno": true,
+      "junior": {
+        "veredicto": "no coincide",
+        "confianza": "alta",
+        "comentario": ""
+      },
+      "daniel": {
+        "veredicto": "coincide",
+        "confianza": "alta",
+        "comentario": "La API lista cuentas bancarias genéricas y BIAN se asocia al dominio de cuenta de ahorros."
+      },
+      "decision_asesor": null
+    },
+    {
+      "id_fila": "M1-072",
+      "grupo": "O4C01",
+      "estandar": "Australia CDR",
+      "method": "GET",
+      "path": "/banking/accounts",
+      "dominio": "SavingsAccount.yaml",
+      "bian_operation_id": "Retrieve",
+      "protocolo_asigno": false,
+      "junior": {
+        "veredicto": "coincide",
+        "confianza": "media",
+        "comentario": "El listado australiano abarca cuentas de cualquier tipo y la operación de BIAN cubre solo ahorro."
+      },
+      "daniel": {
+        "veredicto": "no coincide",
+        "confianza": "alta",
+        "comentario": ""
+      },
+      "decision_asesor": null
+    },
+    {
+      "id_fila": "M1-073",
+      "grupo": "O4P01",
+      "estandar": "Australia CDR",
+      "method": "POST",
+      "path": "/banking/payments/scheduled",
+      "dominio": "PaymentOrderInitiation.yaml",
+      "bian_operation_id": "Initiate",
+      "protocolo_asigno": false,
+      "junior": {
+        "veredicto": "no coincide",
+        "confianza": "alta",
+        "comentario": ""
+      },
+      "daniel": {
+        "veredicto": "no puedo decirlo",
+        "confianza": "baja",
+        "comentario": "El endpoint declara POST /banking/payments/scheduled pero su descripción indica consulta de pagos programados."
+      },
+      "decision_asesor": null
+    }
+  ]
+}

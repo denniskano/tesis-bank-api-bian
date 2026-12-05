@@ -1,0 +1,39 @@
+{
+  "id": "T5",
+  "contrato": "berlin-group-xs2a/core/psd2-api_v1.3.16-2025-11-27.openapi.yaml",
+  "bian": "PaymentOrderInitiation.yaml",
+  "corrida": true,
+  "S_lexico": 0.0989,
+  "E": 0.0474,
+  "C": 0.75,
+  "AlignmentScore_v0": 0.2988,
+  "nivel_v0": "Nula",
+  "n_operaciones_contrato": 45,
+  "n_operaciones_bian": 7,
+  "n_pares": 5,
+  "tags_bian": 4,
+  "tags_cubiertos": 3,
+  "sensibilidad_pesos": [
+    {
+      "pesos": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "score": 0.2137,
+      "nivel": "Nula"
+    },
+    {
+      "pesos": [
+        0.2,
+        0.5,
+        0.3
+      ],
+      "score": 0.2685,
+      "nivel": "Nula"
+    }
+  ],
+  "etiquetado": false,
+  "F1": null,
+  "kappa": null
+}

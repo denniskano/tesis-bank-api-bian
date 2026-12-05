@@ -1,0 +1,2844 @@
+openapi: 3.0.1
+info:
+  contact:
+    email: info@berlin-group.org
+    name: The Berlin Group - A European Standards Initiative
+    url: https://www.berlin-group.org/
+  license:
+    name: Creative Commons Attribution 4.0 International Public License
+    url: https://creativecommons.org/licenses/by/4.0/
+  title: Digital Cheques
+  version: 1.0.0
+  description: This document contains a lean specification of the services, skipping
+    standard parameters defined in the openFinance framework.
+  x-references: {}
+externalDocs:
+  description: openFinance API Framework - Implementation Guidelines for Extended
+    Services
+  url: https://www.berlin-group.org/openfinance-downloads
+tags:
+  - name: Digital Cheques Services
+    description: |
+      Services that allow to manage digital cheques by Cheque Debtors and for the inter-PSP communication.
+
+      In a future step, this API might be extended to the use cases of a Cheque Holder
+paths:
+  /cheques:
+    post:
+      summary: Create a new cheque
+      description: |-
+        Initiates the creation of a new cheque resource by the Cheque Debtor. This action needs to be authorised by an SCA of the Cheque Debtor.
+
+        The request may contain a callback URI in the request to allow the ASPSP to push a Resource Status Notification as defined in [@oFA-PFSM-2.4.1] when the acceptance/rejection response from the Cheque Creditor arrived. The Issuer ASPSP may or may not support this push notification.
+        In any case, the API client can query the current status of the cheque object at any time using the chequeResourceId provided in the response body.
+      tags:
+        - Digital Cheques Services
+      parameters:
+        - $ref: '#/components/parameters/HEADER_ClientNotificationURI'
+        - $ref: '#/components/parameters/HEADER_ClientNotificationContentPreferred'
+        - $ref: '#/components/parameters/HEADER_xRequestId'
+        - $ref: '#/components/parameters/HEADER_bodyEncProfile'
+        - $ref: '#/components/parameters/HEADER_bodyEncList'
+        - $ref: '#/components/parameters/HEADER_digest'
+        - $ref: '#/components/parameters/HEADER_xJwsSignature'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - debtor
+                - debtorAccount
+                - creditor
+                - creditorAccount
+                - creditorAgent
+                - instructedAmount
+                - maximumTradableNumber
+              properties:
+                debtor:
+                  allOf:
+                    - $ref: '#/components/schemas/extendedPartyDescription'
+                  required:
+                    - name
+                  description: |
+                    The Issuer of the cheque. At least the Issuer Name has to be provided.
+                debtorAccount:
+                  allOf:
+                    - $ref: '#/components/schemas/accountReference'
+                  description: |
+                    The account from where funds are transferred when the cheque is collected. This account must belong to the Cheque Issuer.
+                creditor:
+                  allOf:
+                    - $ref: '#/components/schemas/extendedPartyDescription'
+                  required:
+                    - name
+                  description: |
+                    The Cheque Creditor and initial Cheque Holder. At least the creditor's name has to be provided.
+                creditorAccount:
+                  allOf:
+                    - $ref: '#/components/schemas/accountReference'
+                  description: |
+                    The account of the creditor to which the funds should be transferred when collecting the cheque (unless the cheque is forwarded before collection)
+                instructedAmount:
+                  allOf:
+                    - $ref: '#/components/schemas/amount'
+                  description: |
+                    The amount to transfer when the cheque is collected.
+                occurrences:
+                  allOf:
+                    - $ref: '#/components/schemas/occurrences'
+                  description: |
+                    Defines the time range in which the cheque is valid. Note, that the Issuer ASPSP might set a default time range for the cheque validity if no expiration date is provided.
+
+                    Currently, only the `sequenceType == OOFF` is supported.
+                maximumTradableNumber:
+                  type: integer
+                  description: |
+                    The maximum number the cheque may be traded, i.e. be forwarded to a new Cheque Holder.
+                    The Cheque Creditor, i.e. the original Cheque Holder, is not counted.
+                    If this value is zero, the cheque is not tradable.
+                    Transfers, i.e. the transmission of the cheque from one account of the Cheque Holder to another account of the same legal person are possible even if the cheque is not tradable or reached the `maximumTradableNumber`.
+      responses:
+        '201':
+          description: |
+            The new check resource was created successfully and is going to be forwarded to the Cheque Creditor. The transmission process of the cheque might already be initiated by the Issuer ASPSP or will be initiated asynchronously, according to the value of chequeStatus in the response body.
+
+            The current status of the cheque object can be queried at the corresponding endpoint using the chequeResourceId provided in the response body, or pushed to the client if the response header indicate support for the Resource Status Notification.
+          headers:
+            ASPSP-Notification-Support:
+              $ref: '#/components/headers/ASPSP-Notification-Support'
+            ASPSP-Notification-Content:
+              $ref: '#/components/headers/ASPSP-Notification-Content'
+            X-Reference-API-Name:
+              $ref: '#/components/headers/X-Reference-API-Name'
+            X-Reference-API-Document:
+              $ref: '#/components/headers/X-Reference-API-Document'
+            X-Reference-API-Version:
+              $ref: '#/components/headers/X-Reference-API-Version'
+            X-Request-ID:
+              $ref: '#/components/headers/X-Request-ID'
+            Body-Enc-Profile:
+              $ref: '#/components/headers/Body-Enc-Profile'
+            Body-Enc-List:
+              $ref: '#/components/headers/Body-Enc-List'
+            Location:
+              $ref: '#/components/headers/Location'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - chequeResourceId
+                  - chequeReference
+                  - chequeStatus
+                properties:
+                  chequeResourceId:
+                    type: string
+                    format: uuid
+                    description: The identifier of the created cheque resource.
+                  chequeReference:
+                    allOf:
+                      - $ref: '#/components/schemas/chequeReference'
+                    description: The reference to uniquely identify the cheque.
+                  chequeStatus:
+                    allOf:
+                      - $ref: '#/components/schemas/ChequeStatus'
+                    description: The status of the cheque at the conclusion of this
+                      request.
+                    example: received
+        '400':
+          $ref: '#/components/responses/decline_400'
+        '401':
+          $ref: '#/components/responses/decline_401'
+        '403':
+          $ref: '#/components/responses/decline_403'
+        '405':
+          $ref: '#/components/responses/decline_405'
+      callbacks:
+        resourceStatusNotification:
+          $ref: '#/components/callbacks/chequeResourceStatusNotification'
+      security:
+        - {}
+        - BearerAuthOAuth: []
+  /cheques/transmit:
+    post:
+      summary: Initiate the transmission of a cheque
+      description: |-
+        The transmission of the cheque provided in the request body is initiated by the current Holder PSP.
+
+        The JWS Payload of the *JSON Web Signature* (JWS) provided in the field `chequeSignature` in the request body must be a UTF-8 encoded JSON representation equivalent to the content of *chequeData* and signed by a certificate associated to the Issuer ASPSP. Otherwise, the request is rejected.
+
+        If successful, this request creates a new cheque resource in the new Holder PSP's system.
+        If this transmission is a transfer, the transmission is accepted immediately and the status of the new resource is `accepted`.
+
+        If this transmission is an endorsement, the receiver must decide whether they accept or reject the transmission. The `tradeNumber` of the cheque is incremented and the status of the new resource is `received` until the receiver made the decision.
+
+        If the receiver does not respond in time to this endorsement, the transmission gets rejected automatically. The timeout until when the receiver has to decide is defined by the ASPSP.
+
+        The request may contain a callback URI in the request to allow the new Holder PSP to push a Resource Status Notification as defined in [@oFA-PFSM-2.4.1] when the acceptance/rejection response from the receiver arrived. The new Holder PSP may or may not support this push notification.
+        In any case, the API client can query the current status of the cheque object at any time using the chequeResourceId provided in the response body.
+
+        In case of a transfer, the transmission of the cheque is always possible, in case of an endorsement only if the cheque's `tradeNumber` is lower than its `maximumTradableNumber`.
+
+        **Note:** The process with which the Cheque Holder instructs the Holder PSP to forward the cheque is beyond the current scope of this version of the API but might be standardised in a future version.
+      tags:
+        - Digital Cheques Services
+      parameters:
+        - $ref: '#/components/parameters/HEADER_ClientNotificationURI'
+        - $ref: '#/components/parameters/HEADER_ClientNotificationContentPreferred'
+        - $ref: '#/components/parameters/HEADER_xRequestId'
+        - $ref: '#/components/parameters/HEADER_bodyEncProfile'
+        - $ref: '#/components/parameters/HEADER_bodyEncList'
+        - $ref: '#/components/parameters/HEADER_digest'
+        - $ref: '#/components/parameters/HEADER_xJwsSignature'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - chequeData
+                - chequeSignature
+                - receiver
+                - tradeNumber
+              x-conditional:
+                - isTransfer
+              properties:
+                chequeData:
+                  allOf:
+                    - $ref: '#/components/schemas/chequeData'
+                  description: The signed data of the transmitted cheque
+                chequeSignature:
+                  allOf:
+                    - $ref: '#/components/schemas/chequeSignature'
+                  description: The JWS signature of the cheque to transmit, signed
+                    by the Issuer ASPSP
+                receiver:
+                  allOf:
+                    - $ref: '#/components/schemas/extendedPartyDescription'
+                  description: The receiver of the cheque transmission.
+                tradeNumber:
+                  type: integer
+                  description: |-
+                    The number how often the cheque was traded before this transmission.
+                    If the `tradeNumber == 0`, this means it is the initial transfer of the cheque from the Cheque Debtor to the Cheque Creditor.
+                    If the `tradeNumber > 0`, this transmission is either a transfer or a endorsement. In this case, the field *isTransfer* must be provided.
+                isTransfer:
+                  type: boolean
+                  description: |-
+                    If true, this transmission is a transfer, i.e. the receiver must be the same PSU as the current holder, otherwise the request must be rejected
+                    If false, this transmission is an endorsement, thus the cheque still must be tradable for the request to succeed.
+                    Must be provided if `tradeNumber > 0`, otherwise this field is obsolete.
+      responses:
+        '201':
+          description: The transmission was received successfully and a cheque resource
+            was created in the status provided in the response body.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - chequeResourceId
+                  - chequeStatus
+                properties:
+                  chequeResourceId:
+                    type: string
+                    format: uuid
+                    description: The resource identifier of the cheque resource on
+                      the host system in future API calls
+                  chequeStatus:
+                    allOf:
+                      - $ref: '#/components/schemas/ChequeStatus'
+                    description: The status of the newly created cheque resource.
+                    example: received
+                  transmissionTimeout:
+                    type: string
+                    format: date-time
+                    description: |
+                      The time when the transmission will be rejected automatically if the receiver has not decided yet.
+                      Obsolete in case of a transfer.
+          headers:
+            X-Reference-API-Name:
+              $ref: '#/components/headers/X-Reference-API-Name'
+            X-Reference-API-Document:
+              $ref: '#/components/headers/X-Reference-API-Document'
+            X-Reference-API-Version:
+              $ref: '#/components/headers/X-Reference-API-Version'
+            X-Request-ID:
+              $ref: '#/components/headers/X-Request-ID'
+            Body-Enc-Profile:
+              $ref: '#/components/headers/Body-Enc-Profile'
+            Body-Enc-List:
+              $ref: '#/components/headers/Body-Enc-List'
+            Location:
+              $ref: '#/components/headers/Location'
+        '400':
+          $ref: '#/components/responses/decline_400'
+        '401':
+          $ref: '#/components/responses/decline_401'
+        '403':
+          $ref: '#/components/responses/decline_403'
+        '405':
+          $ref: '#/components/responses/decline_405'
+      callbacks:
+        resourceStatusNotification:
+          $ref: '#/components/callbacks/chequeResourceStatusNotification'
+      security:
+        - {}
+        - BearerAuthOAuth: []
+  /cheques/{resourceId}:
+    get:
+      summary: Get details of the cheque
+      parameters:
+        - $ref: '#/components/parameters/PATH_resourceId'
+        - $ref: '#/components/parameters/HEADER_xRequestId'
+        - $ref: '#/components/parameters/HEADER_digest'
+        - $ref: '#/components/parameters/HEADER_xJwsSignature'
+      tags:
+        - Digital Cheques Services
+      responses:
+        '200':
+          description: The details of the cheque are provided in the response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/chequeResource'
+          headers:
+            X-Reference-API-Name:
+              $ref: '#/components/headers/X-Reference-API-Name'
+            X-Reference-API-Document:
+              $ref: '#/components/headers/X-Reference-API-Document'
+            X-Reference-API-Version:
+              $ref: '#/components/headers/X-Reference-API-Version'
+            X-Request-ID:
+              $ref: '#/components/headers/X-Request-ID'
+            Body-Enc-Profile:
+              $ref: '#/components/headers/Body-Enc-Profile'
+            Body-Enc-List:
+              $ref: '#/components/headers/Body-Enc-List'
+        '400':
+          $ref: '#/components/responses/decline_400'
+        '401':
+          $ref: '#/components/responses/decline_401'
+        '403':
+          $ref: '#/components/responses/decline_403'
+        '404':
+          $ref: '#/components/responses/decline_404'
+        '405':
+          $ref: '#/components/responses/decline_405'
+      security:
+        - {}
+        - BearerAuthOAuth: []
+    delete:
+      summary: Cancel or return the cheque/Cancel the cheque transmission
+      parameters:
+        - $ref: '#/components/parameters/PATH_resourceId'
+        - $ref: '#/components/parameters/HEADER_xRequestId'
+        - $ref: '#/components/parameters/HEADER_digest'
+        - $ref: '#/components/parameters/HEADER_xJwsSignature'
+      description: |
+        The deletion of the adressed cheque resource is requested. Depending on the initiator of this call, this service triggers different processes:
+
+        1. If the service is called by the Cheque Debtor and the status of the cheque is `received` or `open`, the cheque is cancelled and the Issuer ASPSP is going to inform the current Holder PSP about the cancellation.
+        2. If the service is called by the Cheque Holder and the status of the cheque is `accepted`, the cheque is returned and the Holder PSP is going to inform the Issuer ASPSP that the cheque was returned.
+        3. If the service is called by the old Holder PSP at the new Holder PSP's API and the status of the cheque is `received`, the pending transmission of the cheque is cancelled.
+
+        **Note:** in the first step, only the Cheque Debtor and Inter-PSP APIs are specified. In a later step, this endpoint can be extended to be used by Cheque Holder to return a cheque they hold
+      tags:
+        - Digital Cheques Services
+      responses:
+        '204':
+          description: The deletion of the cheque resource was initiated. The cheque
+            was cancelled, returned or the cheque transmission cancelled, respectively.
+          headers:
+            X-Reference-API-Name:
+              $ref: '#/components/headers/X-Reference-API-Name'
+            X-Reference-API-Document:
+              $ref: '#/components/headers/X-Reference-API-Document'
+            X-Reference-API-Version:
+              $ref: '#/components/headers/X-Reference-API-Version'
+            X-Request-ID:
+              $ref: '#/components/headers/X-Request-ID'
+        '400':
+          $ref: '#/components/responses/decline_400'
+        '401':
+          $ref: '#/components/responses/decline_401'
+        '403':
+          $ref: '#/components/responses/decline_403'
+        '404':
+          $ref: '#/components/responses/decline_404'
+        '405':
+          $ref: '#/components/responses/decline_405'
+      security:
+        - {}
+        - BearerAuthOAuth: []
+  /cheques/{resourceId}/status:
+    get:
+      summary: Get status of the cheque
+      parameters:
+        - $ref: '#/components/parameters/PATH_resourceId'
+        - $ref: '#/components/parameters/HEADER_xRequestId'
+        - $ref: '#/components/parameters/HEADER_digest'
+        - $ref: '#/components/parameters/HEADER_xJwsSignature'
+      tags:
+        - Digital Cheques Services
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  chequeStatus:
+                    allOf:
+                      - $ref: '#/components/schemas/ChequeStatus'
+                    description: The current status of the addressed cheque resource.
+          headers:
+            X-Reference-API-Name:
+              $ref: '#/components/headers/X-Reference-API-Name'
+            X-Reference-API-Document:
+              $ref: '#/components/headers/X-Reference-API-Document'
+            X-Reference-API-Version:
+              $ref: '#/components/headers/X-Reference-API-Version'
+            X-Request-ID:
+              $ref: '#/components/headers/X-Request-ID'
+            Body-Enc-Profile:
+              $ref: '#/components/headers/Body-Enc-Profile'
+            Body-Enc-List:
+              $ref: '#/components/headers/Body-Enc-List'
+        '400':
+          $ref: '#/components/responses/decline_400'
+        '401':
+          $ref: '#/components/responses/decline_401'
+        '403':
+          $ref: '#/components/responses/decline_403'
+        '404':
+          $ref: '#/components/responses/decline_404'
+        '405':
+          $ref: '#/components/responses/decline_405'
+      security:
+        - {}
+        - BearerAuthOAuth: []
+  /cheque-advices:
+    post:
+      tags:
+        - Digital Cheques Services
+      summary: Send a cheque advice to the Issuer ASPSP or the Holder PSP
+      description: |-
+        This service is used for inter-PSP communication to send advices about the referenced cheque.
+        The following advice types are supported:
+
+        - `CANCELLATION`: The Issuer ASPSP informs the current Holder PSP about the cancellation of the cheque by the Cheque Debtor.
+        - `FORWARDING`: The new Holder PSP informs the Issuer ASPSP about the forwarding of the cheque.
+        - `RETURNING`: The Holder PSP informs the Issuer ASPSP that the current Cheque Holder returned the cheque to the Cheque Debtor.
+        - `COLLECTION`: The Holder PSP (who must be an ASPSP in this case) informs the Issuer ASPSP about the collection process to be started after the initiation of collecting the cheque by the Cheque Holder.
+        This service is needed only in case of a legacy cheque collection process via an ACH.
+        This service only checks if the Cheque is not cancelled yet. The availability of the fund will be checked asynchronously.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - adviceType
+                - chequeReference
+              x-conditional:
+                - receiver
+                - receiverAgent
+                - forwardingDate
+                - finalHolderAccount
+              properties:
+                adviceType:
+                  allOf:
+                    - $ref: '#/components/schemas/AdviceType'
+                  description: The type of the advice message
+                chequeReference:
+                  allOf:
+                    - $ref: '#/components/schemas/chequeReference'
+                  description: The reference to uniquely identify the cheque for which
+                    this advice message relates
+                receiver:
+                  allOf:
+                    - $ref: '#/components/schemas/extendedPartyDescription'
+                  description: The new Cheque Holder. Required if `adviceType == "FORWARDING"`,
+                    obsolete otherwise.
+                receiverAgent:
+                  allOf:
+                    - $ref: '#/components/schemas/agentDescription'
+                  description: The new Holder PSP. Required if `adviceType == "FORWARDING"`,
+                    obsolete otherwise.
+                forwardingDate:
+                  description: Time when the cheque was forwarded. Required if `adviceType
+                    == "FORWARDING"`, obsolete otherwise.
+                  type: string
+                  format: date
+                finalHolderAccount:
+                  allOf:
+                    - $ref: '#/components/schemas/accountReference'
+                  description: The account of the final Cheque Holder to which the
+                    funds should be transferred. Required if `adviceType == "COLLECTION"`,
+                    obsolete otherwise.
+      responses:
+        '200':
+          description: |
+            The cheque advice was successfully received and processed.
+
+            In case of a `COLLECTION` advice, the collection process might still fail due to insufficient funds.
+          headers:
+            X-Reference-API-Name:
+              $ref: '#/components/headers/X-Reference-API-Name'
+            X-Reference-API-Document:
+              $ref: '#/components/headers/X-Reference-API-Document'
+            X-Reference-API-Version:
+              $ref: '#/components/headers/X-Reference-API-Version'
+            X-Request-ID:
+              $ref: '#/components/headers/X-Request-ID'
+        '400':
+          $ref: '#/components/responses/decline_400'
+        '401':
+          $ref: '#/components/responses/decline_401'
+        '403':
+          $ref: '#/components/responses/decline_403'
+        '405':
+          $ref: '#/components/responses/decline_405'
+      parameters:
+        - $ref: '#/components/parameters/HEADER_xRequestId'
+        - $ref: '#/components/parameters/HEADER_bodyEncProfile'
+        - $ref: '#/components/parameters/HEADER_bodyEncList'
+        - $ref: '#/components/parameters/HEADER_digest'
+        - $ref: '#/components/parameters/HEADER_xJwsSignature'
+      security:
+        - {}
+        - BearerAuthOAuth: []
+  /cheque-collections:
+    post:
+      summary: Initiate the collection of a cheque
+      description: |-
+        The API based collection process is initiated by the Holder PSP, who has to be an ASPSP in this case.
+
+        This service is called by the Holder PSP after being instructed by the Cheque Holder to collect the cheque via the Holder PSP's online channels.
+
+        This service is checking synchronously if the addressed cheque exists, is collectable and if there are sufficient funds available on the cheque debtor account.
+        In case the cheque can not be collected, the request is rejected and the cheque remains in its current status, such that at a later point in time, a new attempt to collect the cheque can be initiated.
+
+        The request body must contain in any case the unique reference to the cheque to be collected consisting of cheque number, issuer reference and issuance date. Additional cheque data might be added to the request if necessary.
+      tags:
+        - Digital Cheques Services
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - chequeData
+                - finalHolder
+                - finalHolderAccount
+                - finalHolderAgent
+              properties:
+                chequeData:
+                  allOf:
+                    - $ref: '#/components/schemas/chequeData'
+                  required:
+                    - chequeNumber
+                    - issuerAgent
+                    - issuanceDate
+                  description: This field must contain the unique cheque reference
+                    consisting of `chequeNumber`, `chequeIssuer` and `issuanceDate`.
+                    Other fields only needs to be provided if necessary. If provided,
+                    they must match the data stored in the Issuer ASPSP's cheque resource
+                finalHolder:
+                  allOf:
+                    - $ref: '#/components/schemas/extendedPartyDescription'
+                  description: The final Cheque Holder who instructed the collection.
+                    Must be identical to the current Cheque Holder in the Issuer ASPSP's
+                    system.
+                finalHolderAccount:
+                  allOf:
+                    - $ref: '#/components/schemas/accountReference'
+                  description: The account to which the funds should be transferred.
+                    The account must belong to the current Cheque Holder in the Issuer
+                    ASPSP's system.
+                finalHolderAgent:
+                  allOf:
+                    - $ref: '#/components/schemas/agentDescription'
+                  description: The final Holder PSP. Must be identical to the current
+                    Holder PSP in the Issuer ASPSP's system as well as the client
+                    who is submitting this request.
+      responses:
+        '204':
+          description: The request to collect the cheque was successful. The funds
+            will be transferred to the final Cheque Holder's account.
+          headers:
+            X-Reference-API-Name:
+              $ref: '#/components/headers/X-Reference-API-Name'
+            X-Reference-API-Document:
+              $ref: '#/components/headers/X-Reference-API-Document'
+            X-Reference-API-Version:
+              $ref: '#/components/headers/X-Reference-API-Version'
+            X-Request-ID:
+              $ref: '#/components/headers/X-Request-ID'
+        '404':
+          description: The cheque addressed by `chequeNumber`, `issuerAgent` and `issuanceDate`
+            was not found.
+          headers:
+            X-Reference-API-Name:
+              $ref: '#/components/headers/X-Reference-API-Name'
+            X-Reference-API-Document:
+              $ref: '#/components/headers/X-Reference-API-Document'
+            X-Reference-API-Version:
+              $ref: '#/components/headers/X-Reference-API-Version'
+            X-Request-ID:
+              $ref: '#/components/headers/X-Request-ID'
+        '409':
+          description: |
+            The referred cheque was found but could not be collected.
+            The response body contains details why the collection is not possible at the moment, e.g. because of insufficient funds.
+
+            At a later point in time, the collection might be possible again, e.g. when the creditor's account has sufficient funds.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/chequeCollectionRejection'
+          headers:
+            X-Reference-API-Name:
+              $ref: '#/components/headers/X-Reference-API-Name'
+            X-Reference-API-Document:
+              $ref: '#/components/headers/X-Reference-API-Document'
+            X-Reference-API-Version:
+              $ref: '#/components/headers/X-Reference-API-Version'
+            X-Request-ID:
+              $ref: '#/components/headers/X-Request-ID'
+            Body-Enc-Profile:
+              $ref: '#/components/headers/Body-Enc-Profile'
+            Body-Enc-List:
+              $ref: '#/components/headers/Body-Enc-List'
+        '410':
+          description: |
+            The referred cheque was found but is in a status that permanently prohibits a collection.
+            The response body contains details why the collection is not possible anymore.
+
+            Most likely, the reason for this rejection is, that the cheque is already collected, cancelled or returned/expired in the Issuer ASPSP's system.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/chequeCollectionRejection'
+          headers:
+            X-Reference-API-Name:
+              $ref: '#/components/headers/X-Reference-API-Name'
+            X-Reference-API-Document:
+              $ref: '#/components/headers/X-Reference-API-Document'
+            X-Reference-API-Version:
+              $ref: '#/components/headers/X-Reference-API-Version'
+            X-Request-ID:
+              $ref: '#/components/headers/X-Request-ID'
+            Body-Enc-Profile:
+              $ref: '#/components/headers/Body-Enc-Profile'
+            Body-Enc-List:
+              $ref: '#/components/headers/Body-Enc-List'
+        '400':
+          $ref: '#/components/responses/decline_400'
+        '401':
+          $ref: '#/components/responses/decline_401'
+        '403':
+          $ref: '#/components/responses/decline_403'
+        '405':
+          $ref: '#/components/responses/decline_405'
+      parameters:
+        - $ref: '#/components/parameters/HEADER_xRequestId'
+        - $ref: '#/components/parameters/HEADER_bodyEncProfile'
+        - $ref: '#/components/parameters/HEADER_bodyEncList'
+        - $ref: '#/components/parameters/HEADER_digest'
+        - $ref: '#/components/parameters/HEADER_xJwsSignature'
+      security:
+        - {}
+        - BearerAuthOAuth: []
+components:
+  parameters:
+    PATH_resourceId:
+      name: resourceId
+      in: path
+      description: "Resource identification of the related payment initiation, signing\
+        \ basket, consent, subscription or other related business transaction resource.\
+        \ \n"
+      required: true
+      schema:
+        type: string
+        format: uuid
+    HEADER_ClientNotificationURI:
+      name: Client-Notification-URI
+      in: header
+      description: |
+        URI for the Endpoint of the Client API to which resource status notifications according to [@oFA-PFSM-2.4.1] should be sent.
+        This header field may by ignored by the ASPSP if the resource status push function is not supported for the related API client.
+        If the header `Client-Notification-Content-Preferred` is not provided, this field is ignored by the ASPSP according to [@oFA-PFSM-2.4.1].
+      required: false
+      schema:
+        type: string
+        format: url
+      example: https://exampleclient.com/NotificationUri?clientEvent=11111111
+    HEADER_ClientNotificationContentPreferred:
+      name: Client-Notification-Content-Preferred
+      in: header
+      description: |
+        The preference of the client which resource status notifications their want to receive according to [@oFA-PFSM-2.4.1].
+        This header field may by ignored by the ASPSP if the resource status push function is not supported for the related API client.
+        If the header `Client-Notification-URI` is not provided, this field is ignored by the ASPSP according to [@oFA-PFSM-2.4.1].
+      required: false
+      schema:
+        type: string
+      example: status=PROCESS
+    HEADER_xRequestId:
+      in: header
+      name: X-Request-ID
+      schema:
+        $ref: '#/components/schemas/UUID'
+      required: true
+      description: |
+        ID of the request, unique to the call, as determined by the initiating party
+    HEADER_bodyEncProfile:
+      in: header
+      name: Body-Enc-Profile
+      schema:
+        type: string
+        enum:
+          - JWE_CS
+          - XML_ENC
+      required: false
+      description: Indicates the encryption profile used for the encryption of (parts
+        of) the body. Required if (part of) the body is encrypted.
+    HEADER_bodyEncList:
+      in: header
+      name: Body-Enc-List
+      schema:
+        type: array
+        items:
+          type: string
+      required: false
+      description: Contains a List of names of data elements/attributes of the body
+        which contain encrypted information or `BODY`, if the entire body is encrypted.
+    HEADER_digest:
+      in: header
+      name: Digest
+      schema:
+        type: string
+      required: false
+      description: |
+        Contains the hash value calculated over the content of the body of the HTTP request message.
+
+        If the HTTP request message has to be signed this attribute is mandatory.
+    HEADER_xJwsSignature:
+      in: header
+      name: x-jws-signature
+      schema:
+        type: string
+      required: false
+      description: |
+        Contains the JWS Signature in compact serialization with detached content according to RFC7515.
+
+        If the HTTP request message has to be signed this attribute is mandatory.
+  responses:
+    decline_400:
+      headers:
+        X-Reference-API-Name:
+          $ref: '#/components/headers/X-Reference-API-Name'
+        X-Reference-API-Document:
+          $ref: '#/components/headers/X-Reference-API-Document'
+        X-Reference-API-Version:
+          $ref: '#/components/headers/X-Reference-API-Version'
+        X-Request-ID:
+          $ref: '#/components/headers/X-Request-ID'
+      description: Bad Request
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              apiClientMessages:
+                description: Error information
+                type: array
+                items:
+                  type: object
+                  required:
+                    - category
+                    - code
+                  properties:
+                    category:
+                      type: string
+                      enum:
+                        - ERROR
+                        - WARNING
+                    code:
+                      $ref: '#/components/schemas/MessageCode_ServiceUnspecific_400'
+                    path:
+                      type: string
+                    text:
+                      $ref: '#/components/schemas/Max500Text'
+              _links:
+                description: Should refer to next steps if the problem can be resolved
+                  e.g. for re-submission of credentials.
+                allOf:
+                  - $ref: '#/components/schemas/links'
+        application/problem+json:
+          schema:
+            type: object
+            required:
+              - type
+              - code
+            properties:
+              type:
+                description: A URI reference [RFC3986] that identifies the problem
+                  type.
+                allOf:
+                  - $ref: '#/components/schemas/Max70Text'
+              title:
+                description: Short human readable description of error type. Could
+                  be in local language. To be provided by ASPSPs
+                allOf:
+                  - $ref: '#/components/schemas/Max70Text'
+              status:
+                description: HTTP response code generated by the server. If contained,
+                  this is more relevant as the actual HTTP response code in the actual
+                  response, because it is introduced by the application server
+                type: integer
+              detail:
+                description: Detailed human readable text specific to this instance
+                  of the error.
+                allOf:
+                  - $ref: '#/components/schemas/Max500Text'
+              instance:
+                description: This attribute is containing a JSON pointer (as defined
+                  in [RFC6901]) or XPath expression to indicate the path to an issue
+                  generating the error in the related request.
+                allOf:
+                  - $ref: '#/components/schemas/Max256Text'
+              code:
+                description: Message code to explain the nature of the underlying
+                  error.
+                allOf:
+                  - $ref: '#/components/schemas/MessageCode_ServiceUnspecific_400'
+              additionalErrors:
+                description: Might be used if more than one error is to be communicated
+                type: array
+                items:
+                  $ref: '#/components/schemas/errorInformation'
+              _links:
+                description: Should refer to next steps if the problem can be resolved
+                  e.g. for re-submission of credentials.
+                allOf:
+                  - $ref: '#/components/schemas/links'
+    decline_401:
+      headers:
+        X-Reference-API-Name:
+          $ref: '#/components/headers/X-Reference-API-Name'
+        X-Reference-API-Document:
+          $ref: '#/components/headers/X-Reference-API-Document'
+        X-Reference-API-Version:
+          $ref: '#/components/headers/X-Reference-API-Version'
+        X-Request-ID:
+          $ref: '#/components/headers/X-Request-ID'
+      description: Unauthorised
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              apiClientMessages:
+                description: Error information
+                type: array
+                items:
+                  type: object
+                  required:
+                    - category
+                    - code
+                  properties:
+                    category:
+                      type: string
+                      enum:
+                        - ERROR
+                        - WARNING
+                    code:
+                      $ref: '#/components/schemas/MessageCode_ServiceUnspecific_401'
+                    path:
+                      type: string
+                    text:
+                      $ref: '#/components/schemas/Max500Text'
+              _links:
+                description: Should refer to next steps if the problem can be resolved
+                  e.g. for re-submission of credentials.
+                allOf:
+                  - $ref: '#/components/schemas/links'
+        application/problem+json:
+          schema:
+            type: object
+            required:
+              - type
+              - code
+            properties:
+              type:
+                description: A URI reference [RFC3986] that identifies the problem
+                  type.
+                allOf:
+                  - $ref: '#/components/schemas/Max70Text'
+              title:
+                description: Short human readable description of error type. Could
+                  be in local language. To be provided by ASPSPs
+                allOf:
+                  - $ref: '#/components/schemas/Max70Text'
+              status:
+                description: HTTP response code generated by the server. If contained,
+                  this is more relevant as the actual HTTP response code in the actual
+                  response, because it is introduced by the application server
+                type: integer
+              detail:
+                description: Detailed human readable text specific to this instance
+                  of the error.
+                allOf:
+                  - $ref: '#/components/schemas/Max500Text'
+              instance:
+                description: This attribute is containing a JSON pointer (as defined
+                  in [RFC6901]) or XPath expression to indicate the path to an issue
+                  generating the error in the related request.
+                allOf:
+                  - $ref: '#/components/schemas/Max256Text'
+              code:
+                description: Message code to explain the nature of the underlying
+                  error.
+                allOf:
+                  - $ref: '#/components/schemas/MessageCode_ServiceUnspecific_401'
+              additionalErrors:
+                description: Might be used if more than one error is to be communicated
+                type: array
+                items:
+                  $ref: '#/components/schemas/errorInformation'
+              _links:
+                description: Should refer to next steps if the problem can be resolved
+                  e.g. for re-submission of credentials.
+                allOf:
+                  - $ref: '#/components/schemas/links'
+    decline_403:
+      headers:
+        X-Reference-API-Name:
+          $ref: '#/components/headers/X-Reference-API-Name'
+        X-Reference-API-Document:
+          $ref: '#/components/headers/X-Reference-API-Document'
+        X-Reference-API-Version:
+          $ref: '#/components/headers/X-Reference-API-Version'
+        X-Request-ID:
+          $ref: '#/components/headers/X-Request-ID'
+      description: Forbidden
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              apiClientMessages:
+                description: Error information
+                type: array
+                items:
+                  type: object
+                  required:
+                    - category
+                    - code
+                  properties:
+                    category:
+                      type: string
+                      enum:
+                        - ERROR
+                        - WARNING
+                    code:
+                      $ref: '#/components/schemas/MessageCode_ServiceUnspecific_403'
+                    path:
+                      type: string
+                    text:
+                      $ref: '#/components/schemas/Max500Text'
+              _links:
+                description: Should refer to next steps if the problem can be resolved
+                  e.g. for re-submission of credentials.
+                allOf:
+                  - $ref: '#/components/schemas/links'
+        application/problem+json:
+          schema:
+            type: object
+            required:
+              - type
+              - code
+            properties:
+              type:
+                description: A URI reference [RFC3986] that identifies the problem
+                  type.
+                allOf:
+                  - $ref: '#/components/schemas/Max70Text'
+              title:
+                description: Short human readable description of error type. Could
+                  be in local language. To be provided by ASPSPs
+                allOf:
+                  - $ref: '#/components/schemas/Max70Text'
+              status:
+                description: HTTP response code generated by the server. If contained,
+                  this is more relevant as the actual HTTP response code in the actual
+                  response, because it is introduced by the application server
+                type: integer
+              detail:
+                description: Detailed human readable text specific to this instance
+                  of the error.
+                allOf:
+                  - $ref: '#/components/schemas/Max500Text'
+              instance:
+                description: This attribute is containing a JSON pointer (as defined
+                  in [RFC6901]) or XPath expression to indicate the path to an issue
+                  generating the error in the related request.
+                allOf:
+                  - $ref: '#/components/schemas/Max256Text'
+              code:
+                description: Message code to explain the nature of the underlying
+                  error.
+                allOf:
+                  - $ref: '#/components/schemas/MessageCode_ServiceUnspecific_403'
+              additionalErrors:
+                description: Might be used if more than one error is to be communicated
+                type: array
+                items:
+                  $ref: '#/components/schemas/errorInformation'
+              _links:
+                description: Should refer to next steps if the problem can be resolved
+                  e.g. for re-submission of credentials.
+                allOf:
+                  - $ref: '#/components/schemas/links'
+    decline_405:
+      headers:
+        X-Reference-API-Name:
+          $ref: '#/components/headers/X-Reference-API-Name'
+        X-Reference-API-Document:
+          $ref: '#/components/headers/X-Reference-API-Document'
+        X-Reference-API-Version:
+          $ref: '#/components/headers/X-Reference-API-Version'
+        X-Request-ID:
+          $ref: '#/components/headers/X-Request-ID'
+      description: Method not allowed
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              apiClientMessages:
+                description: Error information
+                type: array
+                items:
+                  type: object
+                  required:
+                    - category
+                    - code
+                  properties:
+                    category:
+                      type: string
+                      enum:
+                        - ERROR
+                        - WARNING
+                    code:
+                      $ref: '#/components/schemas/MessageCode_ServiceUnspecific_405'
+                    path:
+                      type: string
+                    text:
+                      $ref: '#/components/schemas/Max500Text'
+              _links:
+                description: Should refer to next steps if the problem can be resolved
+                  e.g. for re-submission of credentials.
+                allOf:
+                  - $ref: '#/components/schemas/links'
+        application/problem+json:
+          schema:
+            type: object
+            required:
+              - type
+              - code
+            properties:
+              type:
+                description: A URI reference [RFC3986] that identifies the problem
+                  type.
+                allOf:
+                  - $ref: '#/components/schemas/Max70Text'
+              title:
+                description: Short human readable description of error type. Could
+                  be in local language. To be provided by ASPSPs
+                allOf:
+                  - $ref: '#/components/schemas/Max70Text'
+              status:
+                description: HTTP response code generated by the server. If contained,
+                  this is more relevant as the actual HTTP response code in the actual
+                  response, because it is introduced by the application server
+                type: integer
+              detail:
+                description: Detailed human readable text specific to this instance
+                  of the error.
+                allOf:
+                  - $ref: '#/components/schemas/Max500Text'
+              instance:
+                description: This attribute is containing a JSON pointer (as defined
+                  in [RFC6901]) or XPath expression to indicate the path to an issue
+                  generating the error in the related request.
+                allOf:
+                  - $ref: '#/components/schemas/Max256Text'
+              code:
+                description: Message code to explain the nature of the underlying
+                  error.
+                allOf:
+                  - $ref: '#/components/schemas/MessageCode_ServiceUnspecific_405'
+              additionalErrors:
+                description: Might be used if more than one error is to be communicated
+                type: array
+                items:
+                  $ref: '#/components/schemas/errorInformation'
+              _links:
+                description: Should refer to next steps if the problem can be resolved
+                  e.g. for re-submission of credentials.
+                allOf:
+                  - $ref: '#/components/schemas/links'
+    decline_404:
+      headers:
+        X-Reference-API-Name:
+          $ref: '#/components/headers/X-Reference-API-Name'
+        X-Reference-API-Document:
+          $ref: '#/components/headers/X-Reference-API-Document'
+        X-Reference-API-Version:
+          $ref: '#/components/headers/X-Reference-API-Version'
+        X-Request-ID:
+          $ref: '#/components/headers/X-Request-ID'
+      description: Not Found
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              apiClientMessages:
+                description: Error information
+                type: array
+                items:
+                  type: object
+                  required:
+                    - category
+                    - code
+                  properties:
+                    category:
+                      type: string
+                      enum:
+                        - ERROR
+                        - WARNING
+                    code:
+                      $ref: '#/components/schemas/MessageCode_ServiceUnspecific_404'
+                    path:
+                      type: string
+                    text:
+                      $ref: '#/components/schemas/Max500Text'
+              _links:
+                description: Should refer to next steps if the problem can be resolved
+                  e.g. for re-submission of credentials.
+                allOf:
+                  - $ref: '#/components/schemas/links'
+        application/problem+json:
+          schema:
+            type: object
+            required:
+              - type
+              - code
+            properties:
+              type:
+                description: A URI reference [RFC3986] that identifies the problem
+                  type.
+                allOf:
+                  - $ref: '#/components/schemas/Max70Text'
+              title:
+                description: Short human readable description of error type. Could
+                  be in local language. To be provided by ASPSPs
+                allOf:
+                  - $ref: '#/components/schemas/Max70Text'
+              status:
+                description: HTTP response code generated by the server. If contained,
+                  this is more relevant as the actual HTTP response code in the actual
+                  response, because it is introduced by the application server
+                type: integer
+              detail:
+                description: Detailed human readable text specific to this instance
+                  of the error.
+                allOf:
+                  - $ref: '#/components/schemas/Max500Text'
+              instance:
+                description: This attribute is containing a JSON pointer (as defined
+                  in [RFC6901]) or XPath expression to indicate the path to an issue
+                  generating the error in the related request.
+                allOf:
+                  - $ref: '#/components/schemas/Max256Text'
+              code:
+                description: Message code to explain the nature of the underlying
+                  error.
+                allOf:
+                  - $ref: '#/components/schemas/MessageCode_ServiceUnspecific_404'
+              additionalErrors:
+                description: Might be used if more than one error is to be communicated
+                type: array
+                items:
+                  $ref: '#/components/schemas/errorInformation'
+              _links:
+                description: Should refer to next steps if the problem can be resolved
+                  e.g. for re-submission of credentials.
+                allOf:
+                  - $ref: '#/components/schemas/links'
+  headers:
+    ASPSP-Notification-Support:
+      description: |
+        `true` if the ASPSP supports the resource status push function for the created resource.
+
+        `false` if the ASPSP supports resource status push function in general, but not for the current request.
+
+        Not used, if the resource status notification function is generally not supported by the ASPSP.
+      x-conditional: true
+      schema:
+        type: boolean
+    ASPSP-Notification-Content:
+      description: |
+        This field shall be provided if `ASPSP-Notification-Support=true`.
+        The ASPSP might consider the notification content as preferred by the client, but can also respond independently of the preferred request according to [@oFA-PFSM-2.4.1].
+      x-conditional: true
+      schema:
+        type: string
+      example: status=PROCESS
+    X-Reference-API-Name:
+      description: The Name of the API.
+      required: false
+      schema:
+        type: string
+        enum:
+          - Berlin Group openFinance API
+    X-Reference-API-Document:
+      description: The name of the Implementation Guideline document, where the service
+        is based on.
+      required: false
+      schema:
+        type: string
+        enum:
+          - Digital Cheques
+    X-Reference-API-Version:
+      description: This is the exact version number of the openFinance API Framework
+        Implementation Guidelines of the related service which is implemented
+      required: false
+      schema:
+        type: string
+        enum:
+          - '1.0'
+    X-Request-ID:
+      description: ID of the request, unique to the call, as determined by the initiating
+        party.
+      required: true
+      schema:
+        type: string
+        format: uuid
+    Body-Enc-Profile:
+      schema:
+        type: string
+        enum:
+          - JWE_CS
+          - XML_ENC
+      required: false
+      description: Indicates the encryption profile used for the encryption of (parts
+        of) the body. Required if (part of) the request body is encrypted.
+    Body-Enc-List:
+      schema:
+        type: array
+        items:
+          type: string
+      required: false
+      description: Contains a List of names of data elements/attributes of the body
+        which contain encrypted information or `BODY`, if the entire body is encrypted.
+    Location:
+      description: Location of the created resource.
+      schema:
+        type: string
+        format: url
+      required: true
+  schemas:
+    AccountIdentificationCode:
+      type: string
+      enum:
+        - AIIN
+        - BBAN
+        - CUID
+        - UPIC
+      example: AIIN
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Other ISO-related basic Types" for more details.
+    AdviceType:
+      description: Indicator for the type of a cheque-advice message
+      type: string
+      enum:
+        - CANCELLATION
+        - FORWARDING
+        - RETURNING
+        - COLLECTION
+      example: COLLECTION
+    BBAN:
+      type: string
+      pattern: '[a-zA-Z0-9]{1,30}'
+      example: BARC12345612345678
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Other ISO-related basic Types" for more details.
+    BICFI:
+      type: string
+      pattern: '[A-Z]{6,6}[A-Z2-9][A-NP-Z0-9]([A-Z0-9]{3,3}){0,1}'
+      example: ECBFDEFFFIM
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Other ISO-related basic Types" for more details.
+    ChequeStatus:
+      description: |
+        | Status                | Where        | Description      |
+        | ------                | -----        | ---------------- |
+        | received              | both         | The cheque was just created by the Cheque Debtor and is awating an SCA by the Cheque Debtor -- or the cheque was just transmitted and is waiting for the response from the receiver. |
+        | approved              | Issuer ASPSP | The cheque was approved by the Cheque Debtor and it still being transmitted to the initial Cheque Holder. |
+        | open                  | Issuer ASPSP | The cheque was transmitted to a Cheque Holder and is active. The current Cheque Holder is able to collect the cheque. |
+        | accepted              | Holder PSP   | The cheque was accepted by the receiver and is active. The current Cheque Holder is able to collect the cheque. |
+        | inTransmission        | Holder PSP   | The cheque is currently being transmitted to an new Cheque Holder and can not be collected. |
+        | transmitted           | Holder PSP   | The cheque was transmitted to an new Cheque Holder. The cheque resource will be removed from the PSP's system at a later point in time. |
+        | transmissionCancelled | Holder PSP   | The transmission of the cheque was cancelled by the Holder PSP before the receiver accepted/rejected the transmission. The cheque resource will be removed from the PSP's system at a later point in time. |
+        | rejected              | both         | The receiver rejected the transmission of the cheque (or did not respond until timeout). The cheque resource will be removed from the PSP's system at a later point in time. |
+        | returned              | both         | The cheque was returned by the Cheque Holder or expired without being collected or cancelled. The cheque resource will be removed from the PSP's system at a later point in time. |
+        | cancelled             | both         | The cheque was cancelled by the Cheque Debtor. The cheque resource will be removed from the PSP's system at a later point in time. |
+        | collected             | both         | The cheque collection of the cheque was initiated by the Cheque Holder. The cheque resource will be removed from the PSP's system at a later point in time. |
+      type: string
+      enum:
+        - received
+        - approved
+        - open
+        - accepted
+        - rejected
+        - inTransmission
+        - transmitted
+        - transmissionCancelled
+        - returned
+        - cancelled
+        - collected
+      example: open
+    ClearingSystemIdentificationCode:
+      type: string
+      enum:
+        - ATBLZ
+        - AUBSB
+        - CACPA
+        - CHBCC
+        - CHSIC
+        - CNAPS
+        - DEBLZ
+        - ESNCC
+        - GBDSC
+        - GRBIC
+        - HKNCC
+        - IENCC
+        - INFSC
+        - ITNCC
+        - JPZGN
+        - NZNCC
+        - PLKNR
+        - PTNCC
+        - RUCBC
+        - SESBA
+        - SGIBG
+        - THCBC
+        - TWNCC
+        - USABA
+        - USPID
+        - ZANCC
+        - NZRSA
+        - MZBMO
+        - CNCIP
+        - KRBOK
+      example: DEBLZ
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Other ISO-related basic Types" for more details.
+    CountryCode:
+      type: string
+      pattern: '[A-Z]{2}'
+      example: SE
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Other ISO-related basic Types" for more details.
+    CurrencyCode:
+      type: string
+      pattern: '[A-Z]{3}'
+      example: EUR
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Other ISO-related basic Types" for more details.
+    FinancialInstitutionIdentificationCode:
+      type: string
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Other ISO-related basic Types" for more details.
+    FrequencyCode:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Other ISO-related basic Types" for more details.
+      type: string
+      enum:
+        - YEAR
+        - MNTH
+        - QURT
+        - MIAN
+        - WEEK
+        - DAIL
+        - ADHO
+        - INDA
+        - FRTN
+    IBAN:
+      type: string
+      pattern: '[A-Z]{2,2}[0-9]{2,2}[a-zA-Z0-9]{1,30}'
+      example: FR7612345987650123456789014
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Other ISO-related basic Types" for more details.
+    ISODate:
+      type: string
+      format: date
+      example: '2020-01-01'
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Other ISO-related basic Types" for more details.
+    LEI:
+      type: string
+      pattern: '[A-Z0-9]{18,18}[0-9]{2,2}'
+      example: 549300DTUYXVMJXZNY75
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Other ISO-related basic Types" for more details.
+    MSISDN:
+      type: string
+      pattern: \+[0-9]{1,3}-[0-9()+\-]{1,30}
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Other ISO-related basic Types" for more details.
+    Max140Text:
+      type: string
+      maxLength: 140
+      example: Text, maximum of 140 characters.
+    Max16Text:
+      type: string
+      maxLength: 16
+      example: 16 Chars at most
+    Max2048Text:
+      type: string
+      maxLength: 2048
+      example: Text, maximum of 2048 characters.
+    Max256Text:
+      type: string
+      maxLength: 256
+      example: Text, maximum of 256 characters.
+    Max35Text:
+      type: string
+      maxLength: 35
+      example: Text, maximum of 35 characters.
+    Max500Text:
+      type: string
+      maxLength: 500
+      example: Text, maximum of 500 characters.
+    Max512Text:
+      type: string
+      maxLength: 512
+      example: Text, maximum of 512 characters.
+    Max70Text:
+      type: string
+      maxLength: 70
+      example: Text, maximum of 70 characters.
+    MessageCode:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Message Code" for more details.
+      anyOf:
+        - $ref: '#/components/schemas/MessageCode_ServiceUnspecific'
+        - $ref: '#/components/schemas/MessageCode_PisSpecific'
+        - $ref: '#/components/schemas/MessageCode_AisSpecific'
+        - $ref: '#/components/schemas/MessageCode_PiisSpecific'
+        - $ref: '#/components/schemas/MessageCode_SigningBasketSpecific'
+        - $ref: '#/components/schemas/MessageCode_PushAisSpecific'
+    MessageCode_AisSpecific:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "AIS Specific HTTP Error Codes" for more details.
+      anyOf:
+        - $ref: '#/components/schemas/MessageCode_AisSpecific_400'
+        - $ref: '#/components/schemas/MessageCode_AisSpecific_401'
+        - $ref: '#/components/schemas/MessageCode_AisSpecific_404'
+        - $ref: '#/components/schemas/MessageCode_AisSpecific_406'
+        - $ref: '#/components/schemas/MessageCode_AisSpecific_429'
+    MessageCode_AisSpecific_400:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "AIS Specific HTTP Error Codes" for more details.
+      type: string
+      enum:
+        - CONSENT_TYPE_NOT_SUPPORTED
+        - SESSIONS_NOT_SUPPORTED
+      example: SESSIONS_NOT_SUPPORTED
+    MessageCode_AisSpecific_401:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "AIS Specific HTTP Error Codes" for more details.
+      type: string
+      pattern: ^(?!(CONSENT_INVALID|^(?!(CONSENT_INVALID))))
+    MessageCode_AisSpecific_404:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "AIS Specific HTTP Error Codes" for more details.
+      type: string
+      enum:
+        - CONTENT_TEMPORARILY_NOT_AVAILABLE
+      example: CONTENT_TEMPORARILY_NOT_AVAILABLE
+    MessageCode_AisSpecific_406:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "AIS Specific HTTP Error Codes" for more details.
+      type: string
+      enum:
+        - REQUESTED_FORMATS_INVALID
+      example: REQUESTED_FORMATS_INVALID
+    MessageCode_AisSpecific_429:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "AIS Specific HTTP Error Codes" for more details.
+      type: string
+      enum:
+        - ACCESS_EXCEEDED
+      example: ACCESS_EXCEEDED
+    MessageCode_PiisSpecific:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "PIIS Specific Error Codes" for more details.
+      anyOf:
+        - $ref: '#/components/schemas/MessageCode_PiisSpecific_400'
+    MessageCode_PiisSpecific_400:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "PIIS Specific Error Codes" for more details.
+      type: string
+      enum:
+        - CARD_INVALID
+        - NO_PIIS_ACTIVATION
+      example: CARD_INVALID
+    MessageCode_PisSpecific:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "PIS Specific Error Codes" for more details.
+      anyOf:
+        - $ref: '#/components/schemas/MessageCode_PisSpecific_400'
+        - $ref: '#/components/schemas/MessageCode_PisSpecific_401'
+        - $ref: '#/components/schemas/MessageCode_PisSpecific_403'
+        - $ref: '#/components/schemas/MessageCode_PisSpecific_404'
+        - $ref: '#/components/schemas/MessageCode_PisSpecific_405'
+    MessageCode_PisSpecific_400:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "PIS Specific HTTP Error Codes" for more details.
+      type: string
+      enum:
+        - PAYMENT_FAILED
+        - EXECUTION_DATE_INVALID
+      example: PAYMENT_FAILED
+    MessageCode_PisSpecific_401:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "PIS Specific HTTP Error Codes" for more details.
+      type: string
+      enum:
+        - KID_MISSING
+      example: KID_MISSING
+    MessageCode_PisSpecific_403:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "PIS Specific HTTP Error Codes" for more details.
+      type: string
+      enum:
+        - PRODUCT_INVALID
+      example: PRODUCT_INVALID
+    MessageCode_PisSpecific_404:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "PIS Specific HTTP Error Codes" for more details.
+      type: string
+      enum:
+        - PRODUCT_UNKNOWN
+      example: PRODUCT_UNKNOWN
+    MessageCode_PisSpecific_405:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "PIS Specific HTTP Error Codes" for more details.
+      type: string
+      enum:
+        - CANCELLATION_INVALID
+      example: CANCELLATION_INVALID
+    MessageCode_PushAisSpecific:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Push AIS Specific Error Codes" for more details.
+      anyOf:
+        - $ref: '#/components/schemas/MessageCode_PushAisSpecific_400'
+        - $ref: '#/components/schemas/MessageCode_PushAisSpecific_409'
+    MessageCode_PushAisSpecific_400:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Push AIS Specific Error Codes" for more details.
+      type: string
+      enum:
+        - SUBSCRIPTION_INVALID
+        - SECONDARY_URI_NOT_SUPPORTED
+        - MIME_TYPE_NOT_SUPPORTED
+        - LIMIT_FOR_BALANCE_NOT_SUPPORTED
+        - ACCOUNT_CURRENCY_NOT_MATCHING
+        - BALANCE_TYPE_NOT_SUPPORTED
+      example: SUBSCRIPTION_INVALID
+    MessageCode_PushAisSpecific_409:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Push AIS Specific Error Codes" for more details.
+      type: string
+      enum:
+        - PRIOR_SUBSCRIPTION_AVAILABLE
+      example: PRIOR_SUBSCRIPTION_AVAILABLE
+    MessageCode_ServiceUnspecific:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Service Unspecific HTTP Error Codes" for more details.
+      anyOf:
+        - $ref: '#/components/schemas/MessageCode_ServiceUnspecific_400'
+        - $ref: '#/components/schemas/MessageCode_ServiceUnspecific_401'
+        - $ref: '#/components/schemas/MessageCode_ServiceUnspecific_403'
+        - $ref: '#/components/schemas/MessageCode_ServiceUnspecific_404'
+        - $ref: '#/components/schemas/MessageCode_ServiceUnspecific_405'
+        - $ref: '#/components/schemas/MessageCode_ServiceUnspecific_409'
+        - $ref: '#/components/schemas/MessageCode_ServiceUnspecific_422'
+    MessageCode_ServiceUnspecific_400:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Service Unspecific HTTP Error Codes" for more details.
+      type: string
+      enum:
+        - FORMAT_ERROR
+        - PARAMETER_NOT_CONSISTENT
+        - PARAMETER_NOT_SUPPORTED
+        - SERVICE_INVALID
+        - CONSENT_UNKNOWN
+        - RESOURCE_UNKNOWN
+        - RESOURCE_EXPIRED
+        - RESOURCE_BLOCKED
+        - TIMESTAMP_INVALID
+        - PERIOD_INVALID
+        - SCA_METHOD_UNKNOWN
+        - SCA_INVALID
+      example: FORMAT_ERROR
+    MessageCode_ServiceUnspecific_401:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Service Unspecific HTTP Error Codes" for more details.
+      type: string
+      enum:
+        - CERTIFICATE_INVALID
+        - CERTIFICATE_EXPIRED
+        - CERTIFICATE_BLOCKED
+        - CERTIFICATE_REVOKED
+        - CERTIFICATE_MISSING
+        - CLIENT_INVALID
+        - CLIENT_INCONSISTENT
+        - API_CONTRACT_ID_INVALID
+        - SIGNATURE_INVALID
+        - SIGNATURE_MISSING
+        - PSU_CREDENTIALS_INVALID
+        - CORPORATE_ID_INVALID
+        - CONSENT_INVALID
+        - CONSENT_EXPIRED
+        - TOKEN_UNKNOWN
+        - TOKEN_INVALID
+        - TOKEN_EXPIRED
+      example: CERTIFICATE_INVALID
+    MessageCode_ServiceUnspecific_403:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Service Unspecific HTTP Error Codes" for more details.
+      type: string
+      enum:
+        - SERVICE_BLOCKED
+        - CONSENT_UNKNOWN
+        - RESOURCE_UNKNOWN
+        - RESOURCE_EXPIRED
+      example: SERVICE_BLOCKED
+    MessageCode_ServiceUnspecific_404:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Service Unspecific HTTP Error Codes" for more details.
+      type: string
+      enum:
+        - RESOURCE_UNKNOWN
+      example: RESOURCE_UNKNOWN
+    MessageCode_ServiceUnspecific_405:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Service Unspecific HTTP Error Codes" for more details.
+      type: string
+      enum:
+        - SERVICE_INVALID
+      example: SERVICE_INVALID
+    MessageCode_ServiceUnspecific_409:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Service Unspecific HTTP Error Codes" for more details.
+      type: string
+      enum:
+        - STATUS_INVALID
+        - CHANGE_INVALID
+      example: STATUS_INVALID
+    MessageCode_ServiceUnspecific_422:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Service Unspecific HTTP Error Codes" for more details.
+      type: string
+      enum:
+        - ADDRESSING_VARIANT_INVALID
+      example: ADDRESSING_VARIANT_INVALID
+    MessageCode_SigningBasketSpecific:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Signing Basket Specific Error Codes" for more details.
+      anyOf:
+        - $ref: '#/components/schemas/MessageCode_SigningBasketSpecific_400'
+        - $ref: '#/components/schemas/MessageCode_SigningBasketSpecific_409'
+    MessageCode_SigningBasketSpecific_400:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Signing Basket Specific Error Codes" for more details.
+      type: string
+      enum:
+        - REFERENCE_MIX_INVALID
+      example: REFERENCE_MIX_INVALID
+    MessageCode_SigningBasketSpecific_409:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Signing Basket Specific Error Codes" for more details.
+      type: string
+      enum:
+        - REFERENCE_STATUS_INVALID
+      example: REFERENCE_STATUS_INVALID
+    NamePrefixCode:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Name Prefix Code" for more details.
+      type: string
+      enum:
+        - DOCT
+        - MADM
+        - MISS
+        - MIST
+        - MIKS
+      example: MADM
+    OrganisationIdentificationCode:
+      type: string
+      enum:
+        - BANK
+        - CBID
+        - CHID
+        - CINC
+        - COID
+        - CUST
+        - DUNS
+        - EMPL
+        - GS1G
+        - SREN
+        - SRET
+        - TXID
+        - BDID
+        - BOID
+      example: BOID
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Other ISO-related basic Types" for more details.
+    PersonIdentificationCode:
+      type: string
+      enum:
+        - ARNU
+        - CCPT
+        - CUST
+        - DRLC
+        - EMPL
+        - NIDN
+        - SOSE
+        - TELE
+        - TXID
+        - POID
+      example: NIDN
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Other ISO-related basic Types" for more details.
+    PreferredMethod:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Preferred Method" for more details.
+      type: string
+      enum:
+        - LETT
+        - MAIL
+        - PHON
+        - FAXX
+        - CELL
+      example: MAIL
+    ProxyAccountTypeCode:
+      type: string
+      enum:
+        - TELE
+        - EMAL
+        - DNAM
+        - CINC
+        - COTX
+        - COID
+        - CUST
+        - DRLC
+        - EIDN
+        - EWAL
+        - PVTX
+        - LEIC
+        - MBNO
+        - NIDN
+        - CCPT
+        - SHID
+        - SOSE
+        - TOKN
+        - UBIL
+        - VIPN
+        - BIID
+      example: EMAL
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Other ISO-related basic Types" for more details.
+    SequenceTypeCode:
+      type: string
+      enum:
+        - FRST
+        - RCUR
+        - FNAL
+        - OOFF
+        - RPRE
+      example: OOFF
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Other ISO-related basic Types" for more details.
+    StatusReasonCode:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Status Reason Code" for more details.
+      type: string
+      enum:
+        - AM04
+        - AM21
+        - BEXX
+        - CN01
+        - DS0C
+        - DS0D
+        - DS0A
+        - DS04
+        - FOCR
+        - SL11
+        - TKSP
+        - TKXP
+        - AM02
+        - DT05
+        - AC05
+        - AC06
+        - DS0K
+        - DT01
+        - UPAY
+        - EOL1
+      example: AM04
+    UUID:
+      type: string
+      format: uuid
+      example: 99435c7e-ad88-49ec-a2ad-99ddcb1f5555
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Other ISO-related basic Types" for more details.
+    accountReference:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Account Reference" for more details.
+      type: object
+      properties:
+        iban:
+          $ref: '#/components/schemas/IBAN'
+        bban:
+          description: |
+            This data element is used for payment accounts which have no IBAN.
+          allOf:
+            - $ref: '#/components/schemas/BBAN'
+        pan:
+          description: |
+            Primary Account Number (PAN) of a card, can be tokenised by the ASPSP due to PCI DSS requirements.
+          allOf:
+            - $ref: '#/components/schemas/Max35Text'
+        maskedPan:
+          description: |
+            Primary Account Number (PAN) of a card in a masked form.
+          allOf:
+            - $ref: '#/components/schemas/Max35Text'
+        currency:
+          description: |
+            ISO 4217 Alpha 3 currency code
+          allOf:
+            - $ref: '#/components/schemas/CurrencyCode'
+        msisdn:
+          description: |
+            An alias to access a payment account via a registered mobile phone number.
+          allOf:
+            - $ref: '#/components/schemas/MSISDN'
+        proxy:
+          $ref: '#/components/schemas/proxyAccountIdentification'
+        other:
+          description: |
+            An alias with a proprietary coding
+          allOf:
+            - $ref: '#/components/schemas/genericAccountIdentification'
+    agentDescription:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Agent Description" for more details.
+      type: object
+      required:
+        - financialInstitutionId
+      properties:
+        financialInstitutionId:
+          $ref: '#/components/schemas/financialInstitutionIdentification'
+        branchIdentificationId:
+          description: |
+            Unique and unambiguous identification of a branch of a financial institution.
+          allOf:
+            - $ref: '#/components/schemas/Max35Text'
+        branchIdentificationName:
+          description: |
+            Name by which an agent is known and which is usually used to identify that agent.
+          allOf:
+            - $ref: '#/components/schemas/Max140Text'
+    amount:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Amount" for more details.
+      type: object
+      required:
+        - currency
+        - amount
+      properties:
+        currency:
+          description: |
+            ISO 4217 Alpha 3 currency code
+          allOf:
+            - $ref: '#/components/schemas/CurrencyCode'
+        amount:
+          description: |
+            The amount given with fractional digits, where fractions must be compliant to the currency definition. Up to 14 significant figures. Negative amounts are signed by minus.
+            The decimal separator is a dot.
+            Example: Valid representations for EUR with up to two decimals are:
+            * 1056
+            * 5768.2
+            * -1.50
+            * 5877.78
+          type: string
+          pattern: -?[0-9]{1,14}(\.[0-9]{1,3})?
+    chequeCollectionRejection:
+      x-auxiliary: true
+      description: The collection of the cheque was rejected. The reason for the rejection
+        is explained in the response body
+      allOf:
+        - type: object
+          required:
+            - chequeStatus
+          properties:
+            chequeStatus:
+              allOf:
+                - $ref: '#/components/schemas/ChequeStatus'
+              description: The status of the addressed cheque in the Issuer ASPSP's
+                system.
+        - oneOf:
+            - type: object
+              required:
+                - reasonCode
+              properties:
+                reasonCode:
+                  allOf:
+                    - $ref: '#/components/schemas/StatusReasonCode'
+                  description: An ISO 20022 status code that explains why the request
+                    was rejected.
+            - type: object
+              required:
+                - reasonProprietary
+              properties:
+                reasonProprietary:
+                  allOf:
+                    - $ref: '#/components/schemas/Max35Text'
+                  description: An proprietary status code that explains why the request
+                    was rejected.
+            - type: object
+        - type: object
+          properties:
+            psuMessage:
+              allOf:
+                - $ref: '#/components/schemas/Max512Text'
+              description: An optional text to be displayed to the PSU explaining
+                the reason why the request was rejected
+    chequeData:
+      description: The set of all immutable data of a digital cheque object that were
+        signed by the Issuer ASPSP
+      type: object
+      required:
+        - chequeNumber
+        - issuerAgent
+        - issuanceDate
+        - instructedAmount
+        - chequeCreditor
+        - chequeDebtor
+        - chequeDebtorAccount
+        - chequeDebtorAgent
+        - maximumTradableNumber
+      properties:
+        chequeNumber:
+          description: The number of the cheque that is unique for each Issuer ASPSP
+          allOf:
+            - $ref: '#/components/schemas/Max35Text'
+        issuerAgent:
+          description: The Issuer ASPSP of the cheque
+          allOf:
+            - $ref: '#/components/schemas/agentDescription'
+        issuanceDate:
+          type: string
+          format: date
+          description: The date when the cheque was issued
+        instructedAmount:
+          allOf:
+            - $ref: '#/components/schemas/amount'
+          description: The amount of the cheque instructed by the cheque debtor
+        occurrences:
+          allOf:
+            - $ref: '#/components/schemas/occurrences'
+          description: The occurrence frequency of the cheque. Currently, only `OOFF`
+            is supported.
+        chequeCreditor:
+          allOf:
+            - $ref: '#/components/schemas/extendedPartyDescription'
+          required:
+            - name
+          description: Reference to the cheque creditor. At least the name must be
+            given.
+        chequeDebtor:
+          allOf:
+            - $ref: '#/components/schemas/extendedPartyDescription'
+          required:
+            - name
+          description: Reference to the cheque debtor. At least the name must be given.
+        chequeDebtorAccount:
+          description: Reference to the cheque debtor's account.
+          allOf:
+            - $ref: '#/components/schemas/accountReference'
+        maximumTradableNumber:
+          type: integer
+          description: |
+            The maximum number the cheque may be traded, i.e. be forwarded to a new Cheque Holder.
+            The Cheque Creditor, i.e. the original Cheque Holder, is not counted.
+            If this value is zero, the cheque is not tradable.
+    chequeReference:
+      description: A reference to identify a cheque unambiguously
+      type: object
+      required:
+        - chequeNumber
+        - issuerAgent
+        - issuanceDate
+      properties:
+        chequeNumber:
+          description: The number of the cheque that is unique for each Issuer ASPSP
+          allOf:
+            - $ref: '#/components/schemas/Max35Text'
+        issuerAgent:
+          description: The Issuer ASPSP of the cheque
+          allOf:
+            - $ref: '#/components/schemas/agentDescription'
+        issuanceDate:
+          description: The date when the cheque was issued
+          type: string
+          format: date
+    chequeResource:
+      type: object
+      x-auxiliary: true
+      required:
+        - chequeStatus
+        - chequeData
+        - chequeSignature
+        - tradeNumber
+        - chequeHolder
+        - holderAgent
+      x-conditional:
+        - receiver
+        - receiverAgent
+      properties:
+        chequeStatus:
+          allOf:
+            - $ref: '#/components/schemas/ChequeStatus'
+          description: The current status of the cheque resource.
+        chequeData:
+          $ref: '#/components/schemas/chequeData'
+        chequeSignature:
+          $ref: '#/components/schemas/chequeSignature'
+        tradeNumber:
+          type: integer
+          description: The number of trades (i.e. changes of the Cheque Holder, excluding
+            the initial issuing of the ) that where already
+        chequeHolder:
+          allOf:
+            - $ref: '#/components/schemas/extendedPartyDescription'
+          description: The current Cheque Holder.
+        holderAgent:
+          allOf:
+            - $ref: '#/components/schemas/agentDescription'
+          description: The agent of the current Cheque Holder.
+        receiver:
+          description: If there is a pending transmission for this cheque (i.e. `status
+            == "inTransmission"`), this field contains the receiver of the transmission
+          allOf:
+            - $ref: '#/components/schemas/extendedPartyDescription'
+        receiverAgent:
+          description: If there is a pending transmission for this cheque (i.e. `status
+            == "inTransmission"`), this field contains the receiver PSP of the transmission
+          allOf:
+            - $ref: '#/components/schemas/agentDescription'
+    chequeSignature:
+      type: object
+      description: |
+        A JSON serialised *JSON Web Signature* (JWS) according to [@RFC7515] following the JAdES specifications.
+
+        The JWS Payload, which is provided BASE64URL encoded in the field `payload`, must be a UTF-8 encoded JSON representation of the cheque data.
+      required:
+        - protected
+        - payload
+        - signature
+      properties:
+        protected:
+          type: string
+          format: base64url
+          description: The BASE64URL encoded JWS Protected Header
+        payload:
+          type: string
+          format: base64url
+          description: The BASE64URL encoded JWS Payload, which is the UTF-8 encoded
+            JSON representation of the *chequeData* as it was signed by the Issuer
+            ASPSP
+        signature:
+          type: string
+          format: base64url
+          description: The BASE64URL encoded signature of the Issuer ASPSP
+    clearingSystemMemberIdentification:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Clearing System Member Identification" for more details.
+      type: object
+      properties:
+        memberId:
+          description: |
+            Identification of a member of a clearing system.
+          allOf:
+            - $ref: '#/components/schemas/Max35Text'
+        clearingSystemIdentificationCode:
+          description: |
+            Identification of a clearing system, in a coded form as published in an external list.
+          allOf:
+            - $ref: '#/components/schemas/ClearingSystemIdentificationCode'
+        clearingSystemIdentificationProprietary:
+          description: |
+            Identification code for a clearing system, that has not yet been identified in the list of clearing systems.
+          allOf:
+            - $ref: '#/components/schemas/Max35Text'
+    contactDetails:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Contact Details" for more details.
+      type: object
+      properties:
+        namePrefix:
+          description: |
+            Specifies the terms used to formally address a person.
+          allOf:
+            - $ref: '#/components/schemas/NamePrefixCode'
+        name:
+          $ref: '#/components/schemas/Max70Text'
+        phoneNumber:
+          description: |
+            pattern \+[0-9]{1,3}-[0-9()+\-]{1,30}
+          allOf:
+            - $ref: '#/components/schemas/Max35Text'
+        mobileNumber:
+          description: |
+            pattern \+[0-9]{1,3}-[0-9()+\-]{1,30}
+          allOf:
+            - $ref: '#/components/schemas/Max35Text'
+        faxNumber:
+          description: |
+            pattern \+[0-9]{1,3}-[0-9()+\-]{1,30}
+          allOf:
+            - $ref: '#/components/schemas/Max35Text'
+        emailAddress:
+          description: |
+            Address for electronic mail (e-mail).
+          allOf:
+            - $ref: '#/components/schemas/Max70Text'
+        emailPurpose:
+          description: |
+            Purpose for which an email address may be used.
+          allOf:
+            - $ref: '#/components/schemas/Max35Text'
+        jobTitle:
+          description: |
+            Title of the function.
+          allOf:
+            - $ref: '#/components/schemas/Max35Text'
+        responsibility:
+          description: |
+            Role of a person in an organisation.
+          allOf:
+            - $ref: '#/components/schemas/Max35Text'
+        department:
+          description: |
+            Identification of a division of a large organisation or building.
+          allOf:
+            - $ref: '#/components/schemas/Max35Text'
+        preferredMethod:
+          description: |
+            Preferred method used to reach the contact.
+          allOf:
+            - $ref: '#/components/schemas/PreferredMethod'
+    duration:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Duration" for more details.
+      type: object
+      required:
+        - fromDate
+      properties:
+        fromDate:
+          $ref: '#/components/schemas/ISODate'
+        toDate:
+          $ref: '#/components/schemas/ISODate'
+    errorInformation:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Error Information" for more details.
+      type: object
+      required:
+        - code
+      properties:
+        title:
+          description: |
+            Short human readable description of error type. Could be in local language. To be provided by ASPSPs.
+          allOf:
+            - $ref: '#/components/schemas/Max70Text'
+        detail:
+          description: |
+            Detailed human readable text specific to this instance of the error. XPath might be used to point to the issue generating the error in addition.
+            *RFU:* In future, a dedicated field might be introduced for the XPath.
+          allOf:
+            - $ref: '#/components/schemas/Max500Text'
+        code:
+          description: |
+            Message code to explain the nature of the underlying error.
+          allOf:
+            - $ref: '#/components/schemas/MessageCode'
+    extendedPartyDescription:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Extended Party Description" for more details.
+      type: object
+      properties:
+        name:
+          description: |
+            Name of the party.
+          allOf:
+            - $ref: '#/components/schemas/Max140Text'
+        postalAddress:
+          description: |
+            Postal Address of the party.
+          allOf:
+            - $ref: '#/components/schemas/postalAddress'
+        identification:
+          description: |
+            Identification of the party.
+          allOf:
+            - $ref: '#/components/schemas/partyIdentification'
+        countryOfResidence:
+          description: |
+            Country in which a person resides (the place of a person's home).
+            In the case of a company, it is the country from which the affairs of that company are directed.
+          allOf:
+            - $ref: '#/components/schemas/CountryCode'
+        contactDetails:
+          description: |
+            Set of elements used to indicate how to contact the party.
+          allOf:
+            - $ref: '#/components/schemas/contactDetails'
+    financialInstitutionIdentification:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Financial Institution Identification" for more details.
+      type: object
+      properties:
+        bicfi:
+          $ref: '#/components/schemas/BICFI'
+        clearingSystemMemberId:
+          description: |
+            Information used to identify a member within a clearing system.
+          allOf:
+            - $ref: '#/components/schemas/clearingSystemMemberIdentification'
+        name:
+          description: |
+            Name of the financial institution
+          allOf:
+            - $ref: '#/components/schemas/Max140Text'
+        postalAddress:
+          description: |
+            Postal Address of the financial institution.
+          allOf:
+            - $ref: '#/components/schemas/postalAddress'
+        other:
+          description: |
+            Unique identification of an organisation, as assigned by an institution, using an identification scheme.
+          allOf:
+            - $ref: '#/components/schemas/genericFinancialInstitutionIdentification'
+    genericAccountIdentification:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Generic Account Identification" for more details.
+      type: object
+      required:
+        - identification
+      properties:
+        identification:
+          description: |
+            Unique and unambiguous identification of an account.
+          allOf:
+            - $ref: '#/components/schemas/Max35Text'
+        schemeNameCode:
+          description: |
+            An entry provided by an external ISO code list
+          allOf:
+            - $ref: '#/components/schemas/AccountIdentificationCode'
+        schemeNameProprietary:
+          description: |
+            A scheme name defined in a proprietary way.
+          allOf:
+            - $ref: '#/components/schemas/Max35Text'
+        issuer:
+          description: |
+            Issuer of the identification
+          allOf:
+            - $ref: '#/components/schemas/Max35Text'
+    genericFinancialInstitutionIdentification:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Generic Financial Institution Identification" for more details.
+      type: object
+      required:
+        - identification
+      properties:
+        identification:
+          description: |
+            Unique and unambiguous identification of a financial insitution.
+          allOf:
+            - $ref: '#/components/schemas/Max35Text'
+        schemeNameCode:
+          description: |
+            An entry provided by an external ISO code list
+          allOf:
+            - $ref: '#/components/schemas/FinancialInstitutionIdentificationCode'
+        schemeNameProprietary:
+          description: |
+            A scheme name defined in a proprietary way.
+          allOf:
+            - $ref: '#/components/schemas/Max35Text'
+        issuer:
+          description: |
+            Issuer of the identification
+          allOf:
+            - $ref: '#/components/schemas/Max35Text'
+    genericOrganisationIdentification:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Generic Organisation Identification" for more details.
+      type: object
+      required:
+        - identification
+      properties:
+        identification:
+          description: |
+            Unique and unambiguous identification of an organisation.
+          allOf:
+            - $ref: '#/components/schemas/Max35Text'
+        schemeNameCode:
+          description: |
+            An entry provided by an external ISO code list
+          allOf:
+            - $ref: '#/components/schemas/OrganisationIdentificationCode'
+        schemeNameProprietary:
+          description: |
+            A scheme name defined in a proprietary way.
+          allOf:
+            - $ref: '#/components/schemas/Max35Text'
+        issuer:
+          description: |
+            Issuer of the identification
+          allOf:
+            - $ref: '#/components/schemas/Max35Text'
+    hrefType:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "href Type" for more details.
+      type: object
+      required:
+        - href
+      properties:
+        href:
+          type: string
+    links:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Links" for more details.
+      type: object
+      properties:
+        scaRedirect:
+          description: |
+            A link to an ASPSP site where SCA is performed within the Redirect SCA approach.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        scaOAuth:
+          description: |
+            The link refers to a JSON document specifying the OAuth details of the ASPSP's authorisation server. JSON document follows the definition given in [RFC 8414].
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        confirmation:
+          description: |
+            "confirmation": Might be added by the ASPSP if either the "scaRedirect" or "scaOAuth" hyperlink is returned in the same response message.
+
+            This hyperlink defines the URL to the resource which needs to be updated with
+
+            * a confirmation code as retrieved after the plain redirect authentication process with the ASPSP authentication server or
+            * an access token as retrieved by submitting an authorization code after the integrated Oauth based authentication process with the ASPSP authentication server.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        creditorNameConfirmation:
+          description: |
+            A link to an endpoint, where the submitted payment needs to be confirmed explicitly for execution after a verification of payee process has detected a deviation in the creditor account/creditor name pair.
+
+            If this hyperlink is provided, the addressed payment will not be executed without a related confirmation.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        startAuthorisation:
+          description: |
+            A link to an endpoint, where the authorisation of a transaction or the authorisation of a transaction cancellation shall be started with a POST command.
+            No specific data is needed for this process start.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        startAuthorisationWithPsuIdentification:
+          description: |
+            The link to an endpoint where the authorisation of a transaction or of a transaction cancellation shall be started, where PSU identification shall be uploaded with the corresponding call.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        updatePsuIdentification:
+          description: |
+            The link to the payment initiation or account information resource, which needs to be updated by the PSU identification if not delivered yet.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        startAuthorisationWithProprietaryData:
+          description: |
+            A link to the endpoint, where the authorisation of a transaction or of a transaction cancellation shall be started, and where proprietary data needs to be updated with this call.
+            The TPP can find the scope of missing proprietary data in the ASPSP documentation.
+            The usage of this hyperlink is not further specified in the specification but is used analogously to e.g. the startAuthorisation withPsuIdentification hyperlink.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        updateProprietaryData:
+          description: |
+            The link to the payment initiation or account information resource, which needs to be updated by the proprietary data.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        startAuthorisationWithPsuAuthentication:
+          description: |
+            The link to an endpoint where the authorisation of a transaction or of a transaction cancellation shall be started, where PSU authentication data shall be uploaded with the corresponding call.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        updatePsuAuthentication:
+          description: |
+            The link to the payment initiation or account information resource, which needs to be updated by a PSU password and eventually the PSU identification if not delivered yet.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        startAuthorisationWithEncryptedPsuAuthentication:
+          description: |
+            The link to an endpoint where the authorisation of a transaction or of a transaction cancellation shall be started, where encrypted PSU authentication data shall be uploaded with the corresponding call.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        updateEncryptedPsuAuthentication:
+          description: |
+            The link to the payment initiation or account information resource, which needs to be updated by an encrypted PSU password and eventually the PSU identification if not delivered yet.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        startAuthorisationWithAuthenticationMethodSelection:
+          description: |
+            This is a link to and endpoint where the authorisation of a transaction or of a transaction cancellation shall be started, where the selected SCA method shall be uploaded  with the corresponding call.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        selectAuthenticationMethod:
+          description: |
+            This is a link to a resource, where the TPP can select the applicable second factor authentication methods for the PSU, if there were several available authentication methods.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        startAuthorisationWithTransactionAuthorisation:
+          description: |
+            A link to an endpoint, where an authorisation of a transaction or a cancellation can be started, and where the response data for the challenge is uploaded in the same call for the transaction authorisation or transaction cancellation at the same time in the Embedded SCA Approach.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        authoriseTransaction:
+          description: |
+            The link to the payment initiation or consent resource, where the "Transaction Authorisation"Request" is sent to. This is the link to the resource which will authorise the payment or the consent by checking the SCA authentication data within the Embedded SCA approach.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        updateResourceByDebtorAccountResource:
+          description: |
+            A link to a payment related resource which needs to be updated by an account, referenced by a resource identification.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        self:
+          description: |
+            The link to the payment initiation resource created by the request itself.
+            This link can be used later to retrieve the transaction status of the payment initiation.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        status:
+          description: |
+            A link to retrieve the status of the transaction resource.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        changedVersion?{inChange=true}:
+          description: |
+            A link to retrieve the changed version of a resource that was created due to a Change Transaction Resource Request. The link can be used to retrieve the related ETag of the changed version.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        transactionfees:
+          description: |
+            The link is to the status resource. This link is only added within the authorisation process in case fee information is available via the status resource.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        scaStatus:
+          description: |
+            A link to retrieve the status of the authorisation or cancellation-authorisation sub-resource.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        account:
+          description: |
+            A link to the resource providing the details of one account
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        savingsAccount:
+          description: |
+            A link to the resource providing the details of a savings account.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        loanAccount:
+          description: |
+            A link to the resource providing the details of a loan account.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        balances:
+          description: |
+            A link to the resource providing the balance of a dedicated account.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        transactions:
+          description: |
+            A link to the resource providing the transaction history of a dedicated account.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        cardAccount:
+          description: |
+            A link to the resource providing the details of one card account.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        cardTransactions:
+          description: |
+            A link to the resource providing the transaction history of a dedicated card account.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        transactionDetails:
+          description: |
+            A link to the resource providing details of a dedicated transaction.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        ibanCheck:
+          description: |
+            A link to the endpoint offering the addressed iban check result.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        paymentInitiation:
+          description: |
+            A link to an initiation related to a payment resource.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        securitiesAccount:
+          description: |
+            A link to the resource providing the details of one securitiesAccount.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        positions:
+          description: |
+            A link to the resource providing the list of positions of one securitiesAccount.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        orders:
+          description: |
+            A link to the resource providing the list of orders of one securitiesAccount.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        orderDetails:
+          description: |
+            A link to the resource providing details of one specific order.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        relatedOrders:
+          description: |
+            An array of links to request order details of related orders related to the order that is represented by the data structure containing this element (e.g. other orders that originated from the same order split as this order).
+          type: array
+          items:
+            $ref: '#/components/schemas/hrefType'
+        relatedTransactions:
+          description: |
+            An array of links to request securities transaction details of transactions that resulted from this order.
+          type: array
+          items:
+            $ref: '#/components/schemas/hrefType'
+        subscription:
+          description: |
+            A link to the resource providing the details of a subscription for Push AIS Services.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        entryStatusRevoked:
+          description: |
+            An array of links to entry endpoints where the entry status is revoked.
+          type: array
+          items:
+            $ref: '#/components/schemas/hrefType'
+        first:
+          description: |
+            Navigation link for paginated account reports.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        next:
+          description: |
+            Navigation link for paginated account reports.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        previous:
+          description: |
+            Navigation link for paginated account reports.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        last:
+          description: |
+            Navigation link for paginated account reports.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        download:
+          description: |
+            Download link for huge AIS data packages.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        confirmInitiation:
+          description: |
+            A link to a confirmation endpoint, where a payment initiation needs to be confirmed explicitly by the API Client for execution.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        aspspParameters:
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        aspspContacts:
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        aspspDowntimes:
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        onboardings:
+          description: |
+            A link to commercially onboard to the related API, see openFinance, Admin Services for more details.
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        readConditions:
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+        confirmConditions:
+          allOf:
+            - $ref: '#/components/schemas/hrefType'
+    occurrences:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Occurrences" for more details.
+      type: object
+      required:
+        - sequenceType
+      properties:
+        sequenceType:
+          description: |
+            A code allocated to a business entity or to a financial institution by a Registration Authority under an international identification scheme.
+          allOf:
+            - $ref: '#/components/schemas/SequenceTypeCode'
+            - type: string
+              enum:
+                - RCUR
+                - OOFF
+        frequencyType:
+          $ref: '#/components/schemas/FrequencyCode'
+        duration:
+          description: |
+            Length of time for which the mandate remains valid.
+          allOf:
+            - $ref: '#/components/schemas/duration'
+        firstCollectionDate:
+          description: |
+            Date of the first collection of a direct debit as per the mandate.
+          allOf:
+            - $ref: '#/components/schemas/ISODate'
+        finalCollectionDate:
+          description: |
+            Date of the final collection of a direct debit as per the mandate.
+          allOf:
+            - $ref: '#/components/schemas/ISODate'
+    organisationIdentification:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Organisation Identification" for more details.
+      type: object
+      properties:
+        anyBIC:
+          description: |
+            A code allocated to a business entity or to a financial institution by a Registration Authority under an international identification scheme.
+          allOf:
+            - $ref: '#/components/schemas/BICFI'
+        lei:
+          description: |
+            Legal Entity Identifier.
+          allOf:
+            - $ref: '#/components/schemas/LEI'
+        others:
+          description: |
+            Unique identification of an organisation, as assigned by an institution, using an identification scheme.
+          type: array
+          items:
+            $ref: '#/components/schemas/genericOrganisationIdentification'
+    partyIdentification:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Party Identification" for more details.
+      type: object
+      properties:
+        organisationId:
+          description: |
+            An entry provided by an external ISO code list
+          allOf:
+            - $ref: '#/components/schemas/organisationIdentification'
+        privateId:
+          description: |
+            A scheme name defined in a proprietary way.
+          allOf:
+            - $ref: '#/components/schemas/privateIdentification'
+    personIdentification:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Person Identification" for more details.
+      type: object
+      required:
+        - identification
+      properties:
+        identification:
+          description: |
+            Unique and unambiguous identification of a oersib.
+          allOf:
+            - $ref: '#/components/schemas/Max35Text'
+        schemeNameCode:
+          description: |
+            An entry provided by an external ISO code list
+          allOf:
+            - $ref: '#/components/schemas/PersonIdentificationCode'
+        schemeNameProprietary:
+          description: |
+            A scheme name defined in a proprietary way.
+          allOf:
+            - $ref: '#/components/schemas/Max35Text'
+        issuer:
+          description: |
+            Issuer of the identification
+          allOf:
+            - $ref: '#/components/schemas/Max35Text'
+    postalAddress:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Postal Address (Either Structured or Unstructured Address)" for more details.
+      type: object
+      properties:
+        addressLines:
+          description: |
+            At most seven entries are permitted.
+
+            *Remark:* For SEPA transactions this is further restricted to a maximum of 1 entry.
+          type: array
+          maxItems: 7
+          items:
+            $ref: '#/components/schemas/Max140Text'
+        department:
+          description: |
+            Identification of a division of a large organisation or building.
+          allOf:
+            - $ref: '#/components/schemas/Max70Text'
+        subDepartment:
+          description: |
+            Identification of a sub-division of a large organisation or building.
+          allOf:
+            - $ref: '#/components/schemas/Max70Text'
+        streetName:
+          description: |
+            Name of a street or thoroughfare.
+          allOf:
+            - $ref: '#/components/schemas/Max70Text'
+        buildingNumber:
+          description: |
+            Number that identifies the position of a building on a street.
+          allOf:
+            - $ref: '#/components/schemas/Max16Text'
+        buildingName:
+          description: |
+            Name of the building or house.
+          allOf:
+            - $ref: '#/components/schemas/Max35Text'
+        floor:
+          description: |
+            Floor or storey within a building.
+          allOf:
+            - $ref: '#/components/schemas/Max70Text'
+        postBox:
+          description: |
+            Numbered box in a post office, assigned to a person or organisation, where letters are kept until called for.
+          allOf:
+            - $ref: '#/components/schemas/Max16Text'
+        room:
+          description: |
+            Building room number.
+          allOf:
+            - $ref: '#/components/schemas/Max70Text'
+        postCode:
+          description: |
+            Identifier consisting of a group of letters and/or numbers that is added to a postal address to assist the sorting of mail.
+          allOf:
+            - $ref: '#/components/schemas/Max16Text'
+        townName:
+          description: |
+            Name of a built-up area, with defined boundaries, and a local government.
+            *Usage Rule:* If address lines are not used, this attribute is mandatory.
+          allOf:
+            - $ref: '#/components/schemas/Max35Text'
+        townLocationName:
+          description: |
+            Specific location name within the town.
+          allOf:
+            - $ref: '#/components/schemas/Max35Text'
+        districtName:
+          description: |
+            Identifies a subdivision within a country sub-division.
+          allOf:
+            - $ref: '#/components/schemas/Max35Text'
+        countrySubDivision:
+          description: |
+            Identifies a subdivision of a country such as state, region, county.
+          allOf:
+            - $ref: '#/components/schemas/Max35Text'
+        country:
+          description: |
+            Nation with its own government.
+            *Usage Rule:* If address lines are not used, this attribute is mandatory.
+          allOf:
+            - $ref: '#/components/schemas/CountryCode'
+    privateIdentification:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Private Identification" for more details.
+      type: object
+      properties:
+        birthDate:
+          $ref: '#/components/schemas/ISODate'
+        provinceOfBirth:
+          $ref: '#/components/schemas/Max35Text'
+        cityOfBirth:
+          $ref: '#/components/schemas/Max35Text'
+        countryOfBirth:
+          $ref: '#/components/schemas/CountryCode'
+        others:
+          description: |
+            Unique identification of a person, as assigned by an institution, using an identification scheme.
+            Shall be used if none of the above attributes is used.
+          type: array
+          items:
+            $ref: '#/components/schemas/personIdentification'
+    proxyAccountIdentification:
+      description: See document "openFinance API Framework Data Dictionary", section
+        "Proxy Account Identification" for more details.
+      type: object
+      required:
+        - identification
+      properties:
+        typeCode:
+          description: |
+            Type of the proxy identification
+          allOf:
+            - $ref: '#/components/schemas/ProxyAccountTypeCode'
+        typeProprietary:
+          $ref: '#/components/schemas/Max35Text'
+        identification:
+          $ref: '#/components/schemas/Max2048Text'
+  securitySchemes:
+    BearerAuthOAuth:
+      description: Bearer Token. Is contained only, if an OAuth2 based authentication
+        was performed in a pre-step or an OAuth2 based SCA was performed in a preceding
+        AIS service in the same session.
+      type: http
+      scheme: bearer
+

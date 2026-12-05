@@ -12,32 +12,29 @@
     \toprule
     Fecha & Qué pasó & Dónde queda \\
     \midrule
-    6 nov 2026 & Parser, firma 296/296, matching v0 y MiniLM sobre I1--I6. & \texttt{oe1\_firma.json}. El commit de esa corrida, cuando el piloto aún estaba en el repositorio del curso, es \texttt{ec2b2ad}. \\
-    21 nov 2026 & El piloto pasa a su repositorio. El README queda con la arquitectura y los modelos. Los scores no se recalcularon. & \url{https://github.com/denniskano/piloto-bank-api-bian}, commit \texttt{12c1c04}. \\
-    21 nov 2026 & Este borrador. & \url{https://github.com/denniskano/tesis-bank-api-bian} \\
+    2 dic 2026 & Corpus público y BIAN v14, commit \texttt{b58bf4c}. & \path{corpus/} y \path{corpus/bian-pin.json} \\
+    3 dic 2026 & M1 armada con el protocolo 2. 73 filas. & \path{etiquetado/clave-equipo.json} \\
+    4 dic 2026 & Dos especialistas. 14 filas abiertas. & \path{etiquetado/} \\
+    5 dic 2026 & Firma 64/70 y protocolo 2 sobre T1 a T14. & \path{resultados/INFORME.md} \\
+    5 dic 2026 & Cada archivo de las carpetas del corpus contra 242 dominios. & \path{resultados/evaluacion/corpus/} \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-Dificultades que ya vimos: el techo léxico portugués--inglés; el parser que no aplana \texttt{allOf}; I1/I2 e I3a/I3b que no son independientes; los umbrales sin etiquetas; el asesor todavía sin designar.
+Dificultades que ya vimos: el parser no aplana \texttt{allOf} en la firma; Swagger 2 no firma; T1 y T2 comparten archivo, y lo mismo en XS2A, STET, Chequia y Australia; los umbrales no salen de etiquetas; el asesor todavía sin designar.
 
 \chapter{Cómo repetir la corrida}
 \label{anexo:repro}
 
-Otra persona clona el piloto, no este repositorio.
+Otra persona clona este repositorio.
 
 \begin{lstlisting}
-git clone https://github.com/denniskano/piloto-bank-api-bian.git
-cd piloto-bank-api-bian
-git checkout 12c1c04
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -e .
-python -m ofb_bian.procesar_openapi
-python -m ofb_bian.matching_v0
-python -m ofb_bian.matching_s1
+git clone https://github.com/denniskano/tesis-bank-api-bian.git
+cd tesis-bank-api-bian
+python corpus/run_corpus.py
+python corpus/evaluate_contract.py corpus --output resultados/evaluacion/corpus
 \end{lstlisting}
 
-Python 3.11 o superior. En \path{pyproject.toml} el mínimo es PyYAML 6, sentence-transformers 3 y numpy 1.26. La primera vez, \path{matching_s1} descarga MiniLM desde Hugging Face. El resultado comparable es la tabla de \path{results/matching_s1/COMPARACION_V0_V1.md}. El orden no se salta: \path{matching_v0} lee los CSV del parser, y esos CSV no están en GitHub.
+Python 3.11 o superior. Hacen falta PyYAML, sentence-transformers y numpy. La primera vez, la corrida descarga MiniLM. \path{run_corpus.py} deja T1 a T14, con el dominio fijado, en \path{resultados/INFORME.md}. \path{evaluate_contract.py} acepta un YAML, varios, o una carpeta. Informa, para cada archivo que firma, el Service Domain de mayor E. El JSON de \path{resultados/evaluacion/corpus/} es el de ese comando sobre \path{corpus/}. La tabla de cada archivo está en el capítulo III. Un archivo nuevo entra por el mismo comando, con su ruta.
 
 \input{anexos-plan}

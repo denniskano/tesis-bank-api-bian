@@ -1,0 +1,43 @@
+{
+  "contrato": "reino-unido/account-info-openapi.yaml",
+  "bian": "CurrentAccount.yaml",
+  "corrida": true,
+  "protocolo": "2",
+  "S_lexico": 0.1724,
+  "S_minilm": 0.6211,
+  "E": 0.0601,
+  "C": 0.3,
+  "AlignmentScore_lexico": 0.1775,
+  "AlignmentScore": 0.3271,
+  "nivel_lexico": "Nula",
+  "nivel": "Nula",
+  "n_operaciones_contrato": 29,
+  "n_operaciones_bian": 34,
+  "n_pares": 3,
+  "tags_bian": 10,
+  "tags_cubiertos": 3,
+  "sensibilidad_pesos": [
+    {
+      "pesos": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "score": 0.3886,
+      "nivel": "Nula"
+    },
+    {
+      "pesos": [
+        0.2,
+        0.5,
+        0.3
+      ],
+      "score": 0.2443,
+      "nivel": "Nula"
+    }
+  ],
+  "etiquetado": false,
+  "F1": null,
+  "kappa": null,
+  "id": "T2"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "T13",
+  "contrato": "australia-cdr/cds_banking.json",
+  "bian": "SavingsAccount.yaml",
+  "corrida": true,
+  "S_lexico": 0.0767,
+  "E": 0.1183,
+  "C": 0.3,
+  "AlignmentScore_v0": 0.165,
+  "nivel_v0": "Nula",
+  "n_operaciones_contrato": 19,
+  "n_operaciones_bian": 34,
+  "n_pares": 4,
+  "tags_bian": 10,
+  "tags_cubiertos": 3,
+  "sensibilidad_pesos": [
+    {
+      "pesos": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "score": 0.1339,
+      "nivel": "Nula"
+    },
+    {
+      "pesos": [
+        0.2,
+        0.5,
+        0.3
+      ],
+      "score": 0.1645,
+      "nivel": "Nula"
+    }
+  ],
+  "etiquetado": false,
+  "F1": null,
+  "kappa": null
+}

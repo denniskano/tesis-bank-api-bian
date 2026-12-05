@@ -10,7 +10,7 @@
         Programa: Maestría en Inteligencia Artificial.
   \item \textbf{Lugar:} Universidad Nacional de Ingeniería, Lima, Perú.
   \item \textbf{Duración estimada:} 5 meses (septiembre 2026 -- enero 2027).
-  \item \textbf{Estado de este archivo:} borrador 1, 21 de noviembre de 2026. Los capítulos que todavía no están redactados llevan el título y la marca de pendiente.
+  \item \textbf{Estado de este archivo:} borrador, 5 de diciembre de 2026. Los capítulos que todavía no están redactados llevan el título y la marca de pendiente.
 \end{enumerate}
 
 \chapter*{Dedicatoria}
@@ -40,13 +40,13 @@
 % Borrador, no cerrado. En el plan, esta página salió casi entera en el reporte del 30 %.
 % Léanlo en voz alta y cambien cualquier frase que no dirían en la sustentación.
 
-Queremos saber, antes de integrar, si el YAML de una API bancaria cuenta el mismo negocio que el Service Domain BIAN con el que se lo empareja. Hoy eso se mira a ojo, o no se mira.
+Queremos saber, antes de integrar, si el YAML de una API bancaria cuenta el mismo negocio que el Service Domain BIAN con el que se lo empareja. Hoy esa comparación no tiene un procedimiento que deje un número.
 
-En la mesa abrimos el archivo y el dominio. Paths, el \texttt{operationId}, los \texttt{\$ref}. Si el contrato dice \texttt{paymentRequest} y el dominio dice \texttt{PaymentOrder}, no queda un número. Sobre esa instancia calculamos S, E y C, y los tres entran en el AlignmentScore.
+En la mesa abrimos el archivo y el dominio. Paths, el \texttt{operationId}, los \texttt{\$ref}. Si el contrato dice \texttt{paymentRequest} y el dominio dice \texttt{PaymentOrder}, esa comparación no produce un número. Sobre esa instancia calculamos S, E y C, y los tres entran en el AlignmentScore.
 
-El 6 de noviembre de 2026 el parser firmó 296 de 296 YAML: 38 de Open Finance Brasil y 258 de BIAN v14. En I1 a I6 el S léxico quedó entre 0,00 y 0,03. MiniLM, sin ajuste nuestro, mueve cinco de esas siete de Nula a Baja. I4 se queda en Nula. I6, enrollments contra Payment Order Initiation, se queda en cero. Reino Unido, Berlin Group, STET y el resto de la lista pública no tienen score en este borrador.
+El 5 de diciembre de 2026 el parser firmó 64 de 70 archivos. Esos 70 son los 67 de las carpetas del corpus más tres Service Domains que T1 a T14 fijan y que también se firman. De esos 67, firman 61. El procedimiento recorre cada uno de esos 61 contra 242 Service Domains e informa el de mayor E. De esos 61, uno queda en Media, dos en Baja y 58 en Nula. Ninguno llega a Alta. Con el dominio fijado, T1 a T14 quedan en Nula. En T1, MiniLM es 0,61 y el score es 0,32: E es 0,06. Dos especialistas etiquetaron la muestra M1. Sus F1 son 0,8000 y 0,8485. No comparten falsos positivos ni falsos negativos. El kappa es 0,51. El F1 único sigue abierto.
 
-Lo que no entra ---banco emisor, 38$\times$258, el F1--- está en la sección de alcances.
+Lo que no entra es el YAML de un banco emisor y el despliegue. El cruce del corpus contra los 242 dominios sí entra. Está en el capítulo III.
 
 \vspace{0.4cm}
 \noindent\textbf{Palabras clave:} OpenAPI; BIAN; AlignmentScore; schema matching; API bancaria; alineación estructural.
@@ -58,7 +58,7 @@ Lo que no entra ---banco emisor, 38$\times$258, el F1--- está en la sección de
 % Draft, not closed. Do not treat this as a translation of the Spanish summary.
 % Read it aloud and replace any sentence you would not say in the defense.
 
-On 6 November 2026 the parser signed 38 Open Finance Brasil YAML files and 258 BIAN v14 domains, 296 of 296. Lexical S on I1--I6 sits between 0.00 and 0.03. The score we report is the cosine of paraphrase-multilingual-MiniLM-L12-v2, pretrained, not fine-tuned. I1, I2, I3a, I3b and I5 move from Nula to Baja. I4 stays Nula, at 0.35. I6, enrollments against Payment Order Initiation, stays at 0. UK Read/Write, the Berlin Group, STET, PolishAPI, the Czech standard, Australia, Payments NZ, Bahrain and the Nebras YAML are in the corpus. They have no score here. An issuing-bank file, the full 38$\times$258 cross-product and an F1 are out.
+On 5 December 2026 the parser signed 64 of 70 files. Those 70 are the 67 files in the corpus folders plus three BIAN service domains that T1--T14 fix and that are also signed. Of the 67, 61 sign. The procedure scores each of those 61 against 242 BIAN service domains and reports the domain with the highest structural score. Of those 61, one is Media, two are Baja and 58 are Nula: Alta, Media, Baja and Nula are the four bands of the protocol. None reaches Alta. With the domain fixed in advance, T1--T14 all sit at Nula. On T1, MiniLM is 0.61 and the score is 0.32, because E is 0.06. Two external raters labeled sample M1. Their F1 values are 0.8000 and 0.8485. They share no false positive and no false negative. Cohen's kappa is 0.51. A single F1 is still open: 14 rows wait for the advisor, who is not yet appointed. An issuing-bank YAML stays outside the study. The corpus scan is the result reported in Chapter III.
 
 \vspace{0.4cm}
 \noindent\textbf{Keywords:} OpenAPI; BIAN; AlignmentScore; schema matching; banking API; structural alignment.
@@ -66,8 +66,8 @@ On 6 November 2026 the parser signed 38 Open Finance Brasil YAML files and 258 B
 \chapter*{Introducción}
 \addcontentsline{toc}{chapter}{Introducción}
 
-El cruce entre el contrato que publica el banco y el Service Domain que usa el arquitecto se hace a ojo, o no se hace. El archivo trae paths, el verbo, el operationId y los \$ref. El dominio trae behaviors y objetos de negocio. Si uno dice \texttt{paymentRequest} y el otro \texttt{PaymentOrder}, no queda un número en el expediente.
+El cruce entre el contrato que publica el banco y el Service Domain que usa el arquitecto no tiene un procedimiento que deje un número, o no se hace. El archivo trae paths, el verbo, el operationId y los \$ref. El dominio trae behaviors y objetos de negocio. Si uno dice \texttt{paymentRequest} y el otro \texttt{PaymentOrder}, esa comparación no produce un número en el expediente.
 
-Ese número es el AlignmentScore. Sale de tres piezas: parecido de significado (S), correspondencia de la jerarquía REST (E) y cobertura de los conceptos del dominio (C). El objeto sigue siendo el contrato OpenAPI bancario. Open Finance Brasil es la parte del corpus que ya corrimos. Reino Unido, Berlin Group, STET, PolishAPI, Chequia, Australia, Nueva Zelanda, Baréin y Emiratos entran al mismo procedimiento y, en este borrador, todavía no tienen score.
+Ese número es el AlignmentScore. Sale de tres piezas: parecido de significado (S), correspondencia de la jerarquía REST (E) y cobertura de los conceptos del dominio (C). El objeto es el contrato OpenAPI bancario. El 5 de diciembre el procedimiento puntuó cada archivo firmado del corpus contra la referencia BIAN e informó el dominio de mayor E. De 61 archivos, uno queda en Media, dos en Baja y 58 en Nula.
 
-Los capítulos I y II fijan el objeto y de dónde sale cada score. El III trae I1 a I6. El IV no estira esas siete instancias al resto del corpus.
+Los capítulos I y II fijan el objeto y de dónde sale cada score. El III trae el dominio informado, la tipología de los pares, T1 a T14 con el dominio fijado, y la muestra M1. El IV no estira el score de un archivo al de otro.

@@ -1,0 +1,39 @@
+{
+  "id": "T12",
+  "contrato": "chequia-cobs/COBS_RuleBook_AISP_PISP_V09.0.0.0.yaml",
+  "bian": "PaymentOrderInitiation.yaml",
+  "corrida": true,
+  "S_lexico": 0.0675,
+  "E": 0.0777,
+  "C": 1.0,
+  "AlignmentScore_v0": 0.3818,
+  "nivel_v0": "Nula",
+  "n_operaciones_contrato": 50,
+  "n_operaciones_bian": 7,
+  "n_pares": 7,
+  "tags_bian": 4,
+  "tags_cubiertos": 4,
+  "sensibilidad_pesos": [
+    {
+      "pesos": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "score": 0.2571,
+      "nivel": "Nula"
+    },
+    {
+      "pesos": [
+        0.2,
+        0.5,
+        0.3
+      ],
+      "score": 0.3524,
+      "nivel": "Nula"
+    }
+  ],
+  "etiquetado": false,
+  "F1": null,
+  "kappa": null
+}

@@ -8,13 +8,13 @@ El \textit{open banking} deja el caso más seco. Desde 2018 la regulación brit�
 
 Casas et al.\ \cite{Casas2021} mapearon 47 estudios primarios. Solo el 40\,\% ancla un dominio concreto. El 68\,\% propone herramientas y el 43\,\% mejora la documentación. Golmohammadi et al.\ \cite{Golmohammadi2024}, sobre 92 trabajos de prueba REST, subrayan el costo de validar servicios ya desplegados. Farzi \cite{Farzi2021} acerca BIAN a la agilidad bancaria y deja dicha la distancia entre el \textit{to-be} y lo que corre.
 
-El 21 de noviembre de 2026 buscamos contratos bancarios que se puedan bajar sin cuenta. Aparecen, además de Open Finance Brasil, el Read/Write del Reino Unido (v4.0.1), el XS2A del Berlin Group (v1.3.16) y su openFinance, STET 1.6.3.2, PolishAPI 3.0, el estándar checo 9.0.0, el \textit{Consumer Data Right} australiano (banca 1.36.0), Payments NZ, el marco de Baréin y los YAML de Open Finance de Emiratos en el repositorio de Nebras. Son estándares de cuentas, pagos o ambos. Ninguno trae, en el propio archivo, un score contra un Service Domain BIAN.
+El 2 de diciembre de 2026 bajamos, sin cuenta, el Read/Write del Reino Unido (v4.0.1), el XS2A del Berlin Group (v1.3.16) y su openFinance, STET 1.6.3.2, PolishAPI 3.0, el estándar checo 9.0.0, el \textit{Consumer Data Right} australiano (banca 1.36.0), Payments NZ, el marco de Baréin y los YAML de Open Finance de Emiratos en el repositorio de Nebras. Son estándares de cuentas, pagos o ambos. Ninguno trae, en el propio archivo, un score contra un Service Domain BIAN.
 
 \section{Identificación y descripción del problema de estudio}
 
 El objeto no es un banco ni BIAN entero. Es el contrato OpenAPI 3.x con el que el sector describe la API. BIAN entra como modelo de referencia: Service Domains, con behaviors y business objects. La unidad de análisis es la operación del contrato frente al behavior o al objeto del dominio.
 
-En el día a día el desajuste se ve en los nombres. El contrato dice \texttt{paymentRequest} y el dominio dice \texttt{PaymentOrder}. Un PUT del dominio no tiene GET en el YAML, o al revés. En Open Finance Brasil, \texttt{payments} 4.0.0 publica \texttt{POST /pix/payments}. En BIAN v14, Payment Order Initiation llama a esa acción \texttt{Initiate}. \texttt{enrollments} 2.1.0 da de alta un dispositivo (FIDO). No es una orden de pago. Emparejarlo a la fuerza con ese dominio no mide alineación.
+En el día a día el desajuste se ve en los nombres. El contrato dice \texttt{paymentRequest} y el dominio dice \texttt{PaymentOrder}. Un PUT del dominio no tiene GET en el YAML, o al revés. En el Read/Write del Reino Unido la ruta de pagos termina en \texttt{payment}. En BIAN v14, Payment Order Initiation llama a esa acción \texttt{Initiate} y la cabeza del nombre es \texttt{initiation}. Emparejar esa ruta a la fuerza con ese dominio no mide alineación.
 
 BIAN también publica OpenAPI de sus dominios. No por eso medimos BIAN contra BIAN. El archivo que entra es el del estándar o del catálogo: \textit{paths}, \texttt{operationId} y \textit{schemas}. El dominio entra como negocio.
 
@@ -43,7 +43,7 @@ El problema que la tesis ataca está debajo. Hay lectura humana y hay \textit{sc
 \begin{enumerate}[label=P\arabic*.]
   \item ¿Qué correspondencias estructurales se pueden armar entre \textit{paths}, operaciones y \textit{schemas} del contrato y los artefactos del Service Domain?
   \item ¿Qué parecido de significado hay entre los nombres del YAML y los conceptos del dominio?
-  \item ¿Qué tipologías de desalineación aparecen en un mismo dominio: estructural, semántica, de modelado, de verbo HTTP?
+  \item ¿Qué tipologías de desalineación aparecen en un mismo dominio: estructural, semántica, de modelado y REST / contrato?
   \item ¿Se pueden juntar esas medidas en un indicador por instancia, el par contrato $\times$ Service Domain?
 \end{enumerate}
 
@@ -51,11 +51,11 @@ P1 la responde OE2. P2 la responde OE3. P3 no tiene un cuarto score: las tipolog
 
 \section{Objetivos}
 
-No hay mediciones previas del grupo. La línea de base son los archivos: el contrato OpenAPI bancario y el Service Domain contra el que se lo lee. El producto de esa línea es la tabla normalizada, S, E, C y el nivel. Tráfico, pruebas y el YAML ya desplegado no entran ahí.
+La línea de base son los archivos: el contrato OpenAPI bancario y la referencia BIAN v14. El producto es la tabla normalizada, S, E, C y el nivel del dominio que el procedimiento informa. Tráfico, pruebas y el YAML ya desplegado no entran ahí.
 
 \subsection{Objetivo general}
 
-Diseñar un modelo de alineación que calcule SemanticScore (S), StructuralScore (E), CoverageScore (C) y un AlignmentScore para un contrato OpenAPI bancario frente a un Service Domain BIAN. El prototipo ya calcula ese número. La corrida de todo el corpus contra todos los dominios queda fuera. También queda fuera el YAML de un banco emisor.
+Diseñar un modelo de alineación que calcule SemanticScore (S), StructuralScore (E), CoverageScore (C) y un AlignmentScore para un contrato OpenAPI bancario frente a un Service Domain BIAN. El prototipo calcula ese número. El procedimiento recorre cada archivo firmado del corpus contra los 242 Service Domains con operaciones e informa el de mayor E. Queda fuera el YAML de un banco emisor.
 
 El objetivo de más arriba, el del sector, es otro: que un equipo de arquitectura pueda cuantificar esa coherencia antes del despliegue, y bajar el retrabajo de adaptadores y la deriva entre el YAML y el modelo. Esta tesis no implementa ese cambio en un banco. La variable que sí se verifica es el AlignmentScore de cada instancia, en $[0,1]$, con su nivel. S, E y C son el producto de un paso. No reemplazan ese número.
 
@@ -63,9 +63,9 @@ El objetivo de más arriba, el del sector, es otro: que un equipo de arquitectur
 
 \begin{description}[style=nextline,leftmargin=2.2em]
   \item[OE1.] Normalizar el contrato y el dominio a una fila por operación: ruta, verbo, \texttt{operationId}, esquema y texto.
-  \item[OE2.] Emparejar operaciones de forma estructural, uno a uno, y calcular E.
+  \item[OE2.] Emparejar operaciones de forma estructural, en bloque, y calcular E.
   \item[OE3.] Calcular S sobre esos pares. Hay un S léxico y un S con MiniLM. El segundo no se ajusta con datos nuestros.
-  \item[OE4.] Integrar S, E y C en el AlignmentScore y asignar el nivel. Precision, recall, F1 y kappa quedan definidos, y todavía no tienen número.
+  \item[OE4.] Integrar S, E y C en el AlignmentScore y asignar el nivel. Precisión, recall y F1 quedaron en dos lecturas de M1. El kappa es 0,51. El F1 único no está.
 \end{description}
 
 \begin{table}[H]
@@ -78,7 +78,7 @@ El objetivo de más arriba, el del sector, es otro: que un equipo de arquitectur
     ID & Entrada & Salida \\
     \midrule
     OE1 & El contrato y el Service Domain & Una fila por operación: ruta, verbo, \texttt{operationId}, esquema y texto \\
-    OE2 & Esas filas & Pares uno a uno, y E en $[0,1]$ \\
+    OE2 & Esas filas & Pares de la asignación en bloque, y E en $[0,1]$ \\
     OE3 & Los pares que OE2 congeló & S léxico y S con MiniLM, los dos en $[0,1]$. El oficial es el segundo \\
     OE4 & S, E y las filas de OE1 & C, el AlignmentScore y el nivel \\
     \bottomrule
@@ -87,13 +87,17 @@ El objetivo de más arriba, el del sector, es otro: que un equipo de arquitectur
 
 \section{Metodología}
 
-No hay una hipótesis que contrastar en este borrador. El artefacto es el modelo S, E y C: investigación tecnológica, de diseño. No encuestamos a nadie. Otra persona puede correr el procedimiento. Los números de más abajo ya salieron, y solo de una parte del corpus.
+H1 a H4, en la sección de hipótesis de trabajo, son proposiciones de diseño. Dicen cómo esperamos que se comporte el instrumento. No son hipótesis estadísticas y no las contrastamos con una prueba. El artefacto es el modelo S, E y C: investigación tecnológica, de diseño. No encuestamos a nadie. Otra persona puede correr el procedimiento.
 
-Cinco pasos. Primero se fija el modelo: entradas, S, E, C, la media de los tres y los cortes de nivel. Esos cortes (0,80 / 0,60 / 0,40) son convención de diseño. No salen de etiquetas. Segundo, se adquiere el YAML y se deja en tabla: operación, ruta, verbo, esquema, texto. No armamos grafo ni RDF. Tercero, el greedy estructural. Cuarto, el S, léxico y luego MiniLM, sobre los pares que el tercero congeló. Quinto, C y el AlignmentScore.
+Lo que sí contrastamos, el 4 de diciembre de 2026, es el veredicto de dos especialistas contra la asignación del protocolo 2, en 73 filas de la muestra M1. No contrastamos los cortes de nivel. No contrastamos el AlignmentScore de T1 a T14.
 
-El corpus de la tesis son los contratos públicos que el 21 de noviembre se podían bajar sin cuenta (capítulo III, tabla del corpus). El piloto ya parseó 38 YAML de Open Finance Brasil y 258 Service Domains de BIAN v14, 296 de 296. El score no es ese cruce. Es siete instancias. Los estándares en inglés (Reino Unido, Berlin Group, STET, Polonia, Chequia, Australia y los demás de esa tabla) entran al mismo procedimiento. En este borrador todavía no tienen score.
+Cinco pasos. Primero se fija el modelo: entradas, S, E, C, la media de los tres y los cortes de nivel. Esos cortes (0,80 / 0,60 / 0,40) son convención de diseño. No salen de etiquetas. Segundo, se adquiere el YAML y se deja en tabla: operación, ruta, verbo, esquema, texto. No armamos grafo ni RDF. Tercero, la asignación estructural en bloque. Cuarto, el S, léxico y luego MiniLM, sobre los pares que el tercero congeló. Quinto, C y el AlignmentScore.
 
-Etiquetamos por separado, match o no-match según el recurso de negocio, no según el verbo. Si no coincidimos, adjudica el asesor. El asesor sigue por designar. Hasta entonces no hay kappa ni F1. I6 quedó en cero. Eso no es nuestra etiqueta.
+El corpus de la tesis son los contratos públicos del capítulo III. El 5 de diciembre de 2026 el parser firmó 64 de 70 archivos: los 67 de las carpetas del corpus, de los cuales 61 firman, más tres Service Domains que T1 a T14 fijan y que también firman. La muestra de score es T1 a T14, con el dominio fijado en \path{config/process.yml}. Esas filas no son una muestra al azar. T1 y T2 comparten el YAML de cuentas del Reino Unido. Lo mismo ocurre en XS2A, STET, Chequia y Australia.
+
+La población es cualquier par OpenAPI bancario $\times$ Service Domain. Los YAML salen de los repositorios públicos de cada estándar y de \texttt{bian-official/public}, release 14.0.0, commit \texttt{b58bf4c}. No hay datos de clientes. No hay YAML de un banco emisor. El especialista recibió la hoja en blanco. No recibió scores ni la clave del equipo. openFinance del Berlin Group no entró a M1: la licencia no está leída. No hay un comité de ética en este trabajo.
+
+Etiquetamos por separado, según el recurso de negocio, no según el verbo. Junior Sanchez Encalada y Daniel Olano Burga lo hicieron el 4 de diciembre de 2026. Alex y Dennis no etiquetaron esa muestra. Si no coinciden, adjudica el asesor. El asesor sigue por designar. Hay dos F1 y un kappa. No hay F1 único: 14 filas siguen abiertas.
 
 El despliegue, el \textit{fuzzing} y la latencia no entran. Tampoco usamos el contrato como entrada de una prueba \cite{Ehsan2022,Golmohammadi2024}. FDX existe para Estados Unidos y Canadá, y el YAML no se baja sin registro.
 

@@ -1,0 +1,39 @@
+{
+  "id": "T8",
+  "contrato": "berlin-group-openfinance/core/BG_oFA_PIS_v2.4.1_20260713.openapi.yaml",
+  "bian": "PaymentOrderInitiation.yaml",
+  "corrida": true,
+  "S_lexico": 0.1036,
+  "E": 0.2152,
+  "C": 0.75,
+  "AlignmentScore_v0": 0.3563,
+  "nivel_v0": "Nula",
+  "n_operaciones_contrato": 12,
+  "n_operaciones_bian": 7,
+  "n_pares": 5,
+  "tags_bian": 4,
+  "tags_cubiertos": 3,
+  "sensibilidad_pesos": [
+    {
+      "pesos": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "score": 0.2663,
+      "nivel": "Nula"
+    },
+    {
+      "pesos": [
+        0.2,
+        0.5,
+        0.3
+      ],
+      "score": 0.3533,
+      "nivel": "Nula"
+    }
+  ],
+  "etiquetado": false,
+  "F1": null,
+  "kappa": null
+}

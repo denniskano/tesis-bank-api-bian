@@ -1,0 +1,37 @@
+<mxfile host="app.diagrams.net" agent="Cursor" version="32.7.4">
+  <diagram id="objeto" name="Objeto">
+    <mxGraphModel dx="1200" dy="700" grid="1" gridSize="8" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="880" pageHeight="460" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="obj" value="&lt;font style=&quot;font-size:17px&quot;&gt;&lt;b&gt;Objeto&lt;/b&gt;&lt;/font&gt;&lt;br&gt;El contrato OpenAPI bancario, el archivo entero." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF4E8;strokeColor=#8A5A2A;fontSize=15;fontColor=#1B2838;align=left;verticalAlign=middle;spacingLeft=12;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="16" y="16" width="250" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="uni" value="&lt;font style=&quot;font-size:17px&quot;&gt;&lt;b&gt;Unidad&lt;/b&gt;&lt;/font&gt;&lt;br&gt;Una operación del contrato frente a una operación del dominio." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E7EEF6;strokeColor=#234E70;fontSize=15;fontColor=#1B2838;align=left;verticalAlign=middle;spacingLeft=12;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="306" y="16" width="268" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="prod" value="&lt;font style=&quot;font-size:17px&quot;&gt;&lt;b&gt;Producto&lt;/b&gt;&lt;/font&gt;&lt;br&gt;Dominio de mayor E, con S, E, C, score y nivel." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCEFE1;strokeColor=#1F6B3A;fontSize=15;fontColor=#1B2838;align=left;verticalAlign=middle;spacingLeft=12;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="614" y="16" width="250" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="ejem" value="Ejemplo ilustrativo. No es un par de la corrida." style="swimlane;fontStyle=1;align=left;startSize=32;horizontal=1;collapsible=0;rounded=0;whiteSpace=wrap;html=1;fontSize=15;fillColor=#F8F4EA;strokeColor=#8A6A12;fontColor=#1B2838;swimlaneFillColor=#FFFcf5;spacingLeft=10;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
+          <mxGeometry x="16" y="168" width="848" height="250" as="geometry"/>
+        </mxCell>
+        <mxCell id="cej" value="&lt;font style=&quot;font-size:16px&quot;&gt;&lt;b&gt;Contrato&lt;/b&gt;&lt;/font&gt;&lt;br&gt;POST /payment-orders&lt;br&gt;GET /payment-orders/{id}&lt;br&gt;esquema PaymentOrder" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8A5A2A;fontSize=15;fontColor=#1B2838;align=left;verticalAlign=middle;spacingLeft=12;strokeWidth=1.3;" vertex="1" parent="ejem">
+          <mxGeometry x="16" y="48" width="390" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="cej2" value="&lt;font style=&quot;font-size:16px&quot;&gt;&lt;b&gt;Dominio&lt;/b&gt;&lt;/font&gt;&lt;br&gt;behavior Initiate&lt;br&gt;behavior Retrieve&lt;br&gt;business object PaymentAmount" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#234E70;fontSize=15;fontColor=#1B2838;align=left;verticalAlign=middle;spacingLeft=12;strokeWidth=1.3;" vertex="1" parent="ejem">
+          <mxGeometry x="430" y="48" width="400" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="nota" value="El procedimiento informa el dominio de mayor E. No obliga el dominio de este dibujo." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;fontColor=#6B5010;fontStyle=2;" vertex="1" parent="ejem">
+          <mxGeometry x="16" y="196" width="810" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="a1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.6;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="obj" target="uni">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.6;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="uni" target="prod">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -4,15 +4,15 @@ El objeto no es un banco ni BIAN entero. Son los contratos OpenAPI con los que e
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.92\textwidth]{Figura_01_Contexto}
-  \caption{Contexto: arquitectura API bancaria, BIAN, OpenAPI y modelo S/E/C}
+  \includegraphics[width=\textwidth]{contexto.pdf}
+  \caption{Contexto: el contrato OpenAPI, la referencia BIAN y el AlignmentScore}
   \label{fig:contexto}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.88\textwidth]{Figura_02_Objeto_Unidad_Analisis}
-  \caption{Objeto, referencia BIAN, unidad de análisis y producto del modelo}
+  \includegraphics[width=\textwidth]{objeto.pdf}
+  \caption{Objeto, unidad de análisis y producto. El ejemplo de abajo no es un par medido}
   \label{fig:objeto}
 \end{figure}
 
@@ -31,7 +31,7 @@ El objeto no es un banco ni BIAN entero. Son los contratos OpenAPI con los que e
   \end{tabular}
 \end{table}
 
-Cada instancia se nombra con la fuente, el dominio y la versión. I1 es \texttt{accounts} 2.4.2 contra Savings Account. El corpus público del capítulo III amplía las fuentes. No cambia el objeto.
+Cada instancia se nombra con la fuente, el dominio y la versión. T1 es el YAML de cuentas del Reino Unido contra Savings Account. El corpus público del capítulo III es la lista de fuentes. No cambia el objeto.
 
 \begin{table}[H]
   \centering
@@ -66,7 +66,7 @@ El ámbito es el archivo público, no el banco. La tabla fija sector, artefactos
     Artefactos & Contratos OpenAPI o Swagger públicos, y Service Domains BIAN v14 \\
     Técnica & Análisis estructural y similitud semántica \\
     Geografía & No restringida. Los casos son documentación pública \\
-    Tiempo & Especificaciones vigentes en 2024--2026. La lista de corpus se cerró el 21 de noviembre de 2026 \\
+    Tiempo & Especificaciones vigentes en 2024--2026. La lista de corpus se cerró el 2 de diciembre de 2026 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -74,7 +74,7 @@ El ámbito es el archivo público, no el banco. La tabla fija sector, artefactos
 \section{Alcances y limitaciones}
 \label{sec:alcances}
 
-El modelo ya está en un prototipo, y el piloto de siete instancias ya tiene número. La tabla separa eso de lo que sigue fuera: el YAML de un banco emisor, la corrida de todo el corpus contra los 258 dominios, y el despliegue. Los demás estándares públicos entran al corpus y, en este borrador, no tienen score.
+El procedimiento ya recorre cada archivo firmado del corpus contra los 242 dominios firmados e informa el de mayor E. La tabla separa eso de lo que sigue fuera: el YAML de un banco emisor y el despliegue. El YAML de openFinance no se reproduce. Su score sí está.
 
 \begin{table}[H]
   \centering
@@ -87,10 +87,10 @@ El modelo ya está en un prototipo, y el piloto de siete instancias ya tiene nú
     \midrule
     Medir alineación estructural y semántica entre un contrato OpenAPI y un Service Domain & No desplegar APIs \\
     Dejar métricas que otra persona pueda repetir & No sustituir una certificación ni una auditoría legal \\
-    El modelo S, E, C y el AlignmentScore & No puntuar los 258 dominios contra todo el corpus \\
+    El modelo S, E, C y el AlignmentScore & No desplegar, y no meter el YAML de un banco emisor \\
     El corpus de contratos públicos del capítulo III & FDX y los PDF sin YAML no entran al parser \\
-    El prototipo y el piloto de siete instancias, ya corrido & El resto del corpus todavía no tiene score \\
-    Niveles Alta, Media, Baja y Nula & Los cortes son convención. No hay F1 \\
+    Cada archivo firmado contra los 242 dominios, con dominio informado por E & T1 a T14 fijan el dominio de antemano y no sustituyen esa lectura \\
+    Niveles Alta, Media, Baja y Nula, y las cuatro tipologías leídas en los pares & Los cortes son convención. Hay dos F1. No hay F1 único \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -125,7 +125,7 @@ El tema cae en representación de conocimiento y en redes semánticas. No es tes
 
 \section{Hipótesis de trabajo}
 
-No las contrastamos en este borrador. Cada una nombra el producto de un objetivo y el ratio que se mediría cuando haya etiquetas.
+No las borramos y no añadimos otra. Cada una nombra el producto de un objetivo. Son proposiciones de diseño, las mismas que el apartado de metodología llama así. No son hipótesis estadísticas.
 
 \begin{enumerate}
   \item H1, ligada a OE1. Normalizar el contrato y el dominio en la misma tabla permite calcular S, E y C. El ratio es la completitud de la extracción.
@@ -136,7 +136,9 @@ No las contrastamos en este borrador. Cada una nombra el producto de un objetivo
 
 \section{Factores y ratios}
 
-Los factores son decisiones de diseño. Los ratios son los números. En esta corrida los factores ya están elegidos: tabla y no grafo, greedy con los pesos 0,40 / 0,25 / 0,20 / 0,15, S léxico y MiniLM, pesos iguales en el score oficial.
+Los factores son decisiones de diseño. Los ratios son los números. En la corrida del 5 de diciembre los factores ya están elegidos: tabla y no grafo, asignación en bloque, seis pesos en E (0,25 / 0,10 / 0,20 / 0,15 / 0,15 / 0,15), S léxico y MiniLM, pesos iguales en el score oficial.
+
+Lo que fijamos nosotros, y no sale de etiquetas, es independiente de diseño: los pesos de E, la puerta, el modelo MiniLM y la regla de C. Lo que sale de la corrida del 5 de diciembre es dependiente de esa corrida: S, E, C, AlignmentScore y nivel, en T1 a T14. Lo que sale del etiquetado es otra dependiente: el veredicto de cada fila de M1, y de ahí la precisión, el recall y el F1 de cada especialista, más el kappa entre ellos. Alta, Media, Baja y Nula no son una variable validada. Son cortes de diseño.
 
 \begin{table}[H]
   \centering
@@ -158,7 +160,7 @@ Los factores son decisiones de diseño. Los ratios son los números. En esta cor
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.98\textwidth]{Figura_04_Cadena_Objetivos}
+  \includegraphics[width=\textwidth]{cadena.pdf}
   \caption{Cadena: normalizar, calcular S, E y C, integrar el AlignmentScore}
   \label{fig:cadena}
 \end{figure}

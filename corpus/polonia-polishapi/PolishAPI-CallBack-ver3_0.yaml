@@ -1,0 +1,1409 @@
+swagger: "2.0"
+info:
+  version: "3_0"
+  title: "Polish API"
+  description: "Specyfikacja interfejsu wywołań zwrotnych dla usług świadczonych przez strony trzecie w oparciu o dostęp do rachunków płatniczych. Przygotowane przez Związek Banków Polskich i podmioty współpracujące / Specification of the callback interface for services provided by third party comapnies, based on access to payment accounts. Prepared by the Polish Bank Association and its affiliates"
+host: callbackUrl
+basePath: /
+schemes:
+  - https
+consumes:
+  - application/json
+produces:
+  - application/json
+tags:
+- name: "AS"
+  description: "Usługa Autoryzacji / Authorization Service"
+- name: "PIS"
+  description: "Usługi Inicjacji Płatności / Payment Initiation Services"
+- name: "AIS"
+  description: "Usługa Informacji o Koncie / Account Information Service"
+parameters:
+  xApiKeyParam:
+     name: X-API-Key
+     in: header
+     required: true
+     type: string
+     description: "Wartość nagłowka X-API-Key należy pobrać z odpowiedniego, wcześniejszego żądania, na które żądanie interfejsu zwrotnego jest odpowiedzią. / The value of the X-API-Key should be taken from the appropriate preceding request that the callback request is response to."
+  acceptEncodingParam:
+    name: Accept-Encoding
+    in: header
+    required: true
+    type: string
+    enum:
+      - gzip
+      - deflate
+    description: "Gzip, deflate"
+  acceptLanguageParam:
+    name: Accept-Language
+    in: header
+    required: true
+    type: string
+    description: "Preferowany język odpowiedzi / Prefered language of response"
+  acceptCharsetParam:
+    name: Accept-Charset
+    in: header
+    required: true
+    type: string
+    enum:
+      - utf-8
+    description: "UTF-8"
+  xjwsSignatureParam:
+     name: X-JWS-SIGNATURE
+     in: header
+     required: true
+     type: string
+     description: "Osobny podpis JWS treści payloadu / Detached JWS signature of the body of the payload"
+paths: 
+  /v3_0.1/auth/v3_0.1/authorizeExtCallBack:
+      x-swagger-router-controller: as
+      post:
+        summary: "Zwrot informacji o kodzie autoryzacji OAuth2 po przeprowadzeniu przez EAT procedury silnego uwierzytelnienia PSU / Return information about OAuth2 authorization code after PSU SCA procedure performed by EAT"
+        operationId: authorizeExtCallBack
+        parameters:
+        - $ref: "#/parameters/xApiKeyParam"
+        - $ref: "#/parameters/acceptEncodingParam"
+        - $ref: "#/parameters/acceptLanguageParam"
+        - $ref: "#/parameters/acceptCharsetParam"
+        - $ref: "#/parameters/xjwsSignatureParam"
+        - name: authorizationData
+          in: body
+          description: "Dane z kodem autoryzacyjnym OAuth2 oraz inne istotne dane autoryzacyjne / Data with OAuth2 authorization code and other essential authorization data"
+          required: true
+          schema:
+            $ref: "#/definitions/AuthorizationDataRequest"
+        tags:
+          - AS
+        responses:
+          "200":
+            description: Powodzenie / Success
+            schema:
+              $ref: "#/definitions/CallBackResponse"
+            headers:
+              Date:
+                type: string
+                description: "Żądanie znacznika czasu w formacie RFC 5322 / Request timestamp in RFC 5322 date and time format"
+              Content-Type:
+                type: string
+                description: "Standardowy nagłówek HTTP; Reprezentuje format payloadu zwróconego w odpowiedzi / Standard HTTP Header; Represents the format of the payload returned in the response"
+              Content-Encoding:
+                type: string
+                description: "Gzip, deflate"
+                #required: false
+              X-JWS-SIGNATURE:
+                type: string
+                description: "Osobny podpis JWS treści zwróconej odpowiedzi / Detached JWS signature of the body of the response"
+          "400":
+            description:  "Błędne żądanie / Bad request"
+            schema:
+              $ref: "#/definitions/Error"
+          "401":
+            description:  "Nieautoryzowany dostęp / Unauthorized"
+            schema:
+              $ref: "#/definitions/Error"
+          "405":
+            description:  "Metoda niedozwolona / Method Not Allowed"
+            schema:
+              $ref: "#/definitions/Error"
+          "406":
+            description:  "Niedozwolone / Not Acceptable"
+            schema:
+              $ref: "#/definitions/Error"
+          "415":
+            description:  "Nieznany sposób żądania / Unsupported Media Type"
+            schema:
+              $ref: "#/definitions/Error"
+          "422":
+            description:  "Jednostka nieprzetwarzalna / Unprocessable entity"
+            schema:
+              $ref: "#/definitions/Error"
+          "500":
+            description: "Wewnętrzny błąd serwera / Internal Server Error"
+            schema:
+              $ref: "#/definitions/Error"
+          "503":
+            description: "Usługa niedostępna / Usługa niedostępna / Service Unavailable"
+            schema:
+              $ref: "#/definitions/Error"
+        security:
+          - ApiKeyAuth: []
+  /v3_0.1/payments/v3_0.1/paymentCallBack:
+      x-swagger-router-controller: pis
+      post:
+        summary: "Zwrot informacji o statusie płatności / Return information about payment status"
+        operationId: paymentCallBack
+        parameters:
+        - $ref: "#/parameters/xApiKeyParam"
+        - $ref: "#/parameters/acceptEncodingParam"
+        - $ref: "#/parameters/acceptLanguageParam"
+        - $ref: "#/parameters/acceptCharsetParam"
+        - $ref: "#/parameters/xjwsSignatureParam"
+        - name: paymentStatusInfoData
+          in: body
+          description: "Dane z informacjami o statusie płatności / Data with payment status information"
+          required: true
+          schema:
+            $ref: "#/definitions/PaymentCallBackRequest"
+        tags:
+          - PIS
+        responses:
+          "200":
+            description: Powodzenie / Success
+            schema:
+              $ref: "#/definitions/CallBackResponse"
+            headers:
+              Date:
+                type: string
+                description: "Żądanie znacznika czasu w formacie RFC 5322 / Request timestamp in RFC 5322 date and time format"
+              Content-Type:
+                type: string
+                description: "Standardowy nagłówek HTTP; Reprezentuje format payloadu zwróconego w odpowiedzi / Standard HTTP Header; Represents the format of the payload returned in the response"
+              Content-Encoding:
+                type: string
+                description: "Gzip, deflate"
+                #required: false
+              X-JWS-SIGNATURE:
+                type: string
+                description: "Osobny podpis JWS treści zwróconej odpowiedzi / Detached JWS signature of the body of the response"
+          "400":
+            description:  "Błędne żądanie / Bad request"
+            schema:
+              $ref: "#/definitions/Error"
+          "401":
+            description:  "Nieautoryzowany dostęp / Unauthorized"
+            schema:
+              $ref: "#/definitions/Error"
+          "405":
+            description:  "Metoda niedozwolona / Method Not Allowed"
+            schema:
+              $ref: "#/definitions/Error"
+          "406":
+            description:  "Niedozwolone / Not Acceptable"
+            schema:
+              $ref: "#/definitions/Error"
+          "415":
+            description:  "Nieznany sposób żądania / Unsupported Media Type"
+            schema:
+              $ref: "#/definitions/Error"
+          "422":
+            description:  "Jednostka nieprzetwarzalna / Unprocessable entity"
+            schema:
+              $ref: "#/definitions/Error"
+          "500":
+            description: "Wewnętrzny błąd serwera / Internal Server Error"
+            schema:
+              $ref: "#/definitions/Error"
+          "503":
+            description: "Usługa niedostępna / Usługa niedostępna / Service Unavailable"
+            schema:
+              $ref: "#/definitions/Error"
+        security:
+          - ApiKeyAuth: []
+  /v3_0.1/payments/v3_0.1/bundleCallBack:
+      x-swagger-router-controller: pis
+      post:
+        summary: "Informacja zwrotna dotycząca statusu paczki płatności / Return information about bundle of payments status"
+        operationId: bundleCallBack
+        parameters:
+        - $ref: "#/parameters/xApiKeyParam"
+        - $ref: "#/parameters/acceptEncodingParam"
+        - $ref: "#/parameters/acceptLanguageParam"
+        - $ref: "#/parameters/acceptCharsetParam"
+        - $ref: "#/parameters/xjwsSignatureParam"
+        - name: bundleStatusInfoData
+          in: body
+          description: "Dane zawierające informacje o statusie paczki płatności / Data with bundle of payments status information"
+          required: true
+          schema:
+            $ref: "#/definitions/BundleCallBackRequest"
+        tags:
+          - PIS
+        responses:
+          "200":
+            description: Powodzenie / Success
+            schema:
+              $ref: "#/definitions/CallBackResponse"
+            headers:
+              Date:
+                type: string
+                description: "Żądanie znacznika czasu w formacie RFC 5322 / Request timestamp in RFC 5322 date and time format"
+              Content-Type:
+                type: string
+                description: "Standardowy nagłówek HTTP; Reprezentuje format payloadu zwróconego w odpowiedzi / Standard HTTP Header; Represents the format of the payload returned in the response"
+              Content-Encoding:
+                type: string
+                description: "Gzip, deflate"
+                #required: false
+              X-JWS-SIGNATURE:
+                type: string
+                description: "Osobny podpis JWS treści zwróconej odpowiedzi / Detached JWS signature of the body of the response"
+          "400":
+            description:  "Błędne żądanie / Bad request"
+            schema:
+              $ref: "#/definitions/Error"
+          "401":
+            description:  "Nieautoryzowany dostęp / Unauthorized"
+            schema:
+              $ref: "#/definitions/Error"
+          "405":
+            description:  "Metoda niedozwolona / Method Not Allowed"
+            schema:
+              $ref: "#/definitions/Error"
+          "406":
+            description:  "Niedozwolone / Not Acceptable"
+            schema:
+              $ref: "#/definitions/Error"
+          "415":
+            description:  "Nieznany sposób żądania / Unsupported Media Type"
+            schema:
+              $ref: "#/definitions/Error"
+          "422":
+            description:  "Jednostka nieprzetwarzalna / Unprocessable entity"
+            schema:
+              $ref: "#/definitions/Error"
+          "500":
+            description: "Wewnętrzny błąd serwera / Internal Server Error"
+            schema:
+              $ref: "#/definitions/Error"
+          "503":
+            description: "Usługa niedostępna / Service Unavailable"
+            schema:
+              $ref: "#/definitions/Error"
+        security:
+          - ApiKeyAuth: []
+  /v3_0.1/payments/v3_0.1/recurringPaymentCallBack:
+      x-swagger-router-controller: pis
+      post:
+        summary: "Informacja zwrotna o statusie płatności cyklicznej / Return information about the status of recurring payment"
+        operationId: recurringPaymentCallBack
+        parameters:
+        - $ref: "#/parameters/xApiKeyParam"
+        - $ref: "#/parameters/acceptEncodingParam"
+        - $ref: "#/parameters/acceptLanguageParam"
+        - $ref: "#/parameters/acceptCharsetParam"
+        - $ref: "#/parameters/xjwsSignatureParam"
+        - name: recurringPaymentStatusInfoData
+          in: body
+          description: "Dane zawierające informacje o statusie płatności cyklicznej / Data with recurring payment status information"
+          required: true
+          schema:
+            $ref: "#/definitions/RecurringPaymentCallBackRequest"
+        tags:
+          - PIS
+        responses:
+          "200":
+            description: Powodzenie / Success
+            schema:
+              $ref: "#/definitions/CallBackResponse"
+            headers:
+              Date:
+                type: string
+                description: "Żądanie znacznika czasu w formacie RFC 5322 / Request timestamp in RFC 5322 date and time format"
+              Content-Type:
+                type: string
+                description: "Standardowy nagłówek HTTP; Reprezentuje format payloadu zwróconego w odpowiedzi / Standard HTTP Header; Represents the format of the payload returned in the response"
+              Content-Encoding:
+                type: string
+                description: "Gzip, deflate"
+                #required: false
+              X-JWS-SIGNATURE:
+                type: string
+                description: "Osobny podpis JWS treści zwróconej odpowiedzi / Detached JWS signature of the body of the response"
+          "400":
+            description:  "Błędne żądanie / Bad request"
+            schema:
+              $ref: "#/definitions/Error"
+          "401":
+            description:  "Nieautoryzowany dostęp / Unauthorized"
+            schema:
+              $ref: "#/definitions/Error"
+          "405":
+            description:  "Metoda niedozwolona / Method Not Allowed"
+            schema:
+              $ref: "#/definitions/Error"
+          "406":
+            description:  "Niedozwolone / Not Acceptable"
+            schema:
+              $ref: "#/definitions/Error"
+          "415":
+            description:  "Nieznany sposób żądania / Unsupported Media Type"
+            schema:
+              $ref: "#/definitions/Error"
+          "422":
+            description:  "Jednostka nieprzetwarzalna / Unprocessable entity"
+            schema:
+              $ref: "#/definitions/Error"
+          "500":
+            description: "Wewnętrzny błąd serwera / Internal Server Error"
+            schema:
+              $ref: "#/definitions/Error"
+          "503":
+            description: "Usługa niedostępna / Service Unavailable"
+            schema:
+              $ref: "#/definitions/Error"
+        security:
+          - ApiKeyAuth: []
+  /v3_0.1/accounts/v3_0.1/accountsCallBack:
+      x-swagger-router-controller: ais
+      post:
+        summary: "Zwrot informacji o rachunkach płatniczych użytkownika w odpowiedzi na żądanie asynchroniczne / Return information about user's payment accounts for asynchronous call"
+        operationId: accountsCallBack
+        parameters:
+        - $ref: "#/parameters/xApiKeyParam"
+        - $ref: "#/parameters/acceptEncodingParam"
+        - $ref: "#/parameters/acceptLanguageParam"
+        - $ref: "#/parameters/acceptCharsetParam"
+        - $ref: "#/parameters/xjwsSignatureParam"
+        - name: accountsData
+          in: body
+          description: "Dane dotyczące żądanych rachunków / Data with Accounts Requested"
+          required: true
+          schema:
+            $ref: "#/definitions/AccountsRequest"
+        tags:
+          - AIS
+        responses:
+          "200":
+            description: Powodzenie / Success
+            schema:
+              $ref: "#/definitions/CallBackResponse"
+            headers:
+              Date:
+                type: string
+                description: "Żądanie znacznika czasu w formacie RFC 5322 / Request timestamp in RFC 5322 date and time format"
+              Content-Type:
+                type: string
+                description: "Standardowy nagłówek HTTP; Reprezentuje format payloadu zwróconego w odpowiedzi / Standard HTTP Header; Represents the format of the payload returned in the response"
+              Content-Encoding:
+                type: string
+                description: "Gzip, deflate"
+                #required: false
+              X-JWS-SIGNATURE:
+                type: string
+                description: "Osobny podpis JWS treści zwróconej odpowiedzi / Detached JWS signature of the body of the response"
+          "400":
+            description:  "Błędne żądanie / Bad request"
+            schema:
+              $ref: "#/definitions/Error"
+          "401":
+            description:  "Nieautoryzowany dostęp / Unauthorized"
+            schema:
+              $ref: "#/definitions/Error"
+          "405":
+            description:  "Metoda niedozwolona / Method Not Allowed"
+            schema:
+              $ref: "#/definitions/Error"
+          "406":
+            description:  "Niedozwolone / Not Acceptable"
+            schema:
+              $ref: "#/definitions/Error"
+          "415":
+            description:  "Nieznany sposób żądania / Unsupported Media Type"
+            schema:
+              $ref: "#/definitions/Error"
+          "422":
+            description:  "Jednostka nieprzetwarzalna / Unprocessable entity"
+            schema:
+              $ref: "#/definitions/Error"
+          "500":
+            description: "Wewnętrzny błąd serwera / Internal Server Error"
+            schema:
+              $ref: "#/definitions/Error"
+          "503":
+            description: "Usługa niedostępna / Service Unavailable"
+            schema:
+              $ref: "#/definitions/Error"
+        security:
+          - ApiKeyAuth: []
+  /v3_0.1/accounts/v3_0.1/transactionsDoneCallBack:
+      x-swagger-router-controller: ais
+      post:
+        summary: "Zwrot informacji o transakcjach wykonanych w odpowiedzi na żądanie asynchroniczne / Return information about transactions done for asynchronous call"
+        operationId: transactionsDoneCallBack
+        parameters:
+        - $ref: "#/parameters/xApiKeyParam"
+        - $ref: "#/parameters/acceptEncodingParam"
+        - $ref: "#/parameters/acceptLanguageParam"
+        - $ref: "#/parameters/acceptCharsetParam"
+        - $ref: "#/parameters/xjwsSignatureParam"
+        - name: transactionInfoData
+          in: body
+          description: "Dane dotyczące żądanej Transakcji / Data with Transactions Requested"
+          required: true
+          schema:
+            $ref: "#/definitions/TransactionDoneInfoRequest"
+        tags:
+          - AIS
+        responses:
+          "200":
+            description: Powodzenie / Success
+            schema:
+              $ref: "#/definitions/CallBackResponse"
+            headers:
+              Date:
+                type: string
+                description: "Żądanie znacznika czasu w formacie RFC 5322 / Request timestamp in RFC 5322 date and time format"
+              Content-Type:
+                type: string
+                description: "Standardowy nagłówek HTTP; Reprezentuje format payloadu zwróconego w odpowiedzi / Standard HTTP Header; Represents the format of the payload returned in the response"
+              Content-Encoding:
+                type: string
+                description: "Gzip, deflate"
+                #required: false
+              X-JWS-SIGNATURE:
+                type: string
+                description: "Osobny podpis JWS treści zwróconej odpowiedzi / Detached JWS signature of the body of the response"
+          "400":
+            description:  "Błędne żądanie / Bad request"
+            schema:
+              $ref: "#/definitions/Error"
+          "401":
+            description:  "Nieautoryzowany dostęp / Unauthorized"
+            schema:
+              $ref: "#/definitions/Error"
+          "405":
+            description:  "Metoda niedozwolona / Method Not Allowed"
+            schema:
+              $ref: "#/definitions/Error"
+          "406":
+            description:  "Niedozwolone / Not Acceptable"
+            schema:
+              $ref: "#/definitions/Error"
+          "415":
+            description:  "Nieznany sposób żądania / Unsupported Media Type"
+            schema:
+              $ref: "#/definitions/Error"
+          "422":
+            description:  "Jednostka nieprzetwarzalna / Unprocessable entity"
+            schema:
+              $ref: "#/definitions/Error"
+          "500":
+            description: "Wewnętrzny błąd serwera / Internal Server Error"
+            schema:
+              $ref: "#/definitions/Error"
+          "503":
+            description: "Usługa niedostępna / Service Unavailable"
+            schema:
+              $ref: "#/definitions/Error"
+        security:
+          - ApiKeyAuth: []
+  /v3_0.1/accounts/v3_0.1/transactionsPendingCallBack:
+      x-swagger-router-controller: ais
+      post:
+        summary: "Zwrot informacji o transakcjach oczekujących w odpowiedzi na żądanie asynchroniczne / Return information about transactions pending for asynchronous call"
+        operationId: transactionsPendingCallBack
+        parameters:
+        - $ref: "#/parameters/xApiKeyParam"
+        - $ref: "#/parameters/acceptEncodingParam"
+        - $ref: "#/parameters/acceptLanguageParam"
+        - $ref: "#/parameters/acceptCharsetParam"
+        - $ref: "#/parameters/xjwsSignatureParam"
+        - name: transactionInfoData
+          in: body
+          description: "Dane dotyczące żądanej transakcji / Data with Transactions Requested"
+          required: true
+          schema:
+            $ref: "#/definitions/TransactionPendingInfoRequest"
+        tags:
+          - AIS
+        responses:
+          "200":
+            description: Powodzenie / Success
+            schema:
+              $ref: "#/definitions/CallBackResponse"
+            headers:
+              Date:
+                type: string
+                description: "Żądanie znacznika czasu w formacie RFC 5322 / Request timestamp in RFC 5322 date and time format"
+              Content-Type:
+                type: string
+                description: "Standardowy nagłówek HTTP; Reprezentuje format payloadu zwróconego w odpowiedzi / Standard HTTP Header; Represents the format of the payload returned in the response"
+              Content-Encoding:
+                type: string
+                description: "Gzip, deflate"
+                #required: false
+              X-JWS-SIGNATURE:
+                type: string
+                description: "Osobny podpis JWS treści zwróconej odpowiedzi / Detached JWS signature of the body of the response"
+          "400":
+            description:  "Błędne żądanie / Bad request"
+            schema:
+              $ref: "#/definitions/Error"
+          "401":
+            description:  "Nieautoryzowany dostęp / Unauthorized"
+            schema:
+              $ref: "#/definitions/Error"
+          "405":
+            description:  "Metoda niedozwolona / Method Not Allowed"
+            schema:
+              $ref: "#/definitions/Error"
+          "406":
+            description:  "Niedozwolone / Not Acceptable"
+            schema:
+              $ref: "#/definitions/Error"
+          "415":
+            description:  "Nieznany sposób żądania / Unsupported Media Type"
+            schema:
+              $ref: "#/definitions/Error"
+          "422":
+            description:  "Jednostka nieprzetwarzalna / Unprocessable entity"
+            schema:
+              $ref: "#/definitions/Error"
+          "500":
+            description: "Wewnętrzny błąd serwera / Internal Server Error"
+            schema:
+              $ref: "#/definitions/Error"
+          "503":
+            description: "Usługa niedostępna / Service Unavailable"
+            schema:
+              $ref: "#/definitions/Error"
+        security:
+          - ApiKeyAuth: []
+  /v3_0.1/accounts/v3_0.1/transactionsRejectedCallBack:
+      x-swagger-router-controller: ais
+      post:
+        summary: "Zwrot informacji o transakcjach odrzuconych w odpowiedzi na żądanie asynchroniczne / Return information about transactions rejected for asynchronous call"
+        operationId: transactionsRejectedCallBack
+        parameters:
+        - $ref: "#/parameters/xApiKeyParam"
+        - $ref: "#/parameters/acceptEncodingParam"
+        - $ref: "#/parameters/acceptLanguageParam"
+        - $ref: "#/parameters/acceptCharsetParam"
+        - $ref: "#/parameters/xjwsSignatureParam"
+        - name: transactionInfoData
+          in: body
+          description: "Dane dotyczące żądanej transakcji / Data with Transactions Requested"
+          required: true
+          schema:
+            $ref: "#/definitions/TransactionRejectedInfoRequest"
+        tags:
+          - AIS
+        responses:
+          "200":
+            description: Powodzenie / Success
+            schema:
+              $ref: "#/definitions/CallBackResponse"
+            headers:
+              Date:
+                type: string
+                description: "Żądanie znacznika czasu w formacie RFC 5322 / Request timestamp in RFC 5322 date and time format"
+              Content-Type:
+                type: string
+                description: "Standardowy nagłówek HTTP; Reprezentuje format payloadu zwróconego w odpowiedzi / Standard HTTP Header; Represents the format of the payload returned in the response"
+              Content-Encoding:
+                type: string
+                description: "Gzip, deflate"
+                #required: false
+              X-JWS-SIGNATURE:
+                type: string
+                description: "Osobny podpis JWS treści zwróconej odpowiedzi / Detached JWS signature of the body of the response"
+          "400":
+            description:  "Błędne żądanie / Bad request"
+            schema:
+              $ref: "#/definitions/Error"
+          "401":
+            description:  "Nieautoryzowany dostęp / Unauthorized"
+            schema:
+              $ref: "#/definitions/Error"
+          "405":
+            description:  "Metoda niedozwolona / Method Not Allowed"
+            schema:
+              $ref: "#/definitions/Error"
+          "406":
+            description:  "Niedozwolone / Not Acceptable"
+            schema:
+              $ref: "#/definitions/Error"
+          "415":
+            description:  "Nieznany sposób żądania / Unsupported Media Type"
+            schema:
+              $ref: "#/definitions/Error"
+          "422":
+            description:  "Jednostka nieprzetwarzalna / Unprocessable entity"
+            schema:
+              $ref: "#/definitions/Error"
+          "500":
+            description: "Wewnętrzny błąd serwera / Internal Server Error"
+            schema:
+              $ref: "#/definitions/Error"
+          "503":
+            description: "Usługa niedostępna / Service Unavailable"
+            schema:
+              $ref: "#/definitions/Error"
+        security:
+          - ApiKeyAuth: []
+  /v3_0.1/accounts/v3_0.1/transactionsCancelledCallBack:
+      x-swagger-router-controller: ais
+      post:
+        summary: "Zwrot informacji o transakcjach anulowanych w odpowiedzi na żądanie asynchroniczne / Return information about transactions cancelled for asynchronous call"
+        operationId: transactionsCancelledCallBack
+        parameters:
+        - $ref: "#/parameters/xApiKeyParam"
+        - $ref: "#/parameters/acceptEncodingParam"
+        - $ref: "#/parameters/acceptLanguageParam"
+        - $ref: "#/parameters/acceptCharsetParam"
+        - $ref: "#/parameters/xjwsSignatureParam"
+        - name: transactionInfoData
+          in: body
+          description: "Dane dotyczące żądanej transakcji / Data with Transactions Requested"
+          required: true
+          schema:
+            $ref: "#/definitions/TransactionCancelledInfoRequest"
+        tags:
+          - AIS
+        responses:
+          "200":
+            description: Powodzenie / Success
+            schema:
+              $ref: "#/definitions/CallBackResponse"
+            headers:
+              Date:
+                type: string
+                description: "Żądanie znacznika czasu w formacie RFC 5322 / Request timestamp in RFC 5322 date and time format"
+              Content-Type:
+                type: string
+                description: "Standardowy nagłówek HTTP; Reprezentuje format payloadu zwróconego w odpowiedzi / Standard HTTP Header; Represents the format of the payload returned in the response"
+              Content-Encoding:
+                type: string
+                description: "Gzip, deflate"
+                #required: false
+              X-JWS-SIGNATURE:
+                type: string
+                description: "Osobny podpis JWS treści zwróconej odpowiedzi / Detached JWS signature of the body of the response"
+          "400":
+            description:  "Błędne żądanie / Bad request"
+            schema:
+              $ref: "#/definitions/Error"
+          "401":
+            description:  "Nieautoryzowany dostęp / Unauthorized"
+            schema:
+              $ref: "#/definitions/Error"
+          "405":
+            description:  "Metoda niedozwolona / Method Not Allowed"
+            schema:
+              $ref: "#/definitions/Error"
+          "406":
+            description:  "Niedozwolone / Not Acceptable"
+            schema:
+              $ref: "#/definitions/Error"
+          "415":
+            description:  "Nieznany sposób żądania / Unsupported Media Type"
+            schema:
+              $ref: "#/definitions/Error"
+          "422":
+            description:  "Jednostka nieprzetwarzalna / Unprocessable entity"
+            schema:
+              $ref: "#/definitions/Error"
+          "500":
+            description: "Wewnętrzny błąd serwera / Internal Server Error"
+            schema:
+              $ref: "#/definitions/Error"
+          "503":
+            description: "Usługa niedostępna / Service Unavailable"
+            schema:
+              $ref: "#/definitions/Error"
+        security:
+          - ApiKeyAuth: []
+  /v3_0.1/accounts/v3_0.1/transactionsScheduledCallBack:
+      x-swagger-router-controller: ais
+      post:
+        summary: "Zwrot informacji o transakcjach zaplanowanych w odpowiedzi na żądanie asynchroniczne / Return information about transactions scheduled for asynchronous call"
+        operationId: transactionsScheduledCallBack
+        parameters:
+        - $ref: "#/parameters/xApiKeyParam"
+        - $ref: "#/parameters/acceptEncodingParam"
+        - $ref: "#/parameters/acceptLanguageParam"
+        - $ref: "#/parameters/acceptCharsetParam"
+        - $ref: "#/parameters/xjwsSignatureParam"
+        - name: transactionInfoData
+          in: body
+          description: "Dane dotyczące żądanej transakcji / Data with Transactions Requested"
+          required: true
+          schema:
+            $ref: "#/definitions/TransactionScheduledInfoRequest"
+        tags:
+          - AIS
+        responses:
+          "200":
+            description: Powodzenie / Success
+            schema:
+              $ref: "#/definitions/CallBackResponse"
+            headers:
+              Date:
+                type: string
+                description: "Żądanie znacznika czasu w formacie RFC 5322 / Request timestamp in RFC 5322 date and time format"
+              Content-Type:
+                type: string
+                description: "Standardowy nagłówek HTTP; Reprezentuje format payloadu zwróconego w odpowiedzi / Standard HTTP Header; Represents the format of the payload returned in the response"
+              Content-Encoding:
+                type: string
+                description: "Gzip, deflate"
+                #required: false
+              X-JWS-SIGNATURE:
+                type: string
+                description: "Osobny podpis JWS treści zwróconej odpowiedzi / Detached JWS signature of the body of the response"
+          "400":
+            description:  "Błędne żądanie / Bad request"
+            schema:
+              $ref: "#/definitions/Error"
+          "401":
+            description:  "Nieautoryzowany dostęp / Unauthorized"
+            schema:
+              $ref: "#/definitions/Error"
+          "405":
+            description:  "Metoda niedozwolona / Method Not Allowed"
+            schema:
+              $ref: "#/definitions/Error"
+          "406":
+            description:  "Niedozwolone / Not Acceptable"
+            schema:
+              $ref: "#/definitions/Error"
+          "415":
+            description:  "Nieznany sposób żądania / Unsupported Media Type"
+            schema:
+              $ref: "#/definitions/Error"
+          "422":
+            description:  "Jednostka nieprzetwarzalna / Unprocessable entity"
+            schema:
+              $ref: "#/definitions/Error"
+          "500":
+            description: "Wewnętrzny błąd serwera / Internal Server Error"
+            schema:
+              $ref: "#/definitions/Error"
+          "503":
+            description: "Usługa niedostępna / Service Unavailable"
+            schema:
+              $ref: "#/definitions/Error"
+        security:
+          - ApiKeyAuth: []
+  /v3_0.1/accounts/v3_0.1/holdsCallBack:
+      x-swagger-router-controller: ais
+      post:
+        summary: "Zwrot informacji o blokadach w odpowiedzi na żądanie asynchroniczne / Return information about holds for asynchronous call"
+        operationId: holdsCallBack
+        parameters:
+        - $ref: "#/parameters/xApiKeyParam"
+        - $ref: "#/parameters/acceptEncodingParam"
+        - $ref: "#/parameters/acceptLanguageParam"
+        - $ref: "#/parameters/acceptCharsetParam"
+        - $ref: "#/parameters/xjwsSignatureParam"
+        - name: transactionInfoData
+          in: body
+          description: "Dane dotyczące żądanej blokady / Data with Holds Requested"
+          required: true
+          schema:
+            $ref: "#/definitions/HoldInfoRequest"
+        tags:
+          - AIS
+        responses:
+          "200":
+            description: Powodzenie / Success
+            schema:
+              $ref: "#/definitions/CallBackResponse"
+            headers:
+              Date:
+                type: string
+                description: "Żądanie znacznika czasu w formacie RFC 5322 / Request timestamp in RFC 5322 date and time format"
+              Content-Type:
+                type: string
+                description: "Standardowy nagłówek HTTP; Reprezentuje format payloadu zwróconego w odpowiedzi / Standard HTTP Header; Represents the format of the payload returned in the response"
+              Content-Encoding:
+                type: string
+                description: "Gzip, deflate"
+                #required: false
+              X-JWS-SIGNATURE:
+                type: string
+                description: "Osobny podpis JWS treści zwróconej odpowiedzi / Detached JWS signature of the body of the response"
+          "400":
+            description:  "Błędne żądanie / Bad request"
+            schema:
+              $ref: "#/definitions/Error"
+          "401":
+            description:  "Nieautoryzowany dostęp / Unauthorized"
+            schema:
+              $ref: "#/definitions/Error"
+          "405":
+            description:  "Metoda niedozwolona / Method Not Allowed"
+            schema:
+              $ref: "#/definitions/Error"
+          "406":
+            description:  "Niedozwolone / Not Acceptable"
+            schema:
+              $ref: "#/definitions/Error"
+          "415":
+            description:  "Nieznany sposób żądania / Unsupported Media Type"
+            schema:
+              $ref: "#/definitions/Error"
+          "422":
+            description:  "Jednostka nieprzetwarzalna / Unprocessable entity"
+            schema:
+              $ref: "#/definitions/Error"
+          "500":
+            description: "Wewnętrzny błąd serwera / Internal Server Error"
+            schema:
+              $ref: "#/definitions/Error"
+          "503":
+            description: "Usługa niedostępna / Service Unavailable"
+            schema:
+              $ref: "#/definitions/Error"
+        security:
+          - ApiKeyAuth: []
+securityDefinitions:
+  ApiKeyAuth:
+    type: apiKey
+    in: header
+    name: "X-API-Key"
+definitions:
+  RequestHeader:
+    description: "Klasa zawierająca informacje o PSU / PSU Information Class"
+    properties:
+      requestId:
+          type: string
+          format: uuid
+          description: "Identyfikator żądania otrzymanego od TPP / Identifier of request received from TPP"
+      ipAddress:
+        type: string
+        description: "Adres IP / IP address"
+      sendDate:
+        type: string
+        format: date-time
+        description: "Oryginalna data wysłania, format: YYYY-MM-DDThh:mm:ss[.mmm] / Send date"
+      tppID:
+        type: string
+        description: "Identyfikator TPP / TPP ID"
+  ResponseHeader:
+      description: "Klasa zawierająca zwrotne metadane / Metadata Class"
+      properties:
+        requestId:
+          type: string
+          description: "Identyfikator pierwotnego żądania, otrzymanego od TPP / Identifier of original request received from TPP"
+        sendDate:
+          type: string
+          format: date-time
+          description: "Data odpowiedzi, format: YYYY-MM-DDThh:mm:ss[.mmm] / Send date"
+  AuthorizationDataRequest:
+    description: "Klasa ze zwrotną informacją z kodem auroyzacyjnym zgodnym ze standardem OAuth2 dla metody autohorization code / OAuth2 authorization code callback Class"
+    required:
+      - requestHeader
+      - authorized
+    properties:
+      requestHeader:
+        $ref: "#/definitions/RequestHeader"
+      authorized:
+        type: boolean
+        description: "(true / false) Znacznik informujący o wyniku uwierzytlenienia i autoryzacji PSU (true - powodzenie) / Indicator telling if authentication and authorization of PSU succeeded (true)."
+      code:
+        type: string
+        description: "Kod autoryzacyjny zgodny ze standardem OAuth2 i metodą authorization code / OAuth2 authorization code"   
+  PaymentCallBackRequest:
+    description: "Klasa ze zwrotną informacją ze statusem płatności / Payment status information callback Class"
+    required:
+      - requestHeader
+      - paymentId
+      - tppTransactionId
+      - generalStatus
+      - dateChangeStatus
+      - executionMode
+    properties:
+      requestHeader:
+        $ref: "#/definitions/RequestHeader"
+      paymentId:
+        type: string
+        description: "Identyfiaktor płatności / Payment ID"
+      tppTransactionId:
+        type: string
+        description: "ID transakcji nadany przez TPP / Transaction ID (TPP)"
+      generalStatus:
+        $ref: "#/definitions/PaymentStatus"
+        #description: "Obiekt klasy PaymentStatus / PaymentStatus class object"
+      detailedStatus:
+        type: string
+        description: "Szczegółowy status płatności / Detailed payment status"
+      dateChangeStatus:
+        type: string
+        format: date-time
+        description: "Data zmiany statusu płatności, YYYY-MM-DDThh:mm:ss[.mmm] / Date of change of payment status"
+      executionMode: 
+        description: "Tryb realizacji płatności. Nadrzędna informacja decydująca o tym w jakim trybie zostanie zrealizowana płatność. / Payment execution mode. The superior information deciding which mode is to be used to execute payment."
+        type: string
+        enum:
+          - Immediate #description: "Płatność ma być zrealizowana natychmiastowo / The payment is to be executed immediately"
+          - FutureDated #description: "Płatność ma być zrealizowana zgodnie z określoną datą wymaganą do przekazania przez TPP / The payment is to be executed according to specific date in the future required to pass by TPP"
+    xml:
+      name: PaymentCallBackRequest
+  BundleCallBackRequest:
+    description: "Klasa ze zwrotną informacją ze statusem paczki płatności / Bundle of payments status information callback Class"
+    required:
+      - requestHeader
+      - bundleId
+      - tppBundleId
+      - bundleStatus
+      - dateChangeStatus
+    properties:
+      requestHeader:
+        $ref: "#/definitions/RequestHeader"
+      bundleId:
+        type: string
+        description: "Identyfiaktor paczki płatności / Bundle of payments ID"
+      tppBundleId:
+        description: "Identyfikator paczki przelewów nadany przez TPP. / Bundle of payments identifier set by TPP."
+        type: string
+      bundleStatus: 
+        description: "Status paczki płatności / Bundle of payments status"
+        type: string
+        enum:
+          - inProgress #description: "Paczka przelewów jest w trakcie realizacji / Bundle of payments is being executed"
+          - cancelled #description: "Paczka przelewów zostałą odowłana / Bundle of payments has been cancelled"
+          - done #description: "Paczka przelewów została zrealizowana / Bundle of payments has been executed"
+          - partiallyDone #description: "Paczka przelewów została zrealizowana częściowo / Bundle of payments has been executed partially"
+      bundleDetailedStatus:
+        description: "Szczegółowy status paczki przelewów / Bundle of payments detailed status"
+        type: string
+      dateChangeStatus:
+        type: string
+        format: date-time
+        description: "Data zmiany statusu paczki płatności, YYYY-MM-DDThh:mm:ss[.mmm] / Date of change of bundle of payments status"
+    xml:
+      name: BundleCallBackRequest
+  RecurringPaymentCallBackRequest:
+    description: "Klasa ze zwrotną informacją ze statusem płatności cyklicznej / Recurring payment status information callback Class"
+    required:
+      - requestHeader
+      - recurringPaymentId
+      - tppRecurringPaymentId
+      - recurringPaymentStatus
+      - dateChangeStatus
+    properties:
+      requestHeader:
+        $ref: "#/definitions/RequestHeader"
+      recurringPaymentId:
+        description: "Identyfikator płatności cyklicznej nadany przez APSP / Recurring payment identifier set by ASPSP"
+        type: string
+        maxLength: 128
+      tppRecurringPaymentId:
+        description: "Identyfikator płatności cyklicznej nadany przez TPP. / Recurring payment identifier set by TPP."
+        type: string
+        maxLength: 128
+      recurringPaymentStatus: 
+        description: "Status płatności cyklicznej / Recurring payment status"
+        type: string
+        enum:
+          - submitted #description: "Definicja płatności cyklicznej została wysłana prawidłowo i przyjęta po stronie ASPSP / The definition of recurring payment has been sent correctly and accepted for implementation by ASPSP"
+          - inProgress #description: "Płatność cykliczna jest prawidłowo zdefiniowana i realizowana zgodnie z harmonogramem / Recurring payment has been implemented correctly by ASPSP and is being executed according to the schedule"
+          - cancelled #description: "Definicja płatności cyklicznej została anulowana i nie jest realizowana / The definition of recurring payment has been cancelled and is not being executed"
+          - close #description: "Definicja płatności cyklicznej posiada datę końcową, która już minęła i nie jest już realizowana / The definition of recurring payment has end date that expired and that's why is not being executed anymore"
+      recurringPaymentDetailedStatus:
+        description: "Szczegółowy status płatności cyklicznej / Recurring payment detailed status"
+        type: string
+      dateChangeStatus:
+        type: string
+        format: date-time
+        description: "Data zmiany statusu płatności cyklicznej, YYYY-MM-DDThh:mm:ss[.mmm] / Date of change of recurring payment status"
+    xml:
+      name: RecurringPaymentCallBackRequest
+  TransactionDoneInfoRequest:
+    description: "Klasa ze zwrotną informacją z listą transakcji zaksięgowanych / Transactions Done information callback Class"
+    required:
+      - requestHeader
+    properties:
+      requestHeader:
+        $ref: "#/definitions/RequestHeader"
+      transactions:
+        type: array
+        items:
+          $ref: "#/definitions/TransactionInfo"
+    xml:
+      name: TransactionDoneInfoRequest
+  TransactionPendingInfoRequest:
+    description: "Klasa ze zwrotną informacją z listą transakcji oczekujących / Transactions Pending information callback Class"
+    required:
+      - requestHeader
+    properties:
+      requestHeader:
+        $ref: "#/definitions/RequestHeader"
+      transactions:
+        type: array
+        items:
+          $ref: "#/definitions/TransactionPendingInfo"
+    xml:
+      name: TransactionPendingInfoRequest
+  TransactionRejectedInfoRequest:
+    description: "Klasa ze zwrotną informacją z listą transakcji odrzuconych / Transactions Rejected information callback Class"
+    required:
+      - requestHeader
+    properties:
+      requestHeader:
+        $ref: "#/definitions/RequestHeader"
+      transactions:
+        type: array
+        items:
+          $ref: "#/definitions/TransactionRejectedInfo"
+    xml:
+      name: TransactionRejectedInfoRequest
+  TransactionCancelledInfoRequest:
+    description: "Klasa ze zwrotną informacją z listą transakcji anulowanych / Transactions Cancelled information callback Class"
+    required:
+      - requestHeader
+    properties:
+      requestHeader:
+        $ref: "#/definitions/RequestHeader"
+      transactions:
+        type: array
+        items:
+          $ref: "#/definitions/TransactionCancelledInfo"
+    xml:
+      name: TransactionCancelledInfoRequest
+  TransactionScheduledInfoRequest:
+    description: "Klasa ze zwrotną informacją z listą transakcji zaplanowanych / Transactions Scheduled information callback Class"
+    required:
+      - requestHeader
+    properties:
+      requestHeader:
+        $ref: "#/definitions/RequestHeader"
+      transactions:
+        type: array
+        items:
+          $ref: "#/definitions/TransactionScheduledInfo"
+    xml:
+      name: TransactionScheduledInfoRequest
+  HoldInfoRequest:
+    description: "Klasa ze zwrotną informacją z listą blokad na rachunku / Transactions Hold information callback Class"
+    required:
+      - requestHeader
+    properties:
+      requestHeader:
+        $ref: "#/definitions/RequestHeader"
+      holds:
+        type: array
+        items:
+          $ref: "#/definitions/HoldInfo"
+    xml:
+      name: HoldInfoRequest
+  AccountsRequest:
+    description: "Klasa ze zwrotną informacją o rachunkach / Accounts information callback Class"
+    type: object
+    required:
+      - requestHeader
+    properties:
+      requestHeader:
+        $ref: "#/definitions/RequestHeader"
+      accounts:
+        type: array
+        items:
+          $ref: "#/definitions/AccountBaseInfo"
+    xml:
+      name: AccountsRequest
+  AccountBaseInfo:
+      description: "Klasa informacji o koncie / Account Information Class"
+      type: object
+      required:
+        - accountNumber
+        - accountTypeName
+        - accountType
+      properties:
+        accountNumber:
+          type: string
+          description: "Numer rachunku (częściowo zamaskowany) / Account number (partly masked)"
+        accountTypeName:
+          type: string
+          maxLength: 32
+          description: "Nazwa typu rachunku (definiowana przez ASPSP) / Account's type name (defined by ASPSP)"
+        accountType:
+          $ref: "#/definitions/DictionaryItem"
+          #description: "Typ rachunku / Account’s type"
+      xml:
+        name: AccountBaseInfo
+  ItemInfoBase:
+    description: "Klasa bazowa informacji o elemencie (transakcji lub blokadzie) / Element (transaction or hold) Information Base Class"
+    type: object
+    required:
+      - itemId
+      - amount
+    properties: 
+      itemId:
+        type: string
+        maxLength: 128
+        description: "ID elementu (transakcji lub blokadzie) nadany przez ASPSP / Element (transaction or hold) ID (ASPSP)"
+      amount:
+        type: string
+        pattern: '^(0|([1-9][0-9]{0,}))\.\d{2}$'
+        description: "Kwota transakcji / Amount of the transaction"
+      currency:
+        type: string
+        maxLength: 3
+        description: "Kod ISO waluty transakcji / Currency (ISO)"
+      description:
+        type: string
+        maxLength: 140
+        description: "Tytuł transakcji / Description of the transaction"
+      transactionType:
+        type: string
+        maxLength: 100
+        description: "Typ transakcji / Transaction type"
+      tradeDate:
+        type: string
+        format: date-time
+        description: "Data operacji, YYYY-MM-DDThh:mm:ss[.mmm] / Date of the operation"
+      mcc: 
+        type: string
+        description: "Kod dla każdej transakcji/operacji wykonanej przy użyciu karty / A code of each transaction performed by card"
+      auxData:
+        $ref: "#/definitions/Map"
+  TransactionPendingInfo:
+      description: "Klasa opisująca oczekującą transakcję płatniczą"
+      allOf:
+      - "$ref": "#/definitions/ItemInfoBase"
+      - type: object 
+        required: 
+          - itemId
+          - amount
+          - transactionCategory
+        properties:
+          transactionCategory:
+            type: string
+            enum:
+            - CREDIT
+            - DEBIT
+            description: "Kategoria transakcji uznanie/obciążenie / Transaction category (credit/debit)"
+          initiator:
+            $ref: "#/definitions/NameAddress"
+          sender:
+            $ref: "#/definitions/SenderRecipient"
+          recipient:
+            $ref: "#/definitions/SenderRecipient"
+      xml:
+        name: TransactionPendingInfo
+  TransactionRejectedInfo:
+    description: "Klasa opisująca odrzuconą transakcję płatniczą"
+    allOf:
+      - "$ref": "#/definitions/ItemInfoBase"
+      - type: object  
+        required: 
+          - itemId
+          - amount
+          - transactionCategory
+        properties: 
+          transactionCategory:
+            type: string
+            enum:
+            - CREDIT
+            - DEBIT
+            description: "Kategoria transakcji uznanie/obciążenie / Transaction category (credit/debit)"
+          initiator:
+            $ref: "#/definitions/NameAddress"
+          sender:
+            $ref: "#/definitions/SenderRecipient"
+          recipient:
+            $ref: "#/definitions/SenderRecipient"
+          rejectionReason:
+            type: string
+            description: Powód odrzucenia / Reason for rejection
+    xml:
+      name: TransactionRejectedInfo
+  TransactionCancelledInfo:
+      description: "Klasa opisująca odwołaną transakcję płatniczą"
+      allOf:
+      - "$ref": "#/definitions/ItemInfoBase"
+      - type: object 
+        required: 
+          - itemId
+          - amount
+          - transactionCategory
+        properties: 
+          transactionCategory:
+            type: string
+            enum:
+            - CREDIT
+            - DEBIT
+            description: "Kategoria transakcji uznanie/obciążenie / Transaction category (credit/debit)"
+          initiator:
+            $ref: "#/definitions/NameAddress"
+          sender:
+            $ref: "#/definitions/SenderRecipient"
+          recipient:
+            $ref: "#/definitions/SenderRecipient"
+      xml:
+        name: TransactionCancelledInfo
+  TransactionScheduledInfo:
+      description: "Klasa opisująca zaplanowaną transakcję płatniczą"
+      allOf:
+      - "$ref": "#/definitions/ItemInfoBase"
+      - type: object 
+        required: 
+          - itemId
+          - amount
+          - transactionCategory
+        properties: 
+          transactionCategory:
+            type: string
+            enum:
+            - CREDIT
+            - DEBIT
+            description: "Kategoria transakcji uznanie/obciążenie / Transaction category (credit/debit)"
+          initiator:
+            $ref: "#/definitions/NameAddress"
+          sender:
+            $ref: "#/definitions/SenderRecipient"
+          recipient:
+            $ref: "#/definitions/SenderRecipient"
+      xml:
+        name: TransactionScheduledInfo
+  HoldInfo:
+      description: "Klasa opisująca zaplanowaną transakcję płatniczą"
+      allOf:
+      - "$ref": "#/definitions/ItemInfoBase"
+      - type: object 
+        required: 
+          - itemId
+          - amount
+        properties: 
+          holdExpirationDate:
+            type: string
+            format: date-time
+            description: "Data ważności blokady, YYYY-MM-DDThh:mm:ss[.mmm]"
+          initiator:
+            $ref: "#/definitions/NameAddress"
+          sender:
+            $ref: "#/definitions/SenderRecipient"
+          recipient:
+            $ref: "#/definitions/SenderRecipient"
+      xml:
+        name: HoldInfo
+  TransactionInfo:
+    description: "Klasa opisująca zaksięgowaną transakcję płatniczą"
+    allOf:
+      - "$ref": "#/definitions/ItemInfoBase"
+      - type: object  
+        required: 
+          - itemId
+          - amount
+          - transactionCategory
+        properties: 
+          transactionCategory:
+            type: string
+            enum:
+            - CREDIT
+            - DEBIT
+            description: "Kategoria transakcji uznanie/obciążenie / Transaction category (credit/debit)"
+          transactionStatus:
+            $ref: "#/definitions/DictionaryItem"
+            #description: "Status transakcji / Transaction status"
+          initiator:
+            $ref: "#/definitions/NameAddress"
+          sender:
+            $ref: "#/definitions/SenderRecipient"
+          recipient:
+            $ref: "#/definitions/SenderRecipient"
+          bookingDate:
+            type: string
+            format: date-time
+            description: "Data księgowania, YYYY-MM-DDThh:mm:ss[.mmm]. Wymagane warunkowo - w przypadku transakcji zaksięgowanych."
+          postTransactionBalance:
+            type: string
+            pattern: '^-?(0|([1-9][0-9]{0,}))\.\d{2}$'
+            description: "Saldo rachunku po transakcji. Wymagane warunkowo - w przypadku transakcji zaksięgowanych."
+    xml:
+      name: TransactionInfo
+  Address:
+    description: "Klasa zawierająca dane adresu pocztowego / Postal address Class"
+    type: array
+    minItems: 1
+    maxItems: 4
+    items:
+      type: string
+      maxLength: 35
+  NameAddress:
+    description: "Klasa zawierająca dane nazwy i adresu w postaci czterech lini danych / Simple name and  postal address Class"
+    type: array
+    minItems: 1
+    maxItems: 4
+    items:
+      type: string
+      maxLength: 35
+  Map:
+    description: "Klasa mapy <string, string> / Map (Dictionary) class"
+    type : object
+    additionalProperties:
+      type: string
+  DictionaryItem:
+    description: "Klasa zawierająca dane elementu/pozycji słownika / The Class that is defining dictionary entries"
+    properties:
+      code:
+        type: string
+        description: "Kod pozycji słownika"
+      description:
+        type: string
+        description: "Opis pozycji słownika"
+  SenderRecipient:
+    description: "Klasa zawierająca dane nadawcy/odbiorcy używanana w żądaniach AIS / AIS Sender Recipient Data Class"
+    required:
+      - accountNumber
+    properties:
+      accountNumber:
+        type: string
+        description: "Numer konta odbiorcy / Account number"
+      accountMassPayment:
+        type: string
+        description: "Numer wirtualny rachunku odbiorcy w formacie IBAN / Virtual account name"
+      bank:
+        $ref: "#/definitions/Bank"
+        #description: "Obiekt klasy Bank / Bank class object"
+      nameAddress:
+        $ref: "#/definitions/NameAddress"
+  CallBackResponse:
+    description: "Klasa odpowiedzi dla metod zwrotnych / Callback status response class"
+    required:
+      - responseHeader
+    properties:
+      responseHeader:
+        $ref: "#/definitions/ResponseHeader"
+      status:
+        description: "Status - Czy metoda wykonała się prawidłowo / Status"
+        type: boolean
+        enum:
+        - true
+        - false
+    xml:
+      name: CallBackResponse  
+  Error:
+    description: "Klasa informacji zawierająca dane o zwracanym błędzie / Error class"
+    properties:
+      responseHeader:
+        $ref: "#/definitions/ResponseHeader"
+        #description: "Obiekt klasy ResponseHeader / ResponseHeader Class object"
+      code:
+        type: string
+        description: "Kod błędu / Error code"
+      message:
+        type: string
+        description: "Opis błędu / Error message"
+  PaymentStatus:
+    description: "Słownik statusów płatności"
+    type: string    
+    enum:
+      - submitted
+      - cancelled
+      - pending   
+      - done   
+      - rejected
+      - scheduled
+  Bank:
+     description: "Klasa zawierająca dane banku używanana w żądaniach AIS / AIS Bank Data Class"
+     properties:
+       bicOrSwift:
+         type: string
+         maxLength: 11
+         description: "Numer BIC/SWIFT Banku / BIC/SWIFT number"
+       name:
+         type: string
+         maxLength: 70
+         description: "Nazwa Banku / Bank's name"
+       code:
+         type: string
+         maxLength: 10
+         description: "Kod Banku, dla przelewów zagranicznych / Bank's code"
+       countryCode:
+         type: string
+         maxLength: 3
+         description: "Kod kraju 3166-1 / Country code"
+       address:
+         $ref: "#/definitions/Address"

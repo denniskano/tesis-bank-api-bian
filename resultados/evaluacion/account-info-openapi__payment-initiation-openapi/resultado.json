@@ -1,0 +1,653 @@
+{
+  "fecha": "2026-12-03T04:36:30Z",
+  "protocolo": "version 2; AlignmentScore = (S+E+C)/3; S oficial es MiniLM si el protocolo lo pide",
+  "configuracion": {
+    "proceso": "/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/tesis-bank-api-bian/config/proceso.yml",
+    "protocolo": "/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/tesis-bank-api-bian/config/protocolo.yml"
+  },
+  "regla": "Cada archivo se firma con el parser de la tesis. Si firma, se calcula S, E, C y AlignmentScore = (S+E+C)/3 contra cada Service Domain de la referencia que tiene operaciones y que el parser firmó. Se informa el de mayor E. Si empatan E y AlignmentScore, se informan los dos. Los niveles (Alta 0,80, Media 0,60, Baja 0,40; por debajo, Nula) siguen siendo convención. No hay etiquetas, ni F1, ni kappa. Varios archivos no se promedian.",
+  "bian": {
+    "commit": "b58bf4c2c300dd018afc084e9bb24b7adaaa3500",
+    "licencia": "Apache-2.0",
+    "yaml_leidos": 258,
+    "yaml_firmados": 242,
+    "yaml_sin_operaciones": 16,
+    "yaml_con_operaciones_no_firmados": []
+  },
+  "etiquetado": false,
+  "F1": null,
+  "kappa": null,
+  "cortes_convencion": {
+    "Alta": 0.8,
+    "Media": 0.6,
+    "Baja": 0.4
+  },
+  "archivos": [
+    {
+      "archivo": "reino-unido/account-info-openapi.yaml",
+      "firmado": true,
+      "titulo": "Account and Transaction API Specification",
+      "version": "4.0.1",
+      "openapi": "3.0.0",
+      "n_operaciones": 29,
+      "nota": "",
+      "etiquetado": false,
+      "F1": null,
+      "kappa": null,
+      "dominios_con_al_menos_un_par": 17,
+      "informados": [
+        {
+          "contrato": "reino-unido/account-info-openapi.yaml",
+          "bian": "VirtualAccount.yaml",
+          "corrida": true,
+          "protocolo": "2",
+          "S_lexico": 0.1441,
+          "S_minilm": 0.4579,
+          "E": 0.0928,
+          "C": 0.4444,
+          "AlignmentScore_lexico": 0.2271,
+          "AlignmentScore": 0.3317,
+          "nivel_lexico": "Nula",
+          "nivel": "Nula",
+          "n_operaciones_contrato": 29,
+          "n_operaciones_bian": 42,
+          "n_pares": 5,
+          "tags_bian": 9,
+          "tags_cubiertos": 4,
+          "sensibilidad_pesos": [
+            {
+              "pesos": [
+                0.5,
+                0.3,
+                0.2
+              ],
+              "score": 0.3457,
+              "nivel": "Nula"
+            },
+            {
+              "pesos": [
+                0.2,
+                0.5,
+                0.3
+              ],
+              "score": 0.2713,
+              "nivel": "Nula"
+            }
+          ],
+          "pares": [
+            {
+              "method": "GET",
+              "path": "/accounts",
+              "operation_id": "GetAccounts",
+              "bian_method": "GET",
+              "bian_path": "/VirtualAccount/{virtualaccountid}/Retrieve",
+              "bian_operation_id": "Retrieve",
+              "e_pair": 0.5876,
+              "s_lexico": 0.1628,
+              "s_minilm": 0.485,
+              "s_pair": 0.485,
+              "path_recurso": true,
+              "sim_schema": 0.1287
+            },
+            {
+              "method": "GET",
+              "path": "/accounts/{AccountId}",
+              "operation_id": "GetAccountsAccountId",
+              "bian_method": "GET",
+              "bian_path": "/VirtualAccount/{virtualaccountid}/Charge/{chargeid}/Retrieve",
+              "bian_operation_id": "RetrieveCharge",
+              "e_pair": 0.5658,
+              "s_lexico": 0.1027,
+              "s_minilm": 0.3592,
+              "s_pair": 0.3592,
+              "path_recurso": true,
+              "sim_schema": 0.15
+            },
+            {
+              "method": "GET",
+              "path": "/accounts/{AccountId}/direct-debits",
+              "operation_id": "GetAccountsAccountIdDirectDebits",
+              "bian_method": "GET",
+              "bian_path": "/VirtualAccount/{virtualaccountid}/DirectDebit/{directdebitid}/Retrieve",
+              "bian_operation_id": "RetrieveDirectDebit",
+              "e_pair": 0.679,
+              "s_lexico": 0.2559,
+              "s_minilm": 0.7,
+              "s_pair": 0.7,
+              "path_recurso": false,
+              "sim_schema": 0.1935
+            },
+            {
+              "method": "GET",
+              "path": "/accounts/{AccountId}/scheduled-payments",
+              "operation_id": "GetAccountsAccountIdScheduledPayments",
+              "bian_method": "GET",
+              "bian_path": "/VirtualAccount/{virtualaccountid}/Payment/{paymentid}/Retrieve",
+              "bian_operation_id": "RetrievePayment",
+              "e_pair": 0.6009,
+              "s_lexico": 0.0,
+              "s_minilm": 0.2334,
+              "s_pair": 0.2334,
+              "path_recurso": false,
+              "sim_schema": 0.1724
+            },
+            {
+              "method": "GET",
+              "path": "/direct-debits",
+              "operation_id": "GetDirectDebits",
+              "bian_method": "PUT",
+              "bian_path": "/VirtualAccount/{virtualaccountid}/DirectDebit/{directdebitid}/Capture",
+              "bian_operation_id": "CaptureDirectDebit",
+              "e_pair": 0.259,
+              "s_lexico": 0.1992,
+              "s_minilm": 0.512,
+              "s_pair": 0.512,
+              "path_recurso": false,
+              "sim_schema": 0.1935
+            }
+          ],
+          "etiquetado": false,
+          "F1": null,
+          "kappa": null
+        }
+      ],
+      "siguientes": [
+        {
+          "contrato": "reino-unido/account-info-openapi.yaml",
+          "bian": "CurrentAccount.yaml",
+          "corrida": true,
+          "protocolo": "2",
+          "S_lexico": 0.1724,
+          "S_minilm": 0.6211,
+          "E": 0.0601,
+          "C": 0.3,
+          "AlignmentScore_lexico": 0.1775,
+          "AlignmentScore": 0.3271,
+          "nivel_lexico": "Nula",
+          "nivel": "Nula",
+          "n_operaciones_contrato": 29,
+          "n_operaciones_bian": 34,
+          "n_pares": 3,
+          "tags_bian": 10,
+          "tags_cubiertos": 3,
+          "sensibilidad_pesos": [
+            {
+              "pesos": [
+                0.5,
+                0.3,
+                0.2
+              ],
+              "score": 0.3886,
+              "nivel": "Nula"
+            },
+            {
+              "pesos": [
+                0.2,
+                0.5,
+                0.3
+              ],
+              "score": 0.2443,
+              "nivel": "Nula"
+            }
+          ],
+          "etiquetado": false,
+          "F1": null,
+          "kappa": null
+        },
+        {
+          "contrato": "reino-unido/account-info-openapi.yaml",
+          "bian": "SavingsAccount.yaml",
+          "corrida": true,
+          "protocolo": "2",
+          "S_lexico": 0.1724,
+          "S_minilm": 0.6138,
+          "E": 0.0601,
+          "C": 0.3,
+          "AlignmentScore_lexico": 0.1775,
+          "AlignmentScore": 0.3246,
+          "nivel_lexico": "Nula",
+          "nivel": "Nula",
+          "n_operaciones_contrato": 29,
+          "n_operaciones_bian": 34,
+          "n_pares": 3,
+          "tags_bian": 10,
+          "tags_cubiertos": 3,
+          "sensibilidad_pesos": [
+            {
+              "pesos": [
+                0.5,
+                0.3,
+                0.2
+              ],
+              "score": 0.3849,
+              "nivel": "Nula"
+            },
+            {
+              "pesos": [
+                0.2,
+                0.5,
+                0.3
+              ],
+              "score": 0.2428,
+              "nivel": "Nula"
+            }
+          ],
+          "etiquetado": false,
+          "F1": null,
+          "kappa": null
+        },
+        {
+          "contrato": "reino-unido/account-info-openapi.yaml",
+          "bian": "CorporateCurrentAccount.yaml",
+          "corrida": true,
+          "protocolo": "2",
+          "S_lexico": 0.171,
+          "S_minilm": 0.6109,
+          "E": 0.0572,
+          "C": 0.3,
+          "AlignmentScore_lexico": 0.1761,
+          "AlignmentScore": 0.3227,
+          "nivel_lexico": "Nula",
+          "nivel": "Nula",
+          "n_operaciones_contrato": 29,
+          "n_operaciones_bian": 34,
+          "n_pares": 3,
+          "tags_bian": 10,
+          "tags_cubiertos": 3,
+          "sensibilidad_pesos": [
+            {
+              "pesos": [
+                0.5,
+                0.3,
+                0.2
+              ],
+              "score": 0.3826,
+              "nivel": "Nula"
+            },
+            {
+              "pesos": [
+                0.2,
+                0.5,
+                0.3
+              ],
+              "score": 0.2408,
+              "nivel": "Nula"
+            }
+          ],
+          "etiquetado": false,
+          "F1": null,
+          "kappa": null
+        },
+        {
+          "contrato": "reino-unido/account-info-openapi.yaml",
+          "bian": "DirectDebit.yaml",
+          "corrida": true,
+          "protocolo": "2",
+          "S_lexico": 0.1014,
+          "S_minilm": 0.4296,
+          "E": 0.0477,
+          "C": 0.6667,
+          "AlignmentScore_lexico": 0.2719,
+          "AlignmentScore": 0.3813,
+          "nivel_lexico": "Nula",
+          "nivel": "Nula",
+          "n_operaciones_contrato": 29,
+          "n_operaciones_bian": 11,
+          "n_pares": 2,
+          "tags_bian": 3,
+          "tags_cubiertos": 2,
+          "sensibilidad_pesos": [
+            {
+              "pesos": [
+                0.5,
+                0.3,
+                0.2
+              ],
+              "score": 0.3625,
+              "nivel": "Nula"
+            },
+            {
+              "pesos": [
+                0.2,
+                0.5,
+                0.3
+              ],
+              "score": 0.3098,
+              "nivel": "Nula"
+            }
+          ],
+          "etiquetado": false,
+          "F1": null,
+          "kappa": null
+        }
+      ]
+    },
+    {
+      "archivo": "reino-unido/payment-initiation-openapi.yaml",
+      "firmado": true,
+      "titulo": "Payment Initiation API",
+      "version": "4.0.1",
+      "openapi": "3.0.0",
+      "n_operaciones": 41,
+      "nota": "",
+      "etiquetado": false,
+      "F1": null,
+      "kappa": null,
+      "dominios_con_al_menos_un_par": 4,
+      "informados": [
+        {
+          "contrato": "reino-unido/payment-initiation-openapi.yaml",
+          "bian": "StandingOrder.yaml",
+          "corrida": true,
+          "protocolo": "2",
+          "S_lexico": 0.2023,
+          "S_minilm": 0.5821,
+          "E": 0.1093,
+          "C": 1.0,
+          "AlignmentScore_lexico": 0.4372,
+          "AlignmentScore": 0.5638,
+          "nivel_lexico": "Baja",
+          "nivel": "Baja",
+          "n_operaciones_contrato": 41,
+          "n_operaciones_bian": 11,
+          "n_pares": 10,
+          "tags_bian": 2,
+          "tags_cubiertos": 2,
+          "sensibilidad_pesos": [
+            {
+              "pesos": [
+                0.5,
+                0.3,
+                0.2
+              ],
+              "score": 0.5239,
+              "nivel": "Baja"
+            },
+            {
+              "pesos": [
+                0.2,
+                0.5,
+                0.3
+              ],
+              "score": 0.4711,
+              "nivel": "Baja"
+            }
+          ],
+          "pares": [
+            {
+              "method": "POST",
+              "path": "/domestic-standing-order-consents",
+              "operation_id": "CreateDomesticStandingOrderConsents",
+              "bian_method": "POST",
+              "bian_path": "/StandingOrder/Initiate",
+              "bian_operation_id": "Initiate",
+              "e_pair": 0.5314,
+              "s_lexico": 0.1411,
+              "s_minilm": 0.4767,
+              "s_pair": 0.4767,
+              "path_recurso": false,
+              "sim_schema": 0.1762
+            },
+            {
+              "method": "GET",
+              "path": "/domestic-standing-order-consents/{ConsentId}",
+              "operation_id": "GetDomesticStandingOrderConsentsConsentId",
+              "bian_method": "GET",
+              "bian_path": "/StandingOrder/{standingorderid}/Retrieve",
+              "bian_operation_id": "Retrieve",
+              "e_pair": 0.5514,
+              "s_lexico": 0.1728,
+              "s_minilm": 0.4543,
+              "s_pair": 0.4543,
+              "path_recurso": false,
+              "sim_schema": 0.1762
+            },
+            {
+              "method": "POST",
+              "path": "/domestic-standing-orders",
+              "operation_id": "CreateDomesticStandingOrders",
+              "bian_method": "POST",
+              "bian_path": "/StandingOrder/{standingorderid}/StandingOrderPayment/Initiate",
+              "bian_operation_id": "InitiateStandingOrderPayment",
+              "e_pair": 0.5807,
+              "s_lexico": 0.1861,
+              "s_minilm": 0.5944,
+              "s_pair": 0.5944,
+              "path_recurso": true,
+              "sim_schema": 0.1377
+            },
+            {
+              "method": "GET",
+              "path": "/domestic-standing-orders/{DomesticStandingOrderId}",
+              "operation_id": "GetDomesticStandingOrdersDomesticStandingOrderId",
+              "bian_method": "PUT",
+              "bian_path": "/StandingOrder/{standingorderid}/Control",
+              "bian_operation_id": "Control",
+              "e_pair": 0.3875,
+              "s_lexico": 0.3389,
+              "s_minilm": 0.559,
+              "s_pair": 0.559,
+              "path_recurso": true,
+              "sim_schema": 0.1833
+            },
+            {
+              "method": "GET",
+              "path": "/domestic-standing-orders/{DomesticStandingOrderId}/payment-details",
+              "operation_id": "GetDomesticStandingOrdersDomesticStandingOrderIdPaymentDetails",
+              "bian_method": "GET",
+              "bian_path": "/StandingOrder/{standingorderid}/StandingOrderPayment/{standingorderpaymentid}/Retrieve",
+              "bian_operation_id": "RetrieveStandingOrderPayment",
+              "e_pair": 0.6088,
+              "s_lexico": 0.313,
+              "s_minilm": 0.7753,
+              "s_pair": 0.7753,
+              "path_recurso": false,
+              "sim_schema": 0.0923
+            },
+            {
+              "method": "POST",
+              "path": "/international-standing-order-consents",
+              "operation_id": "CreateInternationalStandingOrderConsents",
+              "bian_method": "PUT",
+              "bian_path": "/StandingOrder/{standingorderid}/Exchange",
+              "bian_operation_id": "Exchange",
+              "e_pair": 0.3576,
+              "s_lexico": 0.096,
+              "s_minilm": 0.5391,
+              "s_pair": 0.5391,
+              "path_recurso": false,
+              "sim_schema": 0.1837
+            },
+            {
+              "method": "GET",
+              "path": "/international-standing-order-consents/{ConsentId}",
+              "operation_id": "GetInternationalStandingOrderConsentsConsentId",
+              "bian_method": "PUT",
+              "bian_path": "/StandingOrder/{standingorderid}/Execute",
+              "bian_operation_id": "Execute",
+              "e_pair": 0.2826,
+              "s_lexico": 0.137,
+              "s_minilm": 0.5601,
+              "s_pair": 0.5601,
+              "path_recurso": false,
+              "sim_schema": 0.1837
+            },
+            {
+              "method": "POST",
+              "path": "/international-standing-orders",
+              "operation_id": "CreateInternationalStandingOrders",
+              "bian_method": "PUT",
+              "bian_path": "/StandingOrder/{standingorderid}/Request",
+              "bian_operation_id": "Request",
+              "e_pair": 0.4633,
+              "s_lexico": 0.1066,
+              "s_minilm": 0.5547,
+              "s_pair": 0.5547,
+              "path_recurso": true,
+              "sim_schema": 0.1885
+            },
+            {
+              "method": "GET",
+              "path": "/international-standing-orders/{InternationalStandingOrderPaymentId}",
+              "operation_id": "GetInternationalStandingOrdersInternationalStandingOrderPaymentId",
+              "bian_method": "PUT",
+              "bian_path": "/StandingOrder/{standingorderid}/StandingOrderPayment/{standingorderpaymentid}/Exchange",
+              "bian_operation_id": "ExchangeStandingOrderPayment",
+              "e_pair": 0.3813,
+              "s_lexico": 0.222,
+              "s_minilm": 0.6177,
+              "s_pair": 0.6177,
+              "path_recurso": true,
+              "sim_schema": 0.1418
+            },
+            {
+              "method": "GET",
+              "path": "/international-standing-orders/{InternationalStandingOrderPaymentId}/payment-details",
+              "operation_id": "GetInternationalStandingOrdersInternationalStandingOrderPaymentIdPaymentDetails",
+              "bian_method": "PUT",
+              "bian_path": "/StandingOrder/{standingorderid}/StandingOrderPayment/{standingorderpaymentid}/Update",
+              "bian_operation_id": "UpdateStandingOrderPayment",
+              "e_pair": 0.3388,
+              "s_lexico": 0.3097,
+              "s_minilm": 0.69,
+              "s_pair": 0.69,
+              "path_recurso": false,
+              "sim_schema": 0.0923
+            }
+          ],
+          "etiquetado": false,
+          "F1": null,
+          "kappa": null
+        }
+      ],
+      "siguientes": [
+        {
+          "contrato": "reino-unido/payment-initiation-openapi.yaml",
+          "bian": "ProcessingOrder.yaml",
+          "corrida": true,
+          "protocolo": "2",
+          "S_lexico": 0.0964,
+          "S_minilm": 0.4621,
+          "E": 0.0497,
+          "C": 1.0,
+          "AlignmentScore_lexico": 0.3821,
+          "AlignmentScore": 0.5039,
+          "nivel_lexico": "Nula",
+          "nivel": "Baja",
+          "n_operaciones_contrato": 41,
+          "n_operaciones_bian": 8,
+          "n_pares": 4,
+          "tags_bian": 1,
+          "tags_cubiertos": 1,
+          "sensibilidad_pesos": [
+            {
+              "pesos": [
+                0.5,
+                0.3,
+                0.2
+              ],
+              "score": 0.4459,
+              "nivel": "Baja"
+            },
+            {
+              "pesos": [
+                0.2,
+                0.5,
+                0.3
+              ],
+              "score": 0.4173,
+              "nivel": "Baja"
+            }
+          ],
+          "etiquetado": false,
+          "F1": null,
+          "kappa": null
+        },
+        {
+          "contrato": "reino-unido/payment-initiation-openapi.yaml",
+          "bian": "MarketOrder.yaml",
+          "corrida": true,
+          "protocolo": "2",
+          "S_lexico": 0.0999,
+          "S_minilm": 0.4291,
+          "E": 0.0489,
+          "C": 0.4,
+          "AlignmentScore_lexico": 0.1829,
+          "AlignmentScore": 0.2927,
+          "nivel_lexico": "Nula",
+          "nivel": "Nula",
+          "n_operaciones_contrato": 41,
+          "n_operaciones_bian": 8,
+          "n_pares": 4,
+          "tags_bian": 5,
+          "tags_cubiertos": 2,
+          "sensibilidad_pesos": [
+            {
+              "pesos": [
+                0.5,
+                0.3,
+                0.2
+              ],
+              "score": 0.3092,
+              "nivel": "Nula"
+            },
+            {
+              "pesos": [
+                0.2,
+                0.5,
+                0.3
+              ],
+              "score": 0.2303,
+              "nivel": "Nula"
+            }
+          ],
+          "etiquetado": false,
+          "F1": null,
+          "kappa": null
+        },
+        {
+          "contrato": "reino-unido/payment-initiation-openapi.yaml",
+          "bian": "ServicingOrder.yaml",
+          "corrida": true,
+          "protocolo": "2",
+          "S_lexico": 0.1264,
+          "S_minilm": 0.4649,
+          "E": 0.0431,
+          "C": 1.0,
+          "AlignmentScore_lexico": 0.3898,
+          "AlignmentScore": 0.5027,
+          "nivel_lexico": "Nula",
+          "nivel": "Baja",
+          "n_operaciones_contrato": 41,
+          "n_operaciones_bian": 7,
+          "n_pares": 4,
+          "tags_bian": 1,
+          "tags_cubiertos": 1,
+          "sensibilidad_pesos": [
+            {
+              "pesos": [
+                0.5,
+                0.3,
+                0.2
+              ],
+              "score": 0.4454,
+              "nivel": "Baja"
+            },
+            {
+              "pesos": [
+                0.2,
+                0.5,
+                0.3
+              ],
+              "score": 0.4145,
+              "nivel": "Baja"
+            }
+          ],
+          "etiquetado": false,
+          "F1": null,
+          "kappa": null
+        }
+      ]
+    }
+  ]
+}

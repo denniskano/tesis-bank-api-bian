@@ -1,0 +1,960 @@
+{
+  "fecha": "2026-12-02",
+  "nota": "Corpus de la tesis. Sin score. OFB es la copia del piloto.",
+  "fuera": [
+    "FDX: pide registro.",
+    "CBI Globe: el OpenAPI está detrás del portal.",
+    "PDF y wiki sin YAML.",
+    "Australia: energía, telecomunicaciones, admin y registro.",
+    "Historial de versiones y el alias recent de Berlin Group.",
+    "Nebras v2.2-rc1."
+  ],
+  "fuentes": [
+    {
+      "id": "open-finance-brasil",
+      "nombre": "Open Finance Brasil",
+      "rol": "muestra-piloto",
+      "version": "los 38 YAML ya usados en I1–I6",
+      "pin": "copia de piloto-bank-api-bian/data/ofb",
+      "url": "https://github.com/OpenBanking-Brasil/openapi",
+      "licencia_nota": "La del repositorio OFB. Esta copia no se volvió a bajar: es la muestra que ya tiene score.",
+      "archivos": 38,
+      "bytes": 2696911,
+      "fallos": [],
+      "detalle": [
+        {
+          "path": "open-finance-brasil/OFB_accounts_2.4.2.yml",
+          "bytes": 72128,
+          "sha256": "0b5b92e11a932019497f285e49ecef57bc8c3a61664a172fabe9b2324e9d8e1f",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_accounts_2.4.2.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_acquiring-services_1.0.1.yml",
+          "bytes": 15862,
+          "sha256": "8d425d4a9b2a60eef5f6bc2fa37d2cfe559a4257a48aaec621e57b66496cc9d0",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_acquiring-services_1.0.1.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_admin_2.0.1.yml",
+          "bytes": 14991,
+          "sha256": "e06c0016b9855863f7cedbf1341747e8ae40420390211643027a3b9d01ede2d7",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_admin_2.0.1.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_automatic-payments_2.0.0.yml",
+          "bytes": 273717,
+          "sha256": "5ef18b0d66e73a0b6f7067acd4bbae7899c13790f86b3362a3c032ab99002494",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_automatic-payments_2.0.0.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_bank-fixed-incomes_1.1.0.yml",
+          "bytes": 58515,
+          "sha256": "81c532446dc455079781e544b522a01206d65a73f358221cf99f20021591f7ae",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_bank-fixed-incomes_1.1.0.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_capitalization-bonds_2.0.0.yml",
+          "bytes": 33565,
+          "sha256": "2601251152da2c04adbca8f82dd1dcb5582c41696fa6a57170d178cbbdd88a11",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_capitalization-bonds_2.0.0.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_channels_3.0.0.yml",
+          "bytes": 69474,
+          "sha256": "ff11806b86f1b65559d5073001752005e6ed455cef2ffb0fa47f9131adbc8347",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_channels_3.0.0.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_common_2.0.1.yml",
+          "bytes": 14773,
+          "sha256": "f44a16abd73461f0c7bb6fa17e0e2b145ecdfe8caf0673cb914567ec7b19a927",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_common_2.0.1.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_consents_3.3.1.yml",
+          "bytes": 98359,
+          "sha256": "11aefe3b7a87e4ad8c0dcaf32b118a9b7f2b873bbbf171786ada6605809aa223",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_consents_3.3.1.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_credit-cards_2.3.1.yml",
+          "bytes": 91111,
+          "sha256": "4bb4e16064f1c2336ca2074c1b706d46038a0437345925f7bdd9a5e17cdb8741",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_credit-cards_2.3.1.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_credit-fixed-incomes_1.1.0.yml",
+          "bytes": 75526,
+          "sha256": "7b3d344b5748ba8d31798c59e3ac66ffaa21902265896c8a49e8374b75d535db",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_credit-fixed-incomes_1.1.0.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_credit-portability_1.0.0.yml",
+          "bytes": 137428,
+          "sha256": "6085fb83621415c06e1872cba09442ed430fb8e79f71010a03bb47079133588f",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_credit-portability_1.0.0.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_customers_2.2.1.yml",
+          "bytes": 98621,
+          "sha256": "a98f725db9ddd2c6042ee4c97045977935a98717d23dbb4a000fdfdd682a2619",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_customers_2.2.1.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_enrollments_2.1.0.yml",
+          "bytes": 128491,
+          "sha256": "eb0fb4bc3b3e8ee45c0b1fbfb93aefb66bb7ea039056bacc26fe01d483628d11",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_enrollments_2.1.0.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_exchange_1.0.1.yml",
+          "bytes": 23458,
+          "sha256": "1e41d928186f4df7fad20a317614c8e2dc5189a3fe6122c448be1f0c0c0c71f3",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_exchange_1.0.1.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_exchanges_1.0.0.yml",
+          "bytes": 45627,
+          "sha256": "35f9303e9360afb22c58cb1b32ff731afe034d66f82d0e637932a175700e51e7",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_exchanges_1.0.0.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_financings_2.4.0.yml",
+          "bytes": 69655,
+          "sha256": "5cbca7f8e4d3650f834e010f7b83752fdbed1d95ad8f40f9053426fdc5c0d125",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_financings_2.4.0.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_funds_1.1.0.yml",
+          "bytes": 64932,
+          "sha256": "176937cbd391a75bbbb9253f853fb6bb04987e811daf634a0b75559f681593e0",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_funds_1.1.0.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_insurances_2.0.0.yml",
+          "bytes": 47485,
+          "sha256": "b5a51db1487f901560bd68284f2d4c13e4a4c9977c03cbff0e3607fcb9ea2eff",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_insurances_2.0.0.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_investments_1.0.1.yml",
+          "bytes": 44054,
+          "sha256": "b087d52bae19e52308987ec4a0bda9b3c3d392fe45188c3932597cc168c47c1e",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_investments_1.0.1.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_invoice-financings_2.4.0.yml",
+          "bytes": 73398,
+          "sha256": "d446aad0b4aa6105e57a0b5bc4eb6352bafe3d5fe2678f98d3544e7c7a95fb04",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_invoice-financings_2.4.0.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_loans_2.5.0.yml",
+          "bytes": 76037,
+          "sha256": "3218473a5e0cac3a968d96383a413eacab9ef56c3c91e22b61250190a15af4b8",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_loans_2.5.0.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_opendata-accounts_1.0.1.yml",
+          "bytes": 44745,
+          "sha256": "3783e7e447e0baa728aa29db649149d5b540c6da06d96f24af26382b9419b350",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_opendata-accounts_1.0.1.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_opendata-creditcards_1.0.1.yml",
+          "bytes": 36487,
+          "sha256": "19e4bfc3b7d147eaf58913b8dcd1b7db352a8bb422edcc5e53f69cdbaf404bd3",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_opendata-creditcards_1.0.1.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_opendata-financings_1.0.1.yml",
+          "bytes": 32416,
+          "sha256": "cf53f65f6002d641f8fffc38a3884725e1406b9c06565b26d28d8f93f0024876",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_opendata-financings_1.0.1.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_opendata-invoicefinancings_1.0.1.yml",
+          "bytes": 35327,
+          "sha256": "814620527de87eaf2b311671d0c497017726a1556eeeddd37ad885e259be69c9",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_opendata-invoicefinancings_1.0.1.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_opendata-loans_1.0.1.yml",
+          "bytes": 35494,
+          "sha256": "ad9beba80b2d29de9d05ca89ac8c2fbbf1e602493927ff9fe7337869adab544a",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_opendata-loans_1.0.1.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_opendata-unarranged_1.0.1.yml",
+          "bytes": 29926,
+          "sha256": "fac4e3584a57bf31bafa6ea404e6edb766dffff835038be7c6f67250664197f7",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_opendata-unarranged_1.0.1.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_participants_1.0.0.yml",
+          "bytes": 111951,
+          "sha256": "ded898e4751726f5a07b2209d1e5243f054845da6237900b25983edd64577903",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_participants_1.0.0.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_payments_4.0.0.yml",
+          "bytes": 173461,
+          "sha256": "2dc0a7230bf3dc255b8d75043e1c446f5f84ddbcb4de3e608110995f7338792f",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_payments_4.0.0.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_payroll-credit-portability_1.0.0-beta.1.yml",
+          "bytes": 165386,
+          "sha256": "2f7cb6d5375424b7e08b248395e46582e1075b09b13ab4afa1303ed1075b304d",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_payroll-credit-portability_1.0.0-beta.1.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_pension_2.0.0.yml",
+          "bytes": 62112,
+          "sha256": "6a03c662a1a114fe065c146baaeb51f761daba531d2f7104c91ded7a012e0e8e",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_pension_2.0.0.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_products-services_3.0.0.yml",
+          "bytes": 109203,
+          "sha256": "fde43dbbb9e249d57cf4284dc4461f48fbe11d50f981bf45aebf979c4f760af4",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_products-services_3.0.0.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_resources_3.1.0.yml",
+          "bytes": 21053,
+          "sha256": "c3a74af4395ea03767c88be56083ef730dfb0ed24cacc9832e3ab07da427dccf",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_resources_3.1.0.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_treasure-titles_1.1.0.yml",
+          "bytes": 56372,
+          "sha256": "553aaf46b9095e425d33a6f76447dba027bc773ec34561bd2c409796f74f4157",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_treasure-titles_1.1.0.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_unarranged-accounts-overdraft_2.5.0.yml",
+          "bytes": 70602,
+          "sha256": "778fd7cd86c47a420e2b283cc5041cd3bf7e96875e0f7b0a314351a18cdc2442",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_unarranged-accounts-overdraft_2.5.0.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_variable-incomes_1.3.0.yml",
+          "bytes": 72085,
+          "sha256": "ac3b95791024e5985641525fe99357993ad923a736924f403989749fbe8c7e2c",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_variable-incomes_1.3.0.yml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "open-finance-brasil/OFB_webhook_1.2.0.yml",
+          "bytes": 13084,
+          "sha256": "a238c429f0f2b2537e7fe1bd2b6ab05d2b5ab8de1c708d36993aa8880bd6f8ed",
+          "url": "copia-local:/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/piloto-bank-api-bian/data/ofb/OFB_webhook_1.2.0.yml",
+          "licencia_cabecera": ""
+        }
+      ]
+    },
+    {
+      "id": "reino-unido",
+      "nombre": "Open Banking Read/Write, Open Banking Limited",
+      "rol": "estandar",
+      "version": "4.0.1",
+      "pin": "tag v4.0.1. No se usa master ni v4.0.1-Update-1.",
+      "url": "https://github.com/OpenBankingUK/read-write-api-specs",
+      "licencia_nota": "open-licence de Open Banking Limited.",
+      "archivos": 6,
+      "bytes": 1265012,
+      "fallos": [],
+      "detalle": [
+        {
+          "path": "reino-unido/account-info-openapi.yaml",
+          "bytes": 578410,
+          "sha256": "b1c449c8ecb0b4e79b00249219b7043bb3225c5a830cf5160e398763d90e66e8",
+          "url": "https://raw.githubusercontent.com/OpenBankingUK/read-write-api-specs/v4.0.1/dist/openapi/account-info-openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "reino-unido/payment-initiation-openapi.yaml",
+          "bytes": 513317,
+          "sha256": "01d3ec5eb7034d270b1f67085b0e870e10604b3e642383f5635f71062f0ce718",
+          "url": "https://raw.githubusercontent.com/OpenBankingUK/read-write-api-specs/v4.0.1/dist/openapi/payment-initiation-openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "reino-unido/confirmation-funds-openapi.yaml",
+          "bytes": 36595,
+          "sha256": "b9822eeed1d24fa1896d636baa062b7a2a29bcec00165b3830049d6222fad5c5",
+          "url": "https://raw.githubusercontent.com/OpenBankingUK/read-write-api-specs/v4.0.1/dist/openapi/confirmation-funds-openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "reino-unido/vrp-openapi.yaml",
+          "bytes": 99813,
+          "sha256": "66b8aff2396caef230620a3bdf3d37a201ed38ae2d3034a465b18b22b2f64959",
+          "url": "https://raw.githubusercontent.com/OpenBankingUK/read-write-api-specs/v4.0.1/dist/openapi/vrp-openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "reino-unido/events-openapi.yaml",
+          "bytes": 30161,
+          "sha256": "073f06716200eee8e04e0a9fe7bac6c89421471f1481c90e2580282f02042604",
+          "url": "https://raw.githubusercontent.com/OpenBankingUK/read-write-api-specs/v4.0.1/dist/openapi/events-openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "reino-unido/event-notifications-openapi.yaml",
+          "bytes": 6716,
+          "sha256": "4711f663cb39a6f58b50bfe3f940a5edb9e8eee6b6aba4f7419d4fb6ce64b33d",
+          "url": "https://raw.githubusercontent.com/OpenBankingUK/read-write-api-specs/v4.0.1/dist/openapi/event-notifications-openapi.yaml",
+          "licencia_cabecera": ""
+        }
+      ]
+    },
+    {
+      "id": "berlin-group-xs2a",
+      "nombre": "Berlin Group NextGenPSD2 XS2A",
+      "rol": "estandar",
+      "version": "1.3.16 (27 nov 2025)",
+      "pin": "psd2-api_v1.3.16-2025-11-27. El alias recent y el archivo histórico no se copian.",
+      "url": "https://gitlab.com/the-berlin-group/nextgenpsd2",
+      "licencia_nota": "El OpenAPI está en CC BY 4.0. Los PDF de la guía son CC BY-ND y no se bajan.",
+      "archivos": 5,
+      "bytes": 1072609,
+      "fallos": [],
+      "detalle": [
+        {
+          "path": "berlin-group-xs2a/core/psd2-api_v1.3.16-2025-11-27.openapi.yaml",
+          "bytes": 708782,
+          "sha256": "ab6893b24fe06e773b53af42d10fad465cbe11935d67e2c2d69a6c3efd688b4b",
+          "url": "https://gitlab.com/the-berlin-group/nextgenpsd2/-/raw/main/Core%20PSD2%20Compliancy/psd2-api_v1.3.16-2025-11-27.openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "berlin-group-xs2a/extendida/psd2-api-ais-single-cards_v1.3.0_2021-06-30.openapi.yaml",
+          "bytes": 85562,
+          "sha256": "beda213c4c3172ca5494637ba547144961c360d9fd954c21711d955f67259b34",
+          "url": "https://gitlab.com/the-berlin-group/nextgenpsd2/-/raw/main/Extended%20Value-added%20Service/psd2-api-ais-single-cards_v1.3.0_2021-06-30.openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "berlin-group-xs2a/extendida/psd2-api-confirmation-of-funds-consent_v2.0_2019-06-07.openapi.yaml",
+          "bytes": 88844,
+          "sha256": "f37aef2c31502044bb4e2c87594bb52eee06c3a204e56dcbdee438932a6049ce",
+          "url": "https://gitlab.com/the-berlin-group/nextgenpsd2/-/raw/main/Extended%20Value-added%20Service/psd2-api-confirmation-of-funds-consent_v2.0_2019-06-07.openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "berlin-group-xs2a/extendida/psd2-api-securitiesAIS_v1.0.0_2024-10-31.openapi.yaml",
+          "bytes": 150143,
+          "sha256": "6999cac303b88e8d4a345c8745208a144381db326c07a4283cbf7f0582d6f703",
+          "url": "https://gitlab.com/the-berlin-group/nextgenpsd2/-/raw/main/Extended%20Value-added%20Service/psd2-api-securitiesAIS_v1.0.0_2024-10-31.openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "berlin-group-xs2a/extendida/psd2-api-trusted_beneficiaries_v1.0.0_2020-05-19v1.openapi.yaml",
+          "bytes": 39278,
+          "sha256": "6e6a6e2488d3e7568546005c9e6678872be244103e1925e7924afd419ecd2817",
+          "url": "https://gitlab.com/the-berlin-group/nextgenpsd2/-/raw/main/Extended%20Value-added%20Service/psd2-api-trusted_beneficiaries_v1.0.0_2020-05-19v1.openapi.yaml",
+          "licencia_cabecera": ""
+        }
+      ]
+    },
+    {
+      "id": "berlin-group-openfinance",
+      "nombre": "Berlin Group openFinance",
+      "rol": "estandar",
+      "version": "AIS, pagos y confirmación de fondos 2.4.1 (2026-07-13). El resto, el archivo fechado más nuevo de cada servicio.",
+      "pin": "un YAML por servicio, en la línea de versión más alta. Sin historial.",
+      "url": "https://gitlab.com/the-berlin-group/openfinance",
+      "licencia_nota": "En noviembre el AIS decía CC BY 4.0. En el GitLab de diciembre esos YAML están bajo carpetas licenceRestricted. Se bajan porque el raw responde sin cuenta. No redistribuir hasta confirmar la licencia del archivo.",
+      "archivos": 18,
+      "bytes": 3801357,
+      "fallos": [],
+      "detalle": [
+        {
+          "path": "berlin-group-openfinance/diccionario/BG_oFA_dataDictionary_v2.4.0_20260713.openapi.yaml",
+          "bytes": 433396,
+          "sha256": "6d4c9cefebb4b30152e57678be4c9876da850b901b827c4113b451f3db1829ea",
+          "url": "https://gitlab.com/the-berlin-group/openfinance/-/raw/main/V2%20Architecture/licenceFree/Data%20Dictionary/tagged/v2.4/BG_oFA_dataDictionary_v2.4.0_20260713.openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "berlin-group-openfinance/core/BG_oFA_AIS_v2.4.1_20260713.openapi.yaml",
+          "bytes": 193863,
+          "sha256": "c55332de656ac9eedfde8e8857e40160046fece6783d1fe7b83e9d58842ab451",
+          "url": "https://gitlab.com/the-berlin-group/openfinance/-/raw/main/V2%20Core-PSD2%20Compliance/licenceRestricted/Account%20Information%20Service/tagged/v2.4/BG_oFA_AIS_v2.4.1_20260713.openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "berlin-group-openfinance/core/BG_oFA_PIS_v2.4.1_20260713.openapi.yaml",
+          "bytes": 402853,
+          "sha256": "226b00b5dd5df192756e4f688811f7cac1eee618d027e18a53f57914fd184fdd",
+          "url": "https://gitlab.com/the-berlin-group/openfinance/-/raw/main/V2%20Core-PSD2%20Compliance/licenceRestricted/Payment%20Initiation%20Service/tagged/v2.4/BG_oFA_PIS_v2.4.1_20260713.openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "berlin-group-openfinance/core/BG_oFA_PIIS_v2.4.1_20260713.openapi.yaml",
+          "bytes": 71709,
+          "sha256": "ccaeb218e1d4ba03fc41b981a73d877559b0a817394e15e78827ce281e01cbee",
+          "url": "https://gitlab.com/the-berlin-group/openfinance/-/raw/main/V2%20Core-PSD2%20Compliance/licenceRestricted/Confirmation%20of%20Funds%20Service/tagged/v2.4/BG_oFA_PIIS_v2.4.1_20260713.openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "berlin-group-openfinance/core/BG_oFA_Consent_v2.1_20260713.openapi.yaml",
+          "bytes": 256991,
+          "sha256": "ec5f30fd0a94b7decd8bfdfc957c240f8c5c7fdfe37ee4f0e64860ea1becd56d",
+          "url": "https://gitlab.com/the-berlin-group/openfinance/-/raw/main/V2%20Architecture/licenceRestricted/Consent%20API/tagged/v2.1/BG_oFA_Consent_v2.1_20260713.openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "berlin-group-openfinance/core/BG_oFA_BASK_v2.4_20260713.openapi.yaml",
+          "bytes": 219369,
+          "sha256": "950a0fc8f061bb1db37cb457293c7efe8169989d68528efc1e9c4447c2b6aac5",
+          "url": "https://gitlab.com/the-berlin-group/openfinance/-/raw/main/V2%20Architecture/licenceRestricted/Signing%20Basket/tagged/v2.4/BG_oFA_BASK_v2.4_20260713.openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "berlin-group-openfinance/core/BG_oFA_PUSH_v2.4_20260713.openapi.yaml",
+          "bytes": 22982,
+          "sha256": "b3953557cdafba220868aee2c9b50c4d1e62e3e50f2eb3aeb453d4c7fa7dc47c",
+          "url": "https://gitlab.com/the-berlin-group/openfinance/-/raw/main/V2%20Architecture/licenceRestricted/Resource%20Status%20Notification/tagged/v2.4/BG_oFA_PUSH_v2.4_20260713.openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "berlin-group-openfinance/extendida/BG_oFA_XAIS_v2.2_20260713.openapi.yaml",
+          "bytes": 334079,
+          "sha256": "4a5faed74e376e282a418423e0801aa1d42f17d17a90c7597e6462a7c2751f29",
+          "url": "https://gitlab.com/the-berlin-group/openfinance/-/raw/main/V2%20Extended%20Services/licenceRestricted/Extended%20Account%20Information%20Services/tagged/v2.2/BG_oFA_XAIS_v2.2_20260713.openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "berlin-group-openfinance/extendida/BG_oFA_XPIS_v2.2_20260713.openapi.yaml",
+          "bytes": 397142,
+          "sha256": "2a9103e9a29084eca63c306004be1d529ca2e10f91698af381be7149a22ec23a",
+          "url": "https://gitlab.com/the-berlin-group/openfinance/-/raw/main/V2%20Extended%20Services/licenceRestricted/Extended%20Payment%20Initiation%20Services/tagged/v2.2/BG_oFA_XPIS_v2.2_20260713.openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "berlin-group-openfinance/extendida/BG_oFA_Mandates_v2.0_20260713.openapi.yaml",
+          "bytes": 237030,
+          "sha256": "6837f306b83b7db1ddf0b29e11fc25dc7e9fd4de42ddb9dc2be7ce6693d617af",
+          "url": "https://gitlab.com/the-berlin-group/openfinance/-/raw/main/V2%20Extended%20Services/licenceRestricted/Mandate%20Services/tagged/v2.0/BG_oFA_Mandates_v2.0_20260713.openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "berlin-group-openfinance/extendida/BG_oFA_PushAIS_Notification_v2.3_20260713.openapi.yaml",
+          "bytes": 175952,
+          "sha256": "9441da30ae6a795f625166e848cc2008799e2b654cbab11ce350eb87ab2fd9eb",
+          "url": "https://gitlab.com/the-berlin-group/openfinance/-/raw/main/V2%20Extended%20Services/licenceRestricted/Push%20Account%20Information%20Services%20-%20Notification/tagged/v2.3/BG_oFA_PushAIS_Notification_v2.3_20260713.openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "berlin-group-openfinance/extendida/BG_oFA_PushAIS_Subscription_v2.3_20260713.openapi.yaml",
+          "bytes": 274824,
+          "sha256": "a71e2f00ad1dcdf88e7e808f26106f495b6cabee9a5e9bc2882f71827796787e",
+          "url": "https://gitlab.com/the-berlin-group/openfinance/-/raw/main/V2%20Extended%20Services/licenceRestricted/Push%20Account%20Information%20Services%20-%20Subscription/tagged/v2.3/BG_oFA_PushAIS_Subscription_v2.3_20260713.openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "berlin-group-openfinance/extendida/BG_oFA_RTP_v2.2_20260522.openapi.yaml",
+          "bytes": 158380,
+          "sha256": "fd26f322dadfdc32061e4bc989c6f58fc0e951d80dfd9033666843ddb590b6bb",
+          "url": "https://gitlab.com/the-berlin-group/openfinance/-/raw/main/V2%20Extended%20Services/licenceRestricted/Request%20to%20Pay/tagged/v2.2/BG_oFA_RTP_v2.2_20260522.openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "berlin-group-openfinance/extendida/BG_oFA_VOP_v1.1_20260713.openapi.yaml",
+          "bytes": 135293,
+          "sha256": "2f3ace080458b94e9796db105e6328e373acf4ecb355c3c102d0ff2e3b480b85",
+          "url": "https://gitlab.com/the-berlin-group/openfinance/-/raw/main/V2%20Extended%20Services/licenceRestricted/Verification%20of%20Party%20%28VOP%29/tagged/v1.1/BG_oFA_VOP_v1.1_20260713.openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "berlin-group-openfinance/extendida/BG_oFA_Admin_v1.1_20260713.openapi.yaml",
+          "bytes": 77714,
+          "sha256": "7b0ffe395ba11247151f054cb04f4a862b1de0756f4259caed6036e969b424e3",
+          "url": "https://gitlab.com/the-berlin-group/openfinance/-/raw/main/V2%20Extended%20Services/licenceRestricted/Admin%20Services/tagged/v1.1/BG_oFA_Admin_v1.1_20260713.openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "berlin-group-openfinance/extendida/BG_oFA_Discovery_v1.2_20260713.openapi.yaml",
+          "bytes": 181038,
+          "sha256": "13b96db4060bfd82ad7c6fc1fe207cecc79fcf4302e521725b005c3ba26a8d8d",
+          "url": "https://gitlab.com/the-berlin-group/openfinance/-/raw/main/V2%20Extended%20Services/licenceRestricted/Discovery%20Services/tagged/v1.2/BG_oFA_Discovery_v1.2_20260713.openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "berlin-group-openfinance/extendida/BG_oFA_Document_v1.0_20260713.openapi.yaml",
+          "bytes": 110086,
+          "sha256": "25c489444b093bba5b2d231787090b80adfbab1c7c46aba59bf2a8f947bb4e2f",
+          "url": "https://gitlab.com/the-berlin-group/openfinance/-/raw/main/V2%20Extended%20Services/licenceRestricted/Document%20Services/tagged/v1.0/BG_oFA_Document_v1.0_20260713.openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "berlin-group-openfinance/extendida/BG_oFA_DigitalCheques_v1.0.0_20261201.openapi.yaml",
+          "bytes": 118656,
+          "sha256": "cf51b9d6bf1014c3ed8e438c01b77665ce9c1472961a734869a8aea5d78a520a",
+          "url": "https://gitlab.com/the-berlin-group/openfinance/-/raw/main/V2%20Extended%20Services/licenceRestricted/Digital%20Cheques/tagged/v1.0/BG_oFA_DigitalCheques_v1.0.0_20261201.openapi.yaml",
+          "licencia_cabecera": ""
+        }
+      ]
+    },
+    {
+      "id": "francia-stet",
+      "nombre": "STET PSD2 API",
+      "rol": "estandar",
+      "version": "1.6.3.2",
+      "pin": "OAS3 JSON y el Swagger 2 de la misma versión. Sin releases anteriores.",
+      "url": "https://www.stet.eu/en/psd2/",
+      "licencia_nota": "CC BY 3.0 Francia, declarada dentro del JSON.",
+      "archivos": 2,
+      "bytes": 743850,
+      "fallos": [],
+      "detalle": [
+        {
+          "path": "francia-stet/stetpsd2api-1.6.3.2.final-oas3.json",
+          "bytes": 489211,
+          "sha256": "9b1a1313f70ae77c9156c248a653a9ec6629b6461bd531edf67396b46e5c129a",
+          "url": "https://www.stet.eu/assets/files/site/PSD2/stetpsd2api-1.6.3.2.final-oas3.json",
+          "licencia_cabecera": "Creative Commons Attribution 3.0 France (CC BY 3.0 FR)"
+        },
+        {
+          "path": "francia-stet/StetPsd2Api_1.6.3.2.final_OAS2.yaml",
+          "bytes": 254639,
+          "sha256": "62c45571516d80e0b0062f2f7925618f2f146047eee257df5b28a522e7147ed6",
+          "url": "https://www.stet.eu/assets/files/site/PSD2/StetPsd2Api_1.6.3.2.final_OAS2.yaml",
+          "licencia_cabecera": ""
+        }
+      ]
+    },
+    {
+      "id": "polonia-polishapi",
+      "nombre": "PolishAPI",
+      "rol": "estandar",
+      "version": "3.0, con el archivo de cambios 3.0.1",
+      "pin": "El YAML 3.0 es el contrato. Zmiany 3.0.1 es el diff, no un segundo estándar.",
+      "url": "https://polishapi.org/en/documentation/",
+      "licencia_nota": "CC BY 3.0 Polonia.",
+      "archivos": 3,
+      "bytes": 523843,
+      "fallos": [],
+      "detalle": [
+        {
+          "path": "polonia-polishapi/PolishAPI-ver3_0.yaml",
+          "bytes": 230239,
+          "sha256": "30e8482c8773830bc151827577da9f181ebc9cc471ea82d2cfdee4772b62884a",
+          "url": "https://docs.polishapi.org/ver3.0/PolishAPI-ver3_0.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "polonia-polishapi/PolishAPI-CallBack-ver3_0.yaml",
+          "bytes": 58039,
+          "sha256": "ad3265ca0ea7fc36ddc8782d8d307a6ec09df62e8cb2b8db7d83904fc45cd543",
+          "url": "https://docs.polishapi.org/ver3.0/PolishAPI-CallBack-ver3_0.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "polonia-polishapi/Zmiany_PolishAPI-ver3_0_1.yaml",
+          "bytes": 235565,
+          "sha256": "9f2ea9c2234edc1d07da769b47ca0efe2223a992d76d508b5cbd4d69db051cb4",
+          "url": "https://docs.polishapi.org/files/ver3.0.1/Zmiany_PolishAPI-ver3_0_1.yaml",
+          "licencia_cabecera": ""
+        }
+      ]
+    },
+    {
+      "id": "chequia-cobs",
+      "nombre": "Czech Open Banking Standard",
+      "rol": "estandar",
+      "version": "9.0.0",
+      "pin": "swagger/COBS_RuleBook_AISP_PISP_V09.0.0.0.yaml en master. El repositorio no tiene tags.",
+      "url": "https://github.com/Czech-BA/COBS",
+      "licencia_nota": "El repositorio no declara licencia.",
+      "archivos": 1,
+      "bytes": 3422392,
+      "fallos": [],
+      "detalle": [
+        {
+          "path": "chequia-cobs/COBS_RuleBook_AISP_PISP_V09.0.0.0.yaml",
+          "bytes": 3422392,
+          "sha256": "0ca329fc47e8a0ebe486e5b5de4d342b81a80fc21d5ffc7f507e22349e75a9ff",
+          "url": "https://raw.githubusercontent.com/Czech-BA/COBS/master/swagger/COBS_RuleBook_AISP_PISP_V09.0.0.0.yaml",
+          "licencia_cabecera": ""
+        }
+      ]
+    },
+    {
+      "id": "australia-cdr",
+      "nombre": "Consumer Data Right, banca",
+      "rol": "estandar",
+      "version": "1.36.0",
+      "pin": "tag v1.36.0, solo cds_banking.json. El tag no publica el YAML. Energía, telecomunicaciones, admin y registro quedan fuera.",
+      "url": "https://github.com/ConsumerDataStandardsAustralia/standards",
+      "licencia_nota": "MIT.",
+      "archivos": 1,
+      "bytes": 235719,
+      "fallos": [],
+      "detalle": [
+        {
+          "path": "australia-cdr/cds_banking.json",
+          "bytes": 235719,
+          "sha256": "b12d3835d073a3b08993a6081f111cf1e0f011c0a442b7c3d6850f19a5f1faf9",
+          "url": "https://raw.githubusercontent.com/ConsumerDataStandardsAustralia/standards/v1.36.0/swagger-gen/api/cds_banking.json",
+          "licencia_cabecera": "MIT License https://opensource.org/licenses/MIT"
+        }
+      ]
+    },
+    {
+      "id": "nueva-zelanda",
+      "nombre": "Payments NZ API Centre",
+      "rol": "estandar",
+      "version": "3.0.3",
+      "pin": "dist/v3.0.3 de cuentas y de iniciación de pagos. v2.3.5 sigue en el repo y no se copia.",
+      "url": "https://github.com/PaymentsNZ/API-Account-Information",
+      "licencia_nota": "El README dice que la licencia no está cerrada. Sale del estándar del Reino Unido.",
+      "archivos": 2,
+      "bytes": 207780,
+      "fallos": [],
+      "detalle": [
+        {
+          "path": "nueva-zelanda/cuentas/account-info-nz-openapi.yaml",
+          "bytes": 150306,
+          "sha256": "9619435835b92a1c94f3c731dc2148f9d39a71e3029998f2a534f8d6042c08fa",
+          "url": "https://raw.githubusercontent.com/PaymentsNZ/API-Account-Information/master/dist/v3.0.3/account-info-nz-openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "nueva-zelanda/pagos/payment-initiation-nz-openapi.yaml",
+          "bytes": 57474,
+          "sha256": "c10445f5506aa09bb609058684a35b5c6b0d1f2973f86303f4483d9f84369991",
+          "url": "https://raw.githubusercontent.com/PaymentsNZ/API-Payments-Initiation/master/dist/v3.0.3/payment-initiation-nz-openapi.yaml",
+          "licencia_cabecera": ""
+        }
+      ]
+    },
+    {
+      "id": "barein",
+      "nombre": "CBB Open Banking Framework",
+      "rol": "estandar",
+      "version": "1.0.0",
+      "pin": "YAML resuelto de cuentas, productos, pagos y eventos. El JSON duplicado y el YAML sin resolver no se copian.",
+      "url": "https://github.com/Central-Bank-of-Bahrain/Bahrain-OBF",
+      "licencia_nota": "El YAML pone license.name TBC-licence. No hay archivo LICENSE.",
+      "archivos": 6,
+      "bytes": 847463,
+      "fallos": [],
+      "detalle": [
+        {
+          "path": "barein/cuentas-transacciones.yaml",
+          "bytes": 260077,
+          "sha256": "47c0e2957d41fb83220d2d6f78a53623a5ad44eb720a69e4ad9df73261e378f4",
+          "url": "https://raw.githubusercontent.com/Central-Bank-of-Bahrain/Bahrain-OBF/main/Account%20Information%20Service%20Provider/Account%20and%20Transaction%20API%20Specification%20Swagger%20Code%20-%20YAML%20Resolved.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "barein/productos.yaml",
+          "bytes": 45004,
+          "sha256": "3285b7e4ace0d7d9b01183f88677d9c6cf464e7d5e04f5c8ef510b593e4d3054",
+          "url": "https://raw.githubusercontent.com/Central-Bank-of-Bahrain/Bahrain-OBF/main/Account%20Information%20Service%20Provider/BahrainOBFramework-SharingProductDetails-1.0-resolved.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "barein/pagos.yaml",
+          "bytes": 292125,
+          "sha256": "743af0d1b4a6ef6abbeb5011052a450e17ca388bada5b3c522721c9196b0e4ba",
+          "url": "https://raw.githubusercontent.com/Central-Bank-of-Bahrain/Bahrain-OBF/main/Payment%20Initiation%20Service%20Provider/Payment%20Initiation%20API%20Specification%20Swagger%20Code%20-%20YAML%20Resolved.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "barein/pagos-parte-ii.yaml",
+          "bytes": 194853,
+          "sha256": "bcabe60223474486d28b25dccd230b6f073bda8dbd917c7f800ec7ef87feeb35",
+          "url": "https://raw.githubusercontent.com/Central-Bank-of-Bahrain/Bahrain-OBF/main/Payment%20Initiation%20Service%20Provider/BahrainOBFramework-PaymentInitiationAPI_Part-II-1.0-resolved.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "barein/eventos-tpp.yaml",
+          "bytes": 6466,
+          "sha256": "0aeb1792a6db5b22645001988aa6cb6621dd6a4ee79dd82bcbd1441c6f232942",
+          "url": "https://raw.githubusercontent.com/Central-Bank-of-Bahrain/Bahrain-OBF/main/Essential%20Services/Event%20Notification%20API%20Specification%20-%20TPP%20Endpoints%20Swagger%20Code%20-%20YAML%20Resolved.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "barein/eventos-aspsp.yaml",
+          "bytes": 48938,
+          "sha256": "a04e6e3d72af5313f5f9932231853e0a23820691a6a4c626150bb6f3f05c5da4",
+          "url": "https://raw.githubusercontent.com/Central-Bank-of-Bahrain/Bahrain-OBF/main/Essential%20Services/Events%20API%20Specification%20-%20ASPSP%20Endpoints%20Swagger%20Code%20-%20YAML%20Resolved.yaml",
+          "licencia_cabecera": ""
+        }
+      ]
+    },
+    {
+      "id": "emiratos-nebras",
+      "nombre": "Nebras Open Finance (comunitario, no el GitHub de CBUAE)",
+      "rol": "estandar",
+      "version": "línea v2.1 hasta errata3",
+      "pin": "v2.1, errata1, errata2 y errata3, en carpetas distintas. v2.2-rc1 no entra. El de pagos que cita la nota es v2.1-errata3; cuentas está en errata2.",
+      "url": "https://github.com/Nebras-Open-Finance/api-specs",
+      "licencia_nota": "MIT en GitHub, copyright 2026 Nebras. El sitio se declara comunitario.",
+      "archivos": 20,
+      "bytes": 4524506,
+      "fallos": [],
+      "detalle": [
+        {
+          "path": "emiratos-nebras/v2.1/uae-account-information-openapi.yaml",
+          "bytes": 225295,
+          "sha256": "3b394b685675db6f0786c2654cc59a8b31d20041dc0a1ec5b1bb78d5b583a5b2",
+          "url": "https://raw.githubusercontent.com/Nebras-Open-Finance/api-specs/main/dist/standards/v2.1/uae-account-information-openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "emiratos-nebras/v2.1/uae-account-opening-service-initiation-openapi.yaml",
+          "bytes": 79664,
+          "sha256": "3a795027fd9a88fed22cbb20a5ada745064a2213a420e7b67c086c0b6e2198aa",
+          "url": "https://raw.githubusercontent.com/Nebras-Open-Finance/api-specs/main/dist/standards/v2.1/uae-account-opening-service-initiation-openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "emiratos-nebras/v2.1/uae-atm-openapi.yaml",
+          "bytes": 26115,
+          "sha256": "f4b65f710b17d8eb89a56e8e3b4173d75c5fb94eac33aeffa7be5af7a4b751a0",
+          "url": "https://raw.githubusercontent.com/Nebras-Open-Finance/api-specs/main/dist/standards/v2.1/uae-atm-openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "emiratos-nebras/v2.1/uae-authorization-endpoints-openapi.yaml",
+          "bytes": 124834,
+          "sha256": "1205dc65c937fefb48d4cdb492ced24003a9356c0fd1942ce8ae1a64bbae2399",
+          "url": "https://raw.githubusercontent.com/Nebras-Open-Finance/api-specs/main/dist/standards/v2.1/uae-authorization-endpoints-openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "emiratos-nebras/v2.1/uae-bank-initiation-openapi.yaml",
+          "bytes": 147027,
+          "sha256": "98e4a7e311e0f7f94426880081da92790fb82dc8dffa3e7ea76642caae2c5985",
+          "url": "https://raw.githubusercontent.com/Nebras-Open-Finance/api-specs/main/dist/standards/v2.1/uae-bank-initiation-openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "emiratos-nebras/v2.1/uae-confirmation-of-payee-openapi.yaml",
+          "bytes": 29821,
+          "sha256": "e39dd88b8908e856110dfbad222ce8070a5bb61060aed300b53c80456744ac84",
+          "url": "https://raw.githubusercontent.com/Nebras-Open-Finance/api-specs/main/dist/standards/v2.1/uae-confirmation-of-payee-openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "emiratos-nebras/v2.1/uae-fx-service-initiation-openapi.yaml",
+          "bytes": 112554,
+          "sha256": "a82cbfdb3c8e9c6d53c4f18799fb8a3d9905768c3c26062767e1474fad8012f7",
+          "url": "https://raw.githubusercontent.com/Nebras-Open-Finance/api-specs/main/dist/standards/v2.1/uae-fx-service-initiation-openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "emiratos-nebras/v2.1/uae-insurance-openapi.yaml",
+          "bytes": 833420,
+          "sha256": "e6eae60e4e035a27f128dba827375ffa07b50a71a57be80c6da24defd34c5033",
+          "url": "https://raw.githubusercontent.com/Nebras-Open-Finance/api-specs/main/dist/standards/v2.1/uae-insurance-openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "emiratos-nebras/v2.1/uae-product-openapi.yaml",
+          "bytes": 99773,
+          "sha256": "51e2e7b59228043c883111c652ecb431153bde5d17ee03990b5dfda5615c7f09",
+          "url": "https://raw.githubusercontent.com/Nebras-Open-Finance/api-specs/main/dist/standards/v2.1/uae-product-openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "emiratos-nebras/v2.1/uae-webhook-template-openapi.yaml",
+          "bytes": 100152,
+          "sha256": "65b83a0cc30803e531cf83476321821e14211c2e71c71a998261214d8e2fc1d6",
+          "url": "https://raw.githubusercontent.com/Nebras-Open-Finance/api-specs/main/dist/standards/v2.1/uae-webhook-template-openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "emiratos-nebras/v2.1-errata1/uae-fx-service-initiation-openapi.yaml",
+          "bytes": 112558,
+          "sha256": "c1765e00f1130fc4eeb7530b9417ccae87ae8f83c2869c32b1c0882865bc04d9",
+          "url": "https://raw.githubusercontent.com/Nebras-Open-Finance/api-specs/main/dist/standards/v2.1-errata1/uae-fx-service-initiation-openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "emiratos-nebras/v2.1-errata1/uae-insurance-openapi.yaml",
+          "bytes": 844727,
+          "sha256": "0d28c5d5496f9e7cbc272ef19cf5a5957887d4194a653a827b30a88d91c39a9f",
+          "url": "https://raw.githubusercontent.com/Nebras-Open-Finance/api-specs/main/dist/standards/v2.1-errata1/uae-insurance-openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "emiratos-nebras/v2.1-errata2/uae-account-information-openapi.yaml",
+          "bytes": 225546,
+          "sha256": "8332adf44d606cc013febf83b248c33257536e719a35bef8eda58c2cb0b88126",
+          "url": "https://raw.githubusercontent.com/Nebras-Open-Finance/api-specs/main/dist/standards/v2.1-errata2/uae-account-information-openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "emiratos-nebras/v2.1-errata2/uae-authorization-endpoints-openapi.yaml",
+          "bytes": 128419,
+          "sha256": "c0d3f91bd68011c69d4130db7bb8652c461996513eaa80c06d0a03ef974b1993",
+          "url": "https://raw.githubusercontent.com/Nebras-Open-Finance/api-specs/main/dist/standards/v2.1-errata2/uae-authorization-endpoints-openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "emiratos-nebras/v2.1-errata2/uae-bank-initiation-openapi.yaml",
+          "bytes": 147999,
+          "sha256": "13926174640c0af8c8bc64e95ba52a02205786ecd6fd3ae9f74d7e74c93715d3",
+          "url": "https://raw.githubusercontent.com/Nebras-Open-Finance/api-specs/main/dist/standards/v2.1-errata2/uae-bank-initiation-openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "emiratos-nebras/v2.1-errata2/uae-confirmation-of-payee-openapi.yaml",
+          "bytes": 30510,
+          "sha256": "47c84bdeb9df2e716b4a80ddd3da3dc5649d480acd014b8a7b5514c94b851f29",
+          "url": "https://raw.githubusercontent.com/Nebras-Open-Finance/api-specs/main/dist/standards/v2.1-errata2/uae-confirmation-of-payee-openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "emiratos-nebras/v2.1-errata2/uae-webhook-template-openapi.yaml",
+          "bytes": 100083,
+          "sha256": "3c9c6bce1a66a1e1842940bed531499bb05a994aadbc74148235dd07c4196937",
+          "url": "https://raw.githubusercontent.com/Nebras-Open-Finance/api-specs/main/dist/standards/v2.1-errata2/uae-webhook-template-openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "emiratos-nebras/v2.1-errata3/uae-authorization-endpoints-openapi.yaml",
+          "bytes": 145285,
+          "sha256": "34b31249eb7801d83d15a5a486eb99151a3238bf71d7eefacaa4a0a870804c09",
+          "url": "https://raw.githubusercontent.com/Nebras-Open-Finance/api-specs/main/dist/standards/v2.1-errata3/uae-authorization-endpoints-openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "emiratos-nebras/v2.1-errata3/uae-bank-initiation-openapi.yaml",
+          "bytes": 165291,
+          "sha256": "496c1c1f9624bd407f37e05f25105b64c60f8c26ea1334b23178c1d67d677a9e",
+          "url": "https://raw.githubusercontent.com/Nebras-Open-Finance/api-specs/main/dist/standards/v2.1-errata3/uae-bank-initiation-openapi.yaml",
+          "licencia_cabecera": ""
+        },
+        {
+          "path": "emiratos-nebras/v2.1-errata3/uae-insurance-openapi.yaml",
+          "bytes": 845433,
+          "sha256": "7afb101fb15ab1b95345f0ff01ff0056c8e56604dd0580be64a07b1e48bf49b0",
+          "url": "https://raw.githubusercontent.com/Nebras-Open-Finance/api-specs/main/dist/standards/v2.1-errata3/uae-insurance-openapi.yaml",
+          "licencia_cabecera": ""
+        }
+      ]
+    },
+    {
+      "id": "india-rebit",
+      "nombre": "ReBIT Account Aggregator",
+      "rol": "inventario",
+      "version": "2.1.0",
+      "pin": "AA_2_1_0.yaml. No es el contrato de cuentas de un banco.",
+      "url": "https://specifications.rebit.org.in/api_specifications/account_aggregator/AA_2_1_0.yaml",
+      "licencia_nota": "No figura en la cabecera.",
+      "archivos": 1,
+      "bytes": 108811,
+      "fallos": [],
+      "detalle": [
+        {
+          "path": "india-rebit/AA_2_1_0.yaml",
+          "bytes": 108811,
+          "sha256": "e6fd56713b5775196491389064deb51e8cafd62a681c881e6eeb6aab37ae0395",
+          "url": "https://specifications.rebit.org.in/api_specifications/account_aggregator/AA_2_1_0.yaml",
+          "licencia_cabecera": ""
+        }
+      ]
+    },
+    {
+      "id": "eslovaquia-vub",
+      "nombre": "VÚB, implementación Berlin Group",
+      "rol": "inventario",
+      "version": "1.3.12 (2024-08-23)",
+      "pin": "Un banco, no el estándar nacional.",
+      "url": "https://www.vub.sk/document/documents/VUB/psd2/vub-psd2-api_1.3.12_2024-08-23.yaml",
+      "licencia_nota": "Archivo suelto del banco.",
+      "archivos": 1,
+      "bytes": 737966,
+      "fallos": [],
+      "detalle": [
+        {
+          "path": "eslovaquia-vub/vub-psd2-api_1.3.12_2024-08-23.yaml",
+          "bytes": 737966,
+          "sha256": "4cba075c1d0182945fcde0396d82cff8c4c39e588ac73227c44b3dd8de703281",
+          "url": "https://www.vub.sk/document/documents/VUB/psd2/vub-psd2-api_1.3.12_2024-08-23.yaml",
+          "licencia_cabecera": ""
+        }
+      ]
+    },
+    {
+      "id": "hungria-kh",
+      "nombre": "K&H",
+      "rol": "inventario",
+      "version": "el YAML público del portal",
+      "pin": "Un banco, no el estándar nacional.",
+      "url": "https://webelectra.sso.kh.hu/eibpublic_portal/yaml/khb_eleapi.yaml",
+      "licencia_nota": "Archivo suelto del banco.",
+      "archivos": 0,
+      "bytes": 0,
+      "fallos": [
+        "khb_eleapi.yaml: HTTP Error 403: Forbidden"
+      ],
+      "detalle": []
+    },
+    {
+      "id": "mexico-cnbv",
+      "nombre": "CNBV, cajeros",
+      "rol": "inventario",
+      "version": "1.0.0",
+      "pin": "Solo GET /atms. No es un contrato de cuentas.",
+      "url": "https://api.swaggerhub.com/apis/CNBV9/atm_open_data_specification/1.0.0",
+      "licencia_nota": "Especificación suelta de cajeros.",
+      "archivos": 1,
+      "bytes": 28243,
+      "fallos": [],
+      "detalle": [
+        {
+          "path": "mexico-cnbv/atm_open_data_specification-1.0.0.json",
+          "bytes": 28243,
+          "sha256": "2fc288d13f3d0de14e6d69c5e8e3f388e0a9ee31e5f99e13db03ed48a7d4a06e",
+          "url": "https://api.swaggerhub.com/apis/CNBV9/atm_open_data_specification/1.0.0",
+          "licencia_cabecera": ""
+        }
+      ]
+    }
+  ]
+}

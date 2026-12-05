@@ -1,0 +1,39 @@
+{
+  "id": "T9",
+  "contrato": "francia-stet/stetpsd2api-1.6.3.2.final-oas3.json",
+  "bian": "SavingsAccount.yaml",
+  "corrida": true,
+  "S_lexico": 0.0173,
+  "E": 0.0383,
+  "C": 0.1,
+  "AlignmentScore_v0": 0.0519,
+  "nivel_v0": "Nula",
+  "n_operaciones_contrato": 15,
+  "n_operaciones_bian": 34,
+  "n_pares": 1,
+  "tags_bian": 10,
+  "tags_cubiertos": 1,
+  "sensibilidad_pesos": [
+    {
+      "pesos": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "score": 0.0402,
+      "nivel": "Nula"
+    },
+    {
+      "pesos": [
+        0.2,
+        0.5,
+        0.3
+      ],
+      "score": 0.0526,
+      "nivel": "Nula"
+    }
+  ],
+  "etiquetado": false,
+  "F1": null,
+  "kappa": null
+}

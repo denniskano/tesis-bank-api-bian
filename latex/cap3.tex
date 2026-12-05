@@ -1,152 +1,159 @@
 \chapter{Propuesta y desarrollo de la solución}
 
-Los números de este capítulo salen de la corrida del 6 de noviembre de 2026. Quedó firmada en \texttt{results/matching/oe1\_firma.json} (fecha \texttt{2026-11-06T21:00:02Z}). El código que hoy permite repetirla está en \url{https://github.com/denniskano/piloto-bank-api-bian}, commit \texttt{12c1c04}. No recalculamos los scores el 21 de noviembre.
+Los números de este capítulo salen de dos corridas del 5 de diciembre de 2026. A las 04:50:49 UTC, \path{corpus/run_corpus.py} puntuó T1 a T14 con el dominio fijado en \path{config/process.yml}. A las 05:40:34 UTC, \path{corpus/evaluate_contract.py} puntuó cada archivo de esas carpetas contra los 242 Service Domains firmados e informó el de mayor E. Esa segunda corrida es el procedimiento: entra un OpenAPI, o varios, y sale el dominio, el AlignmentScore y el nivel. Varios archivos no se promedian. El informe está en \path{resultados/evaluacion/corpus/INFORME.md}.
 
 \section{Presentación de la propuesta de solución}
 
-El objetivo general pide un número por par contrato $\times$ dominio. La propuesta es un prototipo con cuatro programas. Cada uno lee la salida del anterior.
+El objetivo general pide un número por par contrato $\times$ dominio. La propuesta es un prototipo con tres pasos. Cada uno lee la salida del anterior.
 
 \begin{enumerate}
-  \item \path{python -m ofb_bian.procesar_openapi} lee los YAML y escribe \path{results/consolidado/}. Esos CSV no van a GitHub. Se regeneran.
-  \item \texttt{python -m ofb\_bian.matching\_v0} arma los pares de I1 a I6 y calcula E, el S léxico y C.
-  \item \texttt{python -m ofb\_bian.matching\_s1} recalcula solo S, con MiniLM, sobre los pares que congeló el paso anterior. E y C no se tocan.
-  \item \texttt{python -m ofb\_bian.mapa\_ofb\_bian} es un catálogo extra (préstamos, tarjetas, inversiones). No entra en $n = 7$.
+  \item El parser lee el YAML o el JSON y firma operaciones y esquemas. La firma compara lo extraído con lo que el archivo declara.
+  \item El protocolo 2 arma los pares en bloque y calcula E, el S léxico y C. La operación sin par entra en E como 0.
+  \item MiniLM recalcula solo S, sobre los pares que el paso anterior ya cerró. E y C no se tocan. MiniLM no abre ni cierra pares.
 \end{enumerate}
 
-No corrimos las 38 APIs contra los 258 dominios. No hay YAML de un banco emisor. No entrenamos un clasificador.
+\path{corpus/evaluate_contract.py} firma el archivo. Si firma, calcula S, E, C y el AlignmentScore contra cada Service Domain de la referencia que tiene operaciones y que el parser firmó. Informa el de mayor E. Si empatan E y el AlignmentScore, informa los dos. El nivel sale de ese score. No sale del score más alto de la tabla: un dominio puede puntuar más y no informarse, si su E es menor. No promedia varios archivos. No hay YAML de un banco emisor. No entrenamos un clasificador.
 
 \begin{table}[ht]
   \centering
-  \caption{Qué quedó hecho el 6 de noviembre de 2026, por objetivo}
+  \caption{Qué quedó hecho el 5 de diciembre de 2026, por objetivo}
   \label{tab:oe}
   \small
   \begin{tabular}{@{}p{0.22\textwidth}p{0.40\textwidth}p{0.28\textwidth}@{}}
     \toprule
     Objetivo & Hecho & Falta \\
     \midrule
-    OE1. Normalizar & Parser sobre 296 YAML. Firma 296/296. & El parser no aplana \texttt{allOf}. \\
-    OE2. Estructural & Greedy uno a uno en I1--I6. Pares congelados. & Etiquetas de un lector. \\
-    OE3. Semántico & S léxico y S MiniLM sobre esos pares. & No hay etiquetas para un ajuste. No lo hacemos. \\
-    OE4. Integrar & AlignmentScore $= (S+E+C)/3$ y el nivel. & Precision, recall, F1 y kappa. \\
+    OE1. Normalizar & Firma 64 de 70. De las carpetas del corpus, 61 de 67. Los otros tres son dominios que T1 a T14 fijan. & PolishAPI, el Swagger 2 de STET, el Swagger 2 de ReBIT y el diccionario de openFinance no firman. \\
+    OE2. Estructural & Asignación en bloque. Cada archivo firmado contra los 242 dominios. & El YAML de un banco emisor. \\
+    OE3. Semántico & S léxico y S MiniLM sobre los pares que la asignación dejó. & No hay etiquetas para un ajuste. No lo hacemos. \\
+    OE4. Integrar & AlignmentScore $= (S+E+C)/3$, el nivel y la tipología del dominio informado. Dos F1 y un kappa en M1. & El F1 único. El asesor sigue por designar. \\
     \bottomrule
   \end{tabular}
 \end{table}
-
-\begin{figure}[ht]
-  \centering
-  \includegraphics[width=\textwidth]{arquitectura-piloto}
-  \caption{Pipeline que ya corrió sobre Open Finance Brasil. El corpus de la tesis es más ancho. Esos YAML todavía no pasan por estas cajas}
-  \label{fig:arquitectura}
-\end{figure}
 
 \section{Desarrollo de la propuesta de solución}
 
+\subsection{El código, de punta a punta}
+
+El desarrollo cabe en cuatro módulos. \path{src/alignment/parser.py} lee el archivo. \path{src/alignment/matching.py} arma los pares y calcula E, el S léxico y C. \path{src/alignment/semantic.py} calcula el coseno MiniLM. \path{src/alignment/protocol.py} lee \path{config/protocol.yml}: la puerta, los pesos de E, la fórmula y los niveles. \path{config/process.yml} lista las carpetas del corpus, la referencia BIAN y, para T1 a T14, el dominio fijado.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{arquitectura.pdf}
+  \caption{Arquitectura del prototipo. El OpenAPI entra por la línea de comandos. Las dos llaman a \texttt{score\_against}: una por cada Service Domain, la otra una vez con el dominio fijado. Sale el informe, o la causa de no firmar}
+  \label{fig:arquitectura}
+\end{figure}
+
+La figura~\ref{fig:componentes} abre esos cuatro módulos. Ahí está la librería que cada uno llama y la fórmula que calcula.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{componentes.pdf}
+  \caption{Componentes del prototipo. PyYAML y sentence-transformers son las librerías de terceros. \texttt{json} y \texttt{math} son de la biblioteca estándar. El húngaro está escrito en \texttt{matching.py}. El S del AlignmentScore es el coseno MiniLM. El S léxico no entra a esa fórmula}
+  \label{fig:componentes}
+\end{figure}
+
+La entrada es \path{corpus/evaluate_contract.py}. Acepta un archivo, varios, o una carpeta. \texttt{expand} junta los \texttt{.yaml}, \texttt{.yml} y \texttt{.json}, y no mete en esa lista nada que esté bajo la carpeta de BIAN. La referencia es el pin \texttt{b58bf4c}: 258 YAML, 242 con operaciones firmadas. Los 16 sin operaciones no entran al score.
+
+Cada archivo pasa por \texttt{process\_file}. El parser recorre \texttt{paths}, se queda con los verbos del protocolo y arma una fila por operación: ruta, verbo, \texttt{operationId}, tags, parámetros, cuerpo y respuesta. Los esquemas salen de \texttt{components}. \texttt{load}, en \path{corpus/run_corpus.py}, compara esa extracción con lo que el archivo declara. Firma si hay operaciones, el archivo no es Swagger 2 con modelos en \texttt{definitions}, las operaciones y los esquemas coinciden con el conteo declarado, las propiedades directas coinciden, y no queda un \texttt{\$ref} sin definición. Si no firma, el informe lo dice y ese archivo no tiene score.
+
+Si firma, \texttt{evaluate\_file} llama a \texttt{score\_against} una vez por cada Service Domain firmado. Esa función es la misma que usa \path{corpus/run_corpus.py} cuando el dominio ya viene escrito en \path{config/process.yml}. El orden dentro de \texttt{score\_against} es este.
+
+\begin{enumerate}
+  \item \texttt{annotate\_schemas} cuelga de cada operación la bolsa de propiedades. Esa bolsa sigue \texttt{\$ref}, \texttt{allOf} y los objetos en línea. No cambia el conteo de la firma.
+  \item \texttt{greedy\_pairs} arma candidatos. La puerta está en el protocolo 2: Jaccard del recurso de al menos 0,40, o el último tramo de la ruta igual a la cabeza del dominio, o el mismo verbo con Jaccard de al menos 0,25 y esa cabeza. El esquema no abre la puerta. Entre los candidatos, \texttt{maximum\_assignment} resuelve el húngaro de peso máximo. Cada operación del contrato y cada operación del dominio entran a lo sumo una vez. La que queda fuera entra en E como 0.
+  \item \texttt{semantic\_scores} calcula el S léxico solo en los pares: media de Jaccard de tokens y coseno TF-IDF.
+  \item \texttt{apply\_minilm} llama a \texttt{cosines} en \path{src/alignment/semantic.py}. El modelo es \path{paraphrase-multilingual-MiniLM-L12-v2}, con vectores normalizados. El coseno es el producto punto. Si no hay pares, MiniLM no corre. No abre ni cierra pares.
+  \item \texttt{catalog\_coverage} calcula C: tags \texttt{CR} y \texttt{BQ} del dominio con al menos un par, sobre el total de esos tags.
+  \item \texttt{alignment} deja el score oficial $(S+E+C)/3$ y los dos juegos de sensibilidad, sobre el mismo S, E y C. \texttt{level} aplica los cortes 0,80, 0,60 y 0,40.
+\end{enumerate}
+
+\texttt{rank\_domains} se queda con el dominio de mayor E. Si empatan E y AlignmentScore, informa los dos. El informe escribe el dominio, los pares, S, E, C, el score y el nivel. Si otro dominio de la tabla tiene más score y menos E, el informe lo dice y no lo informa. Varios archivos no se promedian. La tipología del capítulo no es una función: se lee en esos pares, con la regla de la sección de resultados.
+
 \subsection{Datos}
 
-La población sigue siendo cualquier par contrato OpenAPI bancario $\times$ Service Domain BIAN. El corpus de esta tesis son los contratos que el 21 de noviembre de 2026 se podían bajar sin cuenta. La referencia, en todos los casos, es BIAN v14.0.0 (258 Service Domains, 4\,580 operaciones, en \texttt{bian-official/public}). No hay datos personales. El parser lee OpenAPI 3.x y, si el estándar no migró, Swagger 2.
+La población es cualquier par contrato OpenAPI bancario $\times$ Service Domain BIAN. El corpus de esta tesis son los contratos que el 2 de diciembre de 2026 se bajaron sin cuenta. La referencia es BIAN v14.0.0, commit \texttt{b58bf4c}, en \texttt{bian-official/public}. En la pasada del 3 de diciembre la referencia útil son 242 Service Domains con operaciones firmadas. 16 YAML no tienen operaciones y quedan fuera del score. No hay datos personales. El parser lee OpenAPI 3.x. Si el estándar no migró, Swagger 2 no firma: los modelos están en \texttt{definitions}.
 
 \begin{table}[ht]
   \centering
-  \caption{Corpus de contratos públicos. Solo Open Finance Brasil tiene score en este borrador}
+  \caption{Corpus de contratos públicos de la tesis}
   \label{tab:corpus}
   \footnotesize
-  \begin{tabular}{@{}p{0.22\textwidth}p{0.40\textwidth}p{0.14\textwidth}p{0.14\textwidth}@{}}
+  \begin{tabular}{@{}p{0.22\textwidth}p{0.38\textwidth}p{0.14\textwidth}p{0.16\textwidth}@{}}
     \toprule
-    Origen & Contrato & Idioma & En este borrador \\
+    Origen & Contrato & Idioma & Dominio de mayor E \\
     \midrule
-    Brasil & Open Finance Brasil, 38 YAML & Portugués & Parseado. Score en I1--I6 \\
-    Reino Unido & Read/Write v4.0.1 & Inglés & En el corpus. Sin score \\
-    Europa & Berlin Group XS2A v1.3.16 & Inglés & En el corpus. Sin score \\
-    Europa & Berlin Group openFinance, AIS 2.4.1 & Inglés & En el corpus. Sin score \\
-    Francia & STET PSD2 1.6.3.2 & Inglés & En el corpus. Sin score \\
-    Polonia & PolishAPI 3.0 & Polaco e inglés & En el corpus. Sin score \\
-    Chequia & COBS 9.0.0 & Inglés & En el corpus. Sin score \\
-    Australia & CDR banca 1.36.0 & Inglés & En el corpus. Sin score. Energía y telecomunicaciones no entran \\
-    Nueva Zelanda & Payments NZ, cuentas v3.0.3 y pagos & Inglés & En el corpus. La licencia del README no está cerrada \\
-    Baréin & CBB Open Banking v1.0.0 & Inglés & En el corpus. El YAML dice \texttt{TBC-licence} \\
-    Emiratos & Open Finance, YAML en Nebras, pagos v2.1-errata3 & Inglés & En el corpus. El sitio se declara comunitario, no el repositorio de CBUAE \\
+    Reino Unido & Read/Write v4.0.1, 6 archivos & Inglés & Pagos: StandingOrder, Baja. El resto, Nula \\
+    Europa & Berlin Group XS2A, 5 archivos & Inglés & Nula \\
+    Europa & Berlin Group openFinance, 18 archivos & Inglés & XPIS: PaymentOrderInitiation, Baja. El diccionario no firma. El resto, Nula \\
+    Francia & STET PSD2 1.6.3.2 & Inglés & OAS3: Nula. Swagger 2 no firma \\
+    Polonia & PolishAPI 3.0, 3 archivos & Polaco e inglés & No firma. Swagger 2 \\
+    Chequia & COBS 9.0.0 & Inglés & VirtualAccount, Nula \\
+    Australia & CDR banca 1.36.0 & Inglés & DirectDebit, Nula. Energía y telecomunicaciones no entran \\
+    Nueva Zelanda & Payments NZ, cuentas y pagos & Inglés & Nula. La licencia del README no está cerrada \\
+    Baréin & CBB Open Banking v1.0.0, 6 archivos & Inglés & Pagos, parte II: StandingOrder, Media. El resto, Nula. El YAML dice \texttt{TBC-licence} \\
+    Emiratos & 20 YAML en Nebras & Inglés & Nula. El sitio se declara comunitario, no el de CBUAE \\
+    Eslovaquia & VÚB, XS2A de un banco & Inglés & cuenta interna, Nula \\
+    India & ReBIT Account Aggregator 2.1.0 & Inglés & No firma. Swagger 2. No es el contrato de cuentas de un banco \\
+    México & CNBV, cajeros & Inglés & Ningún dominio, Nula \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\begin{figure}[ht]
-  \centering
-  \includegraphics[width=\textwidth]{grafico-corpus}
-  \caption{Once contratos públicos. Solo Open Finance Brasil tiene score en este borrador}
-  \label{fig:corpus}
-\end{figure}
+VÚB es el XS2A de un banco, no el estándar del país. ReBIT describe el flujo del agregador. El archivo de cajeros de la CNBV es \texttt{GET /atms}. Los tres pasaron por el mismo procedimiento. FDX, el estándar de Estados Unidos y el que Canadá designó, no se baja sin registro. Italia (CBI Globe) deja el OpenAPI detrás de un portal. Chile, Colombia, Perú, Singapur, Hong Kong, Japón y el resto de la nota de fuentes tienen regla o PDF. No entran al parser. Los agregadores comerciales no son el estándar.
 
-\begin{figure}[ht]
-  \centering
-  \includegraphics[width=0.92\textwidth]{grafico-fuentes}
-  \caption{Operaciones del piloto ya parseado: 160 en OFB y 4\,580 en BIAN v14. OFB es sobre todo GET. BIAN es sobre todo PUT}
-  \label{fig:fuentes}
-\end{figure}
-
-Tres archivos más se bajaron y no entran a la muestra de score. Son de un banco, o de un solo recurso, no un estándar de cuentas y pagos: VÚB (Eslovaquia, su XS2A), K\&H (Hungría) y el Swagger de cajeros de la CNBV (México, \texttt{GET /atms}). El YAML del Account Aggregator de ReBIT (India, 2.1.0) describe el flujo del agregador. No es el contrato de cuentas de un banco. Queda en el inventario.
-
-FDX, el estándar de Estados Unidos y el que Canadá designó, no se baja sin registro. Italia (CBI Globe) deja el OpenAPI detrás de un portal. Chile, Colombia, Perú, Singapur, Hong Kong, Japón y el resto de la nota de fuentes tienen regla o PDF. No entran al parser. Los agregadores comerciales (Plaid, Tink, TrueLayer y los del Golfo) no son el estándar.
+La firma del 5 de diciembre, a las 04:50:49 UTC, es 64 de 70 archivos. Los 70 son los 67 de las carpetas de \path{config/process.yml} más tres Service Domains que T1 a T14 fijan y que el mismo parser firma: SavingsAccount, CurrentAccount y PaymentOrderInitiation. Esos tres firman. De los 67, firman 61. El procedimiento del corpus puntúa esos 61, no los tres dominios. La firma compara operaciones y esquemas extraídos contra lo que el archivo declara. Las propiedades se cuentan en \texttt{properties} directas. \texttt{allOf} no se aplana en esa firma. La bolsa de esquema que entra al peso de E sí recorre \texttt{\$ref}, \texttt{allOf} y objetos en línea. Esa bolsa no modifica el conteo de la firma. No copiamos tags \texttt{CR} ni \texttt{BQ} al YAML de origen.
 
 \begin{table}[ht]
   \centering
-  \caption{Adquisición ya parseada: piloto Open Finance Brasil $\times$ BIAN v14}
-  \label{tab:datos}
-  \begin{tabular}{@{}lrrr@{}}
-    \toprule
-     & Open Finance Brasil & BIAN v14.0.0 & Total \\
-    \midrule
-    Contratos & 38 & 258 & 296 \\
-    Operaciones & 160 & 4\,580 & 4\,740 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-Los YAML de Open Finance Brasil vienen de \url{https://github.com/OpenBanking-Brasil/openapi}. La muestra de score son siete instancias, no el producto 38$\times$258 y no el resto del corpus. I1 con I2, e I3a con I3b, comparten YAML. No son siete observaciones independientes.
-
-\begin{table}[ht]
-  \centering
-  \caption{Muestra de score}
+  \caption{Muestra de score. El dominio está fijado en \texttt{config/process.yml}}
   \label{tab:muestra}
   \small
-  \begin{tabular}{@{}llp{0.28\textwidth}p{0.32\textwidth}@{}}
+  \begin{tabular}{@{}llp{0.42\textwidth}l@{}}
     \toprule
-    ID & OFB & BIAN & Para qué está \\
+    ID & Origen & Contrato & Dominio \\
     \midrule
-    I1 & accounts 2.4.2 & Savings Account & Par de cuentas \\
-    I2 & el mismo YAML & Current Account & El mismo contrato, otro dominio \\
-    I3a & opendata-accounts 1.0.1 & Savings Account & Cuentas en datos abiertos \\
-    I3b & el mismo YAML & Current Account & El mismo contrato, otro dominio \\
-    I4 & payments 4.0.0 & Payment Order Initiation & Pagos \\
-    I5 & automatic-payments 2.0.0 & Payment Order Initiation & Pagos automáticos \\
-    I6 & enrollments 2.1.0 & Payment Order Initiation & Control negativo. FIDO, no una orden de pago \\
+    T1 & Reino Unido & cuentas, 29 operaciones & SavingsAccount \\
+    T2 & Reino Unido & el mismo archivo & CurrentAccount \\
+    T3 & Reino Unido & pagos, 41 operaciones & PaymentOrderInitiation \\
+    T4 & XS2A & núcleo, 45 operaciones & SavingsAccount \\
+    T5 & XS2A & el mismo archivo & PaymentOrderInitiation \\
+    T9 & STET & OpenAPI 3, 15 operaciones & SavingsAccount \\
+    T10 & STET & el mismo archivo & PaymentOrderInitiation \\
+    T11 & Chequia & 50 operaciones & SavingsAccount \\
+    T12 & Chequia & el mismo archivo & PaymentOrderInitiation \\
+    T13 & Australia & banca, 19 operaciones & SavingsAccount \\
+    T14 & Australia & el mismo archivo & PaymentOrderInitiation \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-La firma de OE1 compara operaciones y esquemas extraídos contra lo que el YAML declara. Los 296 quedaron firmados. Las propiedades se cuentan en \texttt{properties} directas. No copiamos tags \texttt{CR} ni \texttt{BQ} al YAML de OFB.
+T1 y T2 comparten archivo. Lo mismo T4 y T5, T6 y T7, T9 y T10, T11 y T12, T13 y T14. No son catorce contratos. Cada fila es un archivo entero contra un dominio fijado de antemano. No es el dominio que el procedimiento informa al recorrer BIAN. El YAML de openFinance no se reproduce en la tesis. El número sí entra, porque el archivo pasó por el mismo parser.
+
+S, E, C y el AlignmentScore son salida del instrumento. El veredicto del especialista es otra cosa: juicio sobre el recurso de negocio de una fila de M1. MiniLM no abre ni cierra pares. Un AlignmentScore más alto no significa que el especialista haya marcado coincide. M1 no evalúa el AlignmentScore de T1 a T14.
 
 \subsection{StructuralScore}
 
-Un candidato entra si el Jaccard del nombre llega a 0,40, o el último tramo de la ruta toca un token del recurso del Service Domain, o el verbo es el mismo y el Jaccard del nombre llega a 0,25. Dentro del par el verbo suma 1 si es idéntico y 0,5 si los dos son de lectura o los dos son de escritura. Esa media no abre la puerta.
-
-\[
-e_{\mathrm{pair}} = 0{,}40\cdot\mathrm{nombre} + 0{,}25\cdot\mathrm{ruta} + 0{,}20\cdot\mathrm{verbo} + 0{,}15\cdot\mathrm{profundidad}
-\]
-
-El verbo vale 1 si es el mismo, 0,5 si ambos son de lectura o ambos de escritura, y 0 si cruzan. GET y PUT pueden emparejarse.
+Un candidato entra si se cumple una de tres condiciones. El esquema no abre ninguna.
 
 \begin{figure}[ht]
   \centering
-  \includegraphics[width=0.92\textwidth]{Figura_07_StructuralScore}
-  \caption{Correspondencia que entra en el StructuralScore}
-  \label{fig:estructural}
-\end{figure} El greedy asigna cada operación una sola vez. La operación OFB sin par entra como 0. E es la media de $e_{\mathrm{pair}}$ sobre todas las operaciones OFB.
+  \includegraphics[width=\textwidth]{puerta.pdf}
+  \caption{La puerta del par. Si ninguna condición se cumple, la operación entra en E como 0}
+  \label{fig:puerta}
+\end{figure}
+
+\[
+e_{\mathrm{pair}} = 0{,}25\cdot\mathrm{recurso} + 0{,}10\cdot\mathrm{accion} + 0{,}20\cdot\mathrm{ruta} + 0{,}15\cdot\mathrm{verbo} + 0{,}15\cdot\mathrm{profundidad} + 0{,}15\cdot\mathrm{esquema}
+\]
+
+El verbo vale 1 si es el mismo, 0,5 si los dos caen en la misma familia y 0 si no. GET y HEAD son consulta. POST abre. PUT, PATCH y DELETE actúan. Esos seis pesos no salen de etiquetas. La asignación es en bloque: cada operación del contrato y cada operación del dominio entran a lo sumo una vez. La operación del contrato sin par entra como 0. E es la media de $e_{\mathrm{pair}}$ sobre todas las operaciones del contrato.
 
 \subsection{SemanticScore}
 
-S v0, solo en los pares, es la media de dos cosas: el Jaccard de los tokens y el coseno TF-IDF. Sin GPU. El texto de OFB está en portugués y el de BIAN en inglés. Por eso el S léxico se queda cerca de cero.
+S léxico, solo en los pares, es la media de dos cosas: el Jaccard de los tokens y el coseno TF-IDF. Sin GPU.
 
-S v1 usa \texttt{sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2}, ya entrenado, sin fine-tuning. El vector se normaliza y el coseno es el producto punto. S v1 es la media de esos cosenos sobre los mismos pares. Los cortes 0,45 / 0,55 / 0,65 se guardan como sensibilidad. No recortan el S oficial.
+S con MiniLM usa \path{sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2}, ya entrenado, sin fine-tuning. El vector se normaliza y el coseno es el producto punto. Es la media de esos cosenos sobre los mismos pares. Los cortes 0,45 / 0,55 / 0,65 se guardan como sensibilidad. No recortan el S oficial.
 
 \subsection{CoverageScore y AlignmentScore}
 
@@ -154,7 +161,7 @@ C es la fracción de tags \texttt{CR} y \texttt{BQ} del Service Domain que recib
 
 \begin{figure}[ht]
   \centering
-  \includegraphics[width=0.85\textwidth]{Figura_03_AlignmentScore}
+  \includegraphics[width=\textwidth]{score.pdf}
   \caption{S, E y C entran en el AlignmentScore}
   \label{fig:score}
 \end{figure}
@@ -177,88 +184,279 @@ AlignmentScore oficial $= (S + E + C) / 3$. La sensibilidad, sin cambiar el núm
   \end{tabular}
 \end{table}
 
+Alta, Media, Baja y Nula son cortes de diseño. Los fijamos antes de M1. M1 no se usó para moverlos. Los otros dos juegos de pesos, $(0{,}50,\ 0{,}30,\ 0{,}20)$ y $(0{,}20,\ 0{,}50,\ 0{,}30)$, se calculan sobre el mismo S, E y C. No reemplazan el tercio oficial. En T1 a T14 no cambian el nivel. En el dominio informado, cinco archivos sí cambian. Los números están más abajo. No proponemos umbrales nuevos a partir del F1.
+
 \section{Análisis de los datos y resultados}
 
-S de la tabla es MiniLM. E y C son los del matching v0. El detalle está en el archivo \path{results/matching_s1/COMPARACION_V0_V1.md} del piloto.
+No hay desviación, intervalo ni prueba de significancia. No los calculamos.
+
+\subsection{El procedimiento sobre el corpus}
+
+El 5 de diciembre de 2026, a las 05:40:34 UTC, el procedimiento recorrió las carpetas de \path{config/process.yml}. Son 67 archivos. 61 firman y se puntúan contra 242 Service Domains. Seis no firman: los tres de PolishAPI, el Swagger 2 de STET, el Swagger 2 de ReBIT y el diccionario de openFinance, que no trae operaciones. La firma 64 de 70 del informe de T1 a T14 es otra cuenta: suma esos 61 y los tres Service Domains que esa muestra fija. De los 61, uno queda en Media, dos en Baja y 58 en Nula. 33 de esos 61 no abren ningún par: el score es 0 y el nivel es Nula. Ningún archivo llega a Alta. La fila de cada archivo es la tabla~\ref{tab:evaluacion}.
 
 \begin{table}[ht]
   \centering
-  \caption{Scores preliminares de I1 a I6}
-  \label{tab:scores}
-  \small
-  \begin{tabular}{@{}lrrrrrrl@{}}
+  \caption{Archivos por origen. Sin pares es un subconjunto de Nula}
+  \label{tab:resumen-corpus}
+  \footnotesize
+  \begin{tabular}{@{}lrrrrr@{}}
     \toprule
-    ID & S léxico & S MiniLM & E & C & Score v0 & Score v1 & Nivel \\
+    Origen & Archivos & No firman & Media & Baja & Nula \\
     \midrule
-    I1 & 0,01 & 0,56 & 0,35 & 0,40 & 0,26 & 0,44 & Nula $\to$ Baja \\
-    I2 & 0,01 & 0,53 & 0,47 & 0,50 & 0,33 & 0,50 & Nula $\to$ Baja \\
-    I3a & 0,00 & 0,45 & 0,56 & 0,20 & 0,25 & 0,41 & Nula $\to$ Baja \\
-    I3b & 0,00 & 0,46 & 0,56 & 0,20 & 0,25 & 0,41 & Nula $\to$ Baja \\
-    I4 & 0,00 & 0,52 & 0,29 & 0,25 & 0,18 & 0,35 & Nula $\to$ Nula \\
-    I5 & 0,03 & 0,59 & 0,32 & 0,50 & 0,28 & 0,47 & Nula $\to$ Baja \\
-    I6 & 0,00 & 0,00 & 0,00 & 0,00 & 0,00 & 0,00 & Nula $\to$ Nula \\
+    Reino Unido & 6 & 0 & 0 & 1 & 5 \\
+    XS2A & 5 & 0 & 0 & 0 & 5 \\
+    openFinance & 18 & 1 & 0 & 1 & 16 \\
+    STET & 2 & 1 & 0 & 0 & 1 \\
+    PolishAPI & 3 & 3 & 0 & 0 & 0 \\
+    Chequia & 1 & 0 & 0 & 0 & 1 \\
+    Australia & 1 & 0 & 0 & 0 & 1 \\
+    Nueva Zelanda & 2 & 0 & 0 & 0 & 2 \\
+    Baréin & 6 & 0 & 1 & 0 & 5 \\
+    Nebras & 20 & 0 & 0 & 0 & 20 \\
+    VÚB & 1 & 0 & 0 & 0 & 1 \\
+    ReBIT & 1 & 1 & 0 & 0 & 0 \\
+    CNBV & 1 & 0 & 0 & 0 & 1 \\
+    \midrule
+    Total & 67 & 6 & 1 & 2 & 58 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-Pares que armó el greedy, sobre operaciones OFB: I1 4/6, I2 5/6, I3a 2/2, I3b 2/2, I4 3/6, I5 4/7, I6 0/8.
-
-Los dos juegos de pesos, $(0{,}50,\ 0{,}30,\ 0{,}20)$ y $(0{,}20,\ 0{,}50,\ 0{,}30)$, dejan el nivel oficial igual en las siete instancias. En I4 el peso mayor sobre S da 0,399 y sigue en Nula. El S de la tabla es la media y no se recorta. Si pusiéramos en cero los pares con coseno bajo 0,45, I3a bajaría a 0,340 e I3b a 0,341, de Baja a Nula. Con el corte 0,55, I1 bajaría a 0,394, también Nula. Esos cortes son una bandera. No cambian el score de la tabla.
-
 \begin{figure}[ht]
   \centering
-  \includegraphics[width=0.88\textwidth]{grafico-semantico}
-  \caption{SemanticScore. El léxico queda en el piso. MiniLM sube I1 a I5 y deja I6 en cero}
-  \label{fig:semantico}
+  \includegraphics[width=\textwidth]{grafico-niveles}
+  \caption{Archivos por origen y por nivel. Nula se parte en dos: sin pares, y con al menos un par. No firma no tiene score}
+  \label{fig:niveles}
 \end{figure}
 
 \begin{figure}[ht]
   \centering
-  \includegraphics[width=0.88\textwidth]{grafico-sec}
-  \caption{S léxico, E y C del matching v0. La línea punteada es 0,40}
-  \label{fig:sec}
+  \includegraphics[width=\textwidth]{grafico-scores}
+  \caption{AlignmentScore de los 28 archivos que abrieron al menos un par. Los otros 33 firmados quedan en 0 y no entran en este gráfico. Las líneas son los cortes 0,40 y 0,60}
+  \label{fig:scores}
 \end{figure}
+
+La figura~\ref{fig:niveles} es el corpus entero. La barra gris es el archivo que firmó y no abrió ningún par. La azul es Nula con pares. Naranja es Baja. Verde es Media. La trama es el archivo que no firma. Nebras y openFinance cargan la barra porque son muchos archivos, no porque su score sea más alto. La figura~\ref{fig:scores} deja fuera los ceros. Casi todas las barras que sí tienen pares quedan bajo 0,40. Tres la pasan: pagos de Baréin, pagos del Reino Unido y el XPIS de openFinance. Mandates y el producto de Nebras quedan pegados a 0,40 por debajo. El mismo nombre de Nebras repetido es la misma especificación en otra carpeta de versión.
 
 \begin{figure}[ht]
   \centering
-  \includegraphics[width=0.88\textwidth]{grafico-alignment}
-  \caption{AlignmentScore v0 y v1. I6 no tiene barra. La línea punteada es el corte de Baja}
-  \label{fig:alignment}
+  \includegraphics[width=\textwidth]{grafico-componentes}
+  \caption{De qué está hecho el AlignmentScore en los 28 archivos con al menos un par. Cada tramo es la pieza dividida por tres, y la suma es el score. En 26 de esos 28, E es el tramo más corto. En las tarjetas de XS2A y en la apertura de cuenta de Nebras, C queda por debajo de E}
+  \label{fig:tramos}
 \end{figure}
 
-El catálogo extra (préstamos, tarjetas, inversiones) no entra en $n = 7$. El gráfico siguiente es el score v0, el léxico, no el MiniLM.
+El tramo azul es E. En pagos del Reino Unido ese tramo es 0,11 dividido por tres, y el naranja es C, que ahí llega a 1. Por eso un MiniLM de 0,58 no saca el archivo de Baja: el score es la media, y E pesa igual que S y que C. En la parte II de Baréin el tramo azul es más largo, E es 0,28, y la suma pasa 0,60.
+
+\FloatBarrier
+\input{tabla-evaluacion}
+
+Los tres archivos que no quedan en Nula son estos. Pagos del Reino Unido, 41 operaciones, informa StandingOrder: 10 pares, S MiniLM 0,58, E 0,11, C 1,00, score 0,56, Baja. La parte II de pagos de Baréin, 16 operaciones, informa el mismo dominio: 10 pares, S MiniLM 0,54, E 0,28, C 1,00, score 0,61, Media. El XPIS de openFinance, 21 operaciones, informa PaymentOrderInitiation: 6 pares, S MiniLM 0,51, E 0,15, C 1,00, score 0,55, Baja. El YAML de openFinance no se copia en la tesis.
+
+El dominio informado es el de mayor E, no el de mayor AlignmentScore. En cuentas del Reino Unido se informa VirtualAccount, score 0,33. DirectDebit llega a 0,38 y no se informa: su E es menor. En cuentas de Baréin se informa VirtualAccount, score 0,31. StandingOrder llega a 0,55 en la misma tabla y no se informa, por la misma razón. En el AIS de openFinance se informa SavingsAccount, score 0,36. InvestmentAccount llega a 0,48 y no se informa.
+
+En T1 a T14 el dominio está fijado. Los dos juegos de pesos dejan las catorce filas en Nula. T1 pasa de 0,32 a 0,38 y a 0,24. El resto está en \path{resultados/matching_v2/}.
+
+\begin{table}[ht]
+  \centering
+  \caption{Dominio informado. Los otros dos juegos de pesos cambian el nivel}
+  \label{tab:sensibilidad}
+  \footnotesize
+  \begin{tabular}{@{}p{0.34\textwidth}lll@{}}
+    \toprule
+    Archivo & Oficial & 0,50 / 0,30 / 0,20 & 0,20 / 0,50 / 0,30 \\
+    \midrule
+    Baréin, pagos parte II & 0,61 Media & 0,55 Baja & 0,55 Baja \\
+    openFinance, Mandates & 0,3988 Nula & 0,4019 Baja & 0,36 Nula \\
+    Nebras, inicio de banco, tres copias & 0,36 Nula & 0,45 Baja & 0,27 Nula \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Mandates queda justo debajo de 0,40 con pesos iguales y justo encima con el primer juego. Las tres copias de Nebras son \path{v2.1/}, \path{v2.1-errata2/} y \path{v2.1-errata3/} del mismo archivo. Los otros 56 archivos firmados conservan el nivel.
+
+\subsection{Tipología de la desalineación}
+
+El capítulo I nombra cuatro tipologías y dice que salen de los pares. No son un cuarto score. Sobre el dominio informado, cada archivo se lee así.
+
+\begin{table}[ht]
+  \centering
+  \caption{Cómo se lee cada tipología en los pares del dominio informado}
+  \label{tab:lectura-tipologias}
+  \footnotesize
+  \begin{tabular}{@{}p{0.24\textwidth}p{0.68\textwidth}@{}}
+    \toprule
+    Tipología & Lectura, sobre los pares que el procedimiento dejó \\
+    \midrule
+    Estructural & Operaciones del contrato que no recibieron par. Si ningún dominio abre un par, el archivo entero es estructural. \\
+    REST / contrato & El verbo del banco y el verbo BIAN no caen en la misma familia. Consultar es GET o HEAD. Abrir es POST. Actuar es PUT, PATCH o DELETE. \\
+    De modelado & El par existe y la similitud de esquema es 0. Las bolsas de propiedades no comparten token. \\
+    Semántica & Misma familia de verbo, y el coseno MiniLM del par queda bajo 0,45. Ese corte ya está en el protocolo como sensibilidad de S. No entra al score. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Un archivo puede llevar más de un tipo. La figura~\ref{fig:tipos} cuenta archivos, no pares. Los 61 firmados aparecen en estructural: ninguno entrega todas sus operaciones al dominio informado. Semántica aparece en 17, modelado en 13 y REST en 7. Los 33 archivos sin par son solo estructurales. El de cajeros de la CNBV, la confirmación de fondos del Reino Unido, el VRP del Reino Unido, el PIS de openFinance y el de seguros de Nebras, con 52 operaciones, están en ese grupo.
 
 \begin{figure}[ht]
   \centering
-  \includegraphics[width=0.82\textwidth]{grafico-catalogo}
-  \caption{Catálogo v0, fuera de la muestra oficial. Solo credit-cards pasa de 0,40, y es el score léxico}
-  \label{fig:catalogo}
+  \includegraphics[width=0.92\textwidth]{grafico-tipos}
+  \caption{Tipología en los 61 archivos firmados. Un archivo entra en cada barra que le corresponde. Estructural es las operaciones que no recibieron par}
+  \label{fig:tipos}
 \end{figure}
 
-Nadie llega a Alta. Nadie llega a Media. Cinco instancias pasan de Nula a Baja cuando S deja de ser léxico. I4 se queda en Nula: S sube a 0,52, y E (0,29) con C (0,25) bajan la media a 0,35. I6 se queda en cero. No hubo par. El control negativo no inventó una correspondencia.
+Donde hay pares, la desalineación que más pesa sigue siendo estructural: la mayoría de las operaciones queda en 0. En pagos del Reino Unido, 31 de 41 operaciones no entran a StandingOrder. Seis de los diez pares son REST. \path{GET /domestic-standing-orders/{DomesticStandingOrderId}} queda con \texttt{Control}, que es un PUT. En la parte II de Baréin el mismo GET también cae en \texttt{Control}. Ahí, además, \path{POST /domestic-standing-order-consents} cae en \texttt{Initiate} con MiniLM 0,39: misma familia, y el texto no llega a 0,45. Es semántica.
+
+En cuentas del Reino Unido, VirtualAccount recibe 5 de 29 operaciones. Las otras 24 son estructurales. \path{GET /accounts/{AccountId}} cae en \texttt{RetrieveCharge} con MiniLM 0,36: semántica. \path{GET /direct-debits} cae en \texttt{CaptureDirectDebit}, un PUT: REST. En Australia, DirectDebit recibe 3 de 19. Los tres pares son GET o POST contra operations de la misma familia, con MiniLM 0,18, 0,33 y 0,19: semántica, y las 16 operaciones restantes son estructurales. En el XPIS de openFinance los seis pares tienen similitud de esquema 0: modelado. Dos de ellos cruzan familia. Un \texttt{POST} de una iniciación cae en \texttt{ExchangeOrderInitiation}, un PUT.
+
+T3, T5, T8, T12 y T14, con el dominio fijado en PaymentOrderInitiation, no abren ningún par. Esa lectura es estructural: la ruta termina en \texttt{payment}, no en \texttt{initiation}. No es la lectura del archivo. El mismo YAML de pagos del Reino Unido, cuando el procedimiento elige el dominio, informa StandingOrder y la desalineación que queda es la de arriba: 31 operaciones sin par, y REST en seis de los diez pares.
+
+\subsection{Lectura con el dominio fijado}
+
+S de la tabla es MiniLM. Si no hay pares, MiniLM no tiene sobre qué calcular y el score es 0.
+
+\begin{table}[ht]
+  \centering
+  \caption{Protocolo 2 con el dominio fijado de antemano, 5 de diciembre de 2026, 04:50:49 UTC. El nivel de las catorce filas es Nula}
+  \label{tab:protocolo2}
+  \footnotesize
+  \begin{tabular}{@{}llrrrrrl@{}}
+    \toprule
+    ID & Dominio fijado & Pares & S léxico & S MiniLM & E & C & Score \\
+    \midrule
+    T1 & SavingsAccount & 3/29 & 0,17 & 0,61 & 0,06 & 0,30 & 0,32 \\
+    T2 & CurrentAccount & 3/29 & 0,17 & 0,62 & 0,06 & 0,30 & 0,33 \\
+    T3 & PaymentOrderInitiation & 0/41 & 0,00 & --- & 0,00 & 0,00 & 0,00 \\
+    T4 & SavingsAccount & 4/45 & 0,10 & 0,43 & 0,05 & 0,40 & 0,29 \\
+    T5 & PaymentOrderInitiation & 0/45 & 0,00 & --- & 0,00 & 0,00 & 0,00 \\
+    T6 & SavingsAccount & 4/9 & 0,11 & 0,42 & 0,25 & 0,40 & 0,36 \\
+    T7 & CurrentAccount & 4/9 & 0,12 & 0,42 & 0,25 & 0,40 & 0,36 \\
+    T8 & PaymentOrderInitiation & 0/12 & 0,00 & --- & 0,00 & 0,00 & 0,00 \\
+    T9 & SavingsAccount & 1/15 & 0,02 & 0,49 & 0,04 & 0,10 & 0,21 \\
+    T10 & PaymentOrderInitiation & 1/15 & 0,02 & 0,43 & 0,02 & 0,25 & 0,23 \\
+    T11 & SavingsAccount & 1/50 & 0,03 & 0,38 & 0,01 & 0,10 & 0,16 \\
+    T12 & PaymentOrderInitiation & 0/50 & 0,00 & --- & 0,00 & 0,00 & 0,00 \\
+    T13 & SavingsAccount & 2/19 & 0,04 & 0,43 & 0,06 & 0,20 & 0,23 \\
+    T14 & PaymentOrderInitiation & 0/19 & 0,00 & --- & 0,00 & 0,00 & 0,00 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+En T1, MiniLM es 0,61 y el score es $(0{,}61 + 0{,}06 + 0{,}30) / 3 = 0{,}32$. E arrastra la media: 3 pares de 29 operaciones, y las 26 sin par entran como 0. Esa fila no es el resultado del archivo. El mismo YAML informa VirtualAccount, también Nula, con otro E. T3 obliga PaymentOrderInitiation y queda en 0. El procedimiento, sobre ese archivo, informa StandingOrder.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{grafico-fijado}
+  \caption{Ocho archivos de T1 a T14. La barra gris es el AlignmentScore más alto entre los dominios fijados de ese archivo. La verde es el dominio que el procedimiento informa, el de mayor E. En STET la gris es más larga: PaymentOrderInitiation, fijado, puntúa 0,23, y VirtualAccount, informado, puntúa 0,21}
+  \label{fig:fijado}
+\end{figure}
+
+\begin{table}[ht]
+  \centering
+  \caption{T1 a T14 con los dos juegos de pesos. Las catorce filas siguen en Nula}
+  \label{tab:sensibilidad-t}
+  \footnotesize
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    ID & Oficial & 0,50 / 0,30 / 0,20 & 0,20 / 0,50 / 0,30 \\
+    \midrule
+    T1 & 0,32 & 0,38 & 0,24 \\
+    T2 & 0,33 & 0,39 & 0,24 \\
+    T3 & 0,00 & 0,00 & 0,00 \\
+    T4 & 0,29 & 0,31 & 0,23 \\
+    T5 & 0,00 & 0,00 & 0,00 \\
+    T6 & 0,36 & 0,37 & 0,33 \\
+    T7 & 0,36 & 0,37 & 0,33 \\
+    T8 & 0,00 & 0,00 & 0,00 \\
+    T9 & 0,21 & 0,28 & 0,15 \\
+    T10 & 0,23 & 0,27 & 0,17 \\
+    T11 & 0,16 & 0,21 & 0,11 \\
+    T12 & 0,00 & 0,00 & 0,00 \\
+    T13 & 0,23 & 0,28 & 0,18 \\
+    T14 & 0,00 & 0,00 & 0,00 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Etiquetado M1}
+
+La lista se armó el 3 de diciembre de 2026, con el protocolo 2, y quedó en \path{etiquetado/clave-equipo.json}. No es una muestra al azar. La regla es esta. En cuentas del Reino Unido entran 10 operaciones, cada una contra VirtualAccount, SavingsAccount y CurrentAccount. En pagos del Reino Unido entran 8 operaciones, cada una contra StandingOrder, PaymentOrderInitiation y PaymentRail. En cada dominio entra el par que el protocolo asignó, si existe, y la operación \texttt{CR} del mismo verbo si es otra: GET con Retrieve, POST con Initiate, PUT con Update, DELETE con Control. XS2A, STET, Chequia y Australia aportan una consulta de cuentas contra SavingsAccount y, si el archivo la tiene, una iniciación de pago contra PaymentOrderInitiation. openFinance no entra. Son 73 filas, en 26 grupos. El recall se mide dentro de esa lista. Una fila vacía de «otra operación» no prueba que no haya correspondencia fuera de la lista.
+
+La hoja del especialista no muestra scores ni la clave. El veredicto es coincide, no coincide o no puedo decirlo. Hay confianza y comentario. La instrucción fue decidir si las dos operaciones hablan del mismo recurso de negocio. El verbo HTTP no decide.
+
+Un acierto es una fila que el protocolo asignó y el especialista marcó coincide. Un falso positivo es una fila asignada marcada no coincide. Un falso negativo es una fila no asignada marcada coincide. El verdadero negativo no entra en el F1. No puedo decirlo queda fuera.
+
+\begin{table}[ht]
+  \centering
+  \caption{Etiquetado M1, 4 de diciembre de 2026}
+  \label{tab:m1}
+  \footnotesize
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    Especialista & Coincide & \shortstack[r]{No\\coincide} & \shortstack[r]{No puedo\\decirlo} & Precisión & Recall & F1 \\
+    \midrule
+    Junior Sanchez Encalada & 19 & 53 & 1 & 0,8750 & 0,7368 & 0,8000 \\
+    Daniel Olano Burga & 17 & 55 & 1 & 0,8750 & 0,8235 & 0,8485 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.88\textwidth]{grafico-m1}
+  \caption{Las 73 filas de M1, por veredicto. Las dos barras de cada grupo no son las mismas filas}
+  \label{fig:m1}
+\end{figure}
+
+Junior: 14 aciertos, 2 falsos positivos (M1-004 y M1-071), 5 falsos negativos (M1-036, M1-045, M1-068, M1-070 y M1-072), 51 verdaderos negativos. M1-034 queda fuera. Daniel: 14 aciertos, 2 falsos positivos (M1-047 y M1-051), 3 falsos negativos (M1-042, M1-048 y M1-052), 53 verdaderos negativos. M1-073 queda fuera. No comparten ningún falso positivo ni ningún falso negativo. Acuerdan en 59 de 73 filas. Kappa de Cohen 0,51, con las tres categorías. No promediamos 0,8000 y 0,8485. El F1 único no está. El AlignmentScore no queda validado.
+
+\begin{table}[ht]
+  \centering
+  \caption{Las 14 filas en las que Junior y Daniel no coinciden. Sí es coincide. No es no coincide. Duda es no puedo decirlo. El asesor no las ha resuelto}
+  \label{tab:desacuerdos}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}l p{0.24\textwidth} p{0.18\textwidth} p{0.24\textwidth} l l@{}}
+    \toprule
+    Fila & Ruta & Dominio & Operación BIAN & Junior & Daniel \\
+    \midrule
+    M1-004 & GET /accounts & VirtualAccount & Retrieve, asignada & no & sí \\
+    M1-034 & GET .../product & CurrentAccount & Retrieve & duda & no \\
+    M1-036 & GET .../statements & SavingsAccount & Retrieve & sí & no \\
+    M1-042 & POST /domestic-payments & PaymentOrder\-Initiation & Initiate & no & sí \\
+    M1-045 & GET .../\{id\} & PaymentOrder\-Initiation & Retrieve & sí & no \\
+    M1-047 & POST /domestic-standing-orders & StandingOrder & InitiateStanding\-OrderPayment, asignada & sí & no \\
+    M1-048 & la misma ruta & StandingOrder & Initiate & no & sí \\
+    M1-051 & GET .../\{id\} & StandingOrder & Control, asignada & sí & no \\
+    M1-052 & la misma ruta & StandingOrder & Retrieve & no & sí \\
+    M1-068 & POST /payment-requests & PaymentOrder\-Initiation & Initiate & sí & no \\
+    M1-070 & POST /my/payments & PaymentOrder\-Initiation & Initiate & sí & no \\
+    M1-071 & GET /banking/accounts & SavingsAccount & RetrieveDeposit, asignada & no & sí \\
+    M1-072 & la misma ruta & SavingsAccount & Retrieve & sí & no \\
+    M1-073 & POST .../scheduled & PaymentOrder\-Initiation & Initiate & no & duda \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Esas 14 filas son las tipologías que los dos lectores no cierran. M1-004 y M1-071 oponen un listado de cuentas de cualquier tipo a un dominio más estrecho, VirtualAccount o el behavior RetrieveDeposit de SavingsAccount. M1-047 y M1-048 oponen el alta de una orden permanente a un pago puntual dentro de esa facilidad. M1-051 opone un GET de consulta a Control, que en BIAN es un PUT de gobierno. M1-042, M1-068 y M1-070 oponen una iniciación de pago del estándar a Initiate, y uno de los dos no la acepta. M1-036 y M1-045 no traen comentario de ninguno. M1-034 y M1-073 son la fila en la que uno no puede decirlo. La hoja para el asesor es \path{etiquetado/desacuerdos-m1.xlsx}.
 
 \section{Discusión e interpretación de los resultados}
 
-El S léxico entre 0,00 y 0,03 no dice que las cuentas no se parezcan a Savings Account. Dice que \texttt{conta} y \texttt{SavingsAccountFacility} no comparten tokens. MiniLM, entrenado en varios idiomas y sin ajuste nuestro, sube S a la banda 0,45--0,59 en I1--I5 y lo deja en 0 en I6. El léxico es el piso. MiniLM es el S que reportamos en esta corrida.
+En T1 el S léxico es 0,17 y MiniLM, sobre los mismos tres pares, es 0,61. El nivel sigue en Nula porque E es 0,06 y C es 0,30. MiniLM cambia S. No decimos que mejore la alineación. No hay pares etiquetados de T1 a T14 contra los cuales comparar ese cambio.
 
-El puntaje E no exige el mismo verbo. Si los dos son de lectura, o los dos de escritura, esa pieza vale 0,5. Si exigiéramos el verbo idéntico en el puntaje, OFB (casi todo GET) contra BIAN (casi todo PUT de ciclo de vida) caería por una convención de interfaz. Aun así E queda bajo en pagos: I4 en 0,29 e I5 en 0,32. De 6 y 7 operaciones OFB, el greedy sostiene 3 y 4 pares. Las que sobran entran como 0 en la media.
+La puerta explica los ceros de la lectura con dominio fijado. PaymentOrderInitiation no se abre con una ruta que termina en \texttt{payment}. Cuando el procedimiento elige el dominio por E, el mismo archivo de pagos del Reino Unido informa StandingOrder, en Baja, y la desalineación que queda es estructural en 31 operaciones y REST en seis pares. El dominio fijado y el dominio elegido no son la misma pregunta.
 
-C cuenta otra cosa: cuántos tags \texttt{CR} y \texttt{BQ} del dominio recibieron par. En opendata-accounts, C $= 0{,}20$. El YAML abierto no cubre el desglose de behaviors de Savings Account.
+Los vacíos V1 a V5 y la matriz de 20 trabajos del capítulo II siguen siendo el contraste con lo ya citado. No añadimos papers. Esos trabajos no etiquetan el par OpenAPI bancario $\times$ Service Domain. Esta tesis tiene dos lecturas externas sobre 73 filas. No tiene un F1 adjudicado.
 
-En I1 el greedy arma cuatro pares de seis. \texttt{GET /accounts} cae en \texttt{Retrieve} (coseno 0,57), sobre Savings Account Facility. \texttt{GET /accounts/\{accountId\}}, que pide la identificación de la cuenta, cae en \texttt{RetrieveCharge} (0,59), una comisión. Los saldos caen en \texttt{RetrieveDeposit} (0,56). Las transacciones caen en \texttt{RetrieveInterest} (0,51). Quedan sin par \texttt{transactions-current} y \texttt{overdraft-limits}. C $= 0{,}40$ es 4 de 10 tags, y tres de esos cuatro son Charge, Interest y Deposit.
-
-En I4, \texttt{POST /pix/payments} cae en \texttt{Initiate} (0,61). El GET de ese pago cae en \texttt{Retrieve} (0,47). El PATCH, cuyo texto es cancelar, cae en \texttt{Update} (0,49). Los tres consentimientos quedan sin par. C $= 0{,}25$ es un tag de cuatro: solo Payment Order Initiation Transaction. Compliance, Confirmation y Order Initiation no recibieron par.
-
-I1 e I2 son el mismo \texttt{accounts} 2.4.2 contra dos dominios. Lo mismo I3a e I3b. La muestra de score es siete instancias y menos de siete contratos.
-
-Los niveles no están calibrados. Hasta que etiquetemos match o no-match por recurso de negocio, y el asesor adjudique el desacuerdo, no hay kappa ni F1. Un verdadero positivo será un par del greedy que confirmemos. Un falso positivo, un par que rechacemos. Un falso negativo, un par nuestro que el greedy no armó.
+Un equipo de arquitectura puede leer el nivel como una señal del instrumento. No puede tratar Baja o Nula como un dictamen de negocio. Los niveles no están calibrados. El verdadero positivo, el falso positivo y el falso negativo de M1 son los de la tabla de etiquetado.
 
 \section{Estimación del impacto de la solución}
 
-No estimamos VAN, TIR ni un costo evitado. No hay despliegue. Lo que el piloto ya cambia es la lectura del expediente de Open Finance Brasil: sin el encoder, las siete instancias quedan en Nula; con MiniLM, cinco pasan a Baja y el control negativo sigue en cero. Ese salto es el efecto medible de esta corrida.
+No estimamos VAN, TIR, ROI ni un costo evitado. El plazo del anexo es cinco meses. Las licencias y el despliegue salen a cero soles. «Reducir retrabajo» no es un ahorro medido. No hay despliegue en un banco. No declaramos TRL. No medimos minutos de corrida ni el hardware. No hay plan de mantenimiento con responsables. La corrida está en el equipo de los autores. El S léxico no usa GPU. La primera vez, MiniLM se descarga. T1 a T14 se regeneran con \path{corpus/run_corpus.py}. El informe del corpus, cada archivo contra los 242 dominios, se regenera con \path{corpus/evaluate_contract.py}.
 
-El corpus nuevo cambia la pregunta, no el número. Casi todos los estándares de la tabla del corpus están en inglés, igual que BIAN. El piso léxico de 0,00 a 0,03 puede ser el portugués del YAML brasileño y no el desajuste de negocio. Hasta que el mismo procedimiento corra sobre Reino Unido, Berlin Group, STET o Australia, no se sabe cuál de las dos cosas es. Esas corridas no están en esta tabla.
+El pipeline lee OpenAPI 3 y los YAML de BIAN. No está conectado a un core bancario ni a un catálogo en producción. No hay datos de clientes. El riesgo que sí existe es de licencia y de custodia de los YAML públicos. BIAN v14 en este repositorio es el release 14.0.0, commit \texttt{b58bf4c}, Apache-2.0. Nueva Zelanda y Baréin no tienen la licencia cerrada. Chequia no la declara. Nebras es un repositorio comunitario, no el de CBUAE. openFinance del Berlin Group se bajó de carpetas \texttt{licenceRestricted} y no se redistribuye hasta leer la licencia. FDX y CBI Globe piden cuenta y no entraron. La salida sirve a quien revisa un contrato antes de mapearlo a un Service Domain. No describimos roles, adopción ni un plan de cambio.
+
+Los scores del procedimiento son los de la tabla~\ref{tab:evaluacion}: un archivo, el dominio de mayor E, el AlignmentScore y la tipología. El 0,56 de StandingOrder es el de los pagos del Reino Unido. El 0,61 es el de la parte II de Baréin. No se extienden a otro archivo. T1 a T14 responden otra pregunta, con el dominio fijado de antemano, y esas catorce filas quedan en Nula. El procedimiento se repite con los comandos del anexo.
 
 \section{Amenazas a la validez}
 
-La interna: el parser no aplana \texttt{allOf}, y el S léxico se acerca a cero porque el YAML del piloto está en portugués. Por eso guardamos el S v0 como piso y el S v1 no reabre los pares. La externa: los cortes 0,80 / 0,60 / 0,40 son convención, y siete instancias no representan crédito, ni un banco emisor, ni el resto del corpus. De constructo: un AlignmentScore medio puede esconder un esquema mal emparejado que al negocio le importa. De conclusión: el reporte lleva la instancia junto al score. La etiqueta y el F1 cierran esa lectura. Hasta que existan, el nivel es una convención. I6 en cero no es esa etiqueta.
+La interna: la firma 64/70 es de operaciones y esquemas. Cuenta los 67 archivos de las carpetas y los tres dominios que T1 a T14 fijan. \texttt{allOf} no se aplana en ese conteo. En E, la bolsa de esquema sí recorre \texttt{allOf} y no entra en la firma. S MiniLM no reabre los pares. La externa: los cortes 0,80 / 0,60 / 0,40 son convención. El corpus no es una muestra al azar, no representa crédito y no incluye el YAML de un banco emisor. De constructo: un AlignmentScore medio puede esconder un esquema mal emparejado que al negocio le importa. Por eso la tipología se lee en los pares y no se resume en el nivel. De conclusión: el reporte lleva el archivo, el dominio informado y el score. Hay dos F1 y un kappa sobre M1. Esos dos lectores no comparten falsos positivos ni falsos negativos. El F1 único no está. El nivel sigue siendo una convención.

@@ -1,0 +1,11 @@
+{
+  "fecha": "2026-12-02",
+  "origen": "https://github.com/bian-official/public",
+  "rama": "main",
+  "commit": "b58bf4c2c300dd018afc084e9bb24b7adaaa3500",
+  "commit_fecha": "2026-02-12T01:57:10Z",
+  "licencia": "Apache-2.0",
+  "conservado": "release14.0.0/semantic-apis/oas3 /yamls",
+  "yaml": 258,
+  "nota": "Se clonó el repositorio completo y se dejó solo la referencia de la tesis: 258 OpenAPI semánticos de BIAN v14. La carpeta oas3 lleva un espacio al final, tal como la publica BIAN. Releases anteriores, AsyncAPI y la variante ISO 20022 no entran al score."
+}

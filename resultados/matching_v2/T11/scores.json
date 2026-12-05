@@ -1,0 +1,43 @@
+{
+  "contrato": "chequia-cobs/COBS_RuleBook_AISP_PISP_V09.0.0.0.yaml",
+  "bian": "SavingsAccount.yaml",
+  "corrida": true,
+  "protocolo": "2",
+  "S_lexico": 0.0304,
+  "S_minilm": 0.3794,
+  "E": 0.012,
+  "C": 0.1,
+  "AlignmentScore_lexico": 0.0475,
+  "AlignmentScore": 0.1638,
+  "nivel_lexico": "Nula",
+  "nivel": "Nula",
+  "n_operaciones_contrato": 50,
+  "n_operaciones_bian": 34,
+  "n_pares": 1,
+  "tags_bian": 10,
+  "tags_cubiertos": 1,
+  "sensibilidad_pesos": [
+    {
+      "pesos": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "score": 0.2133,
+      "nivel": "Nula"
+    },
+    {
+      "pesos": [
+        0.2,
+        0.5,
+        0.3
+      ],
+      "score": 0.1119,
+      "nivel": "Nula"
+    }
+  ],
+  "etiquetado": false,
+  "F1": null,
+  "kappa": null,
+  "id": "T11"
+}

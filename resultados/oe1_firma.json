@@ -1,0 +1,2111 @@
+{
+  "fecha": "2026-12-05T04:50:49Z",
+  "configuracion": {
+    "proceso": "/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/tesis-bank-api-bian/config/proceso.yml",
+    "protocolo": "/Users/jackpaitan/maestria-uni/ciclo-03/mia-proyecto-investigacion/tesis-bank-api-bian/config/protocolo.yml"
+  },
+  "etiquetado": false,
+  "F1": null,
+  "kappa": null,
+  "firma": [
+    {
+      "archivo": "reino-unido/account-info-openapi.yaml",
+      "openapi": "3.0.0",
+      "titulo": "Account and Transaction API Specification",
+      "version": "4.0.1",
+      "ops_esperadas": 29,
+      "ops_extraidas": 29,
+      "schemas_esperados": 243,
+      "schemas_extraidos": 243,
+      "props_directas_esperadas": 525,
+      "props_extraidas": 525,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 1,
+        "GET": 27,
+        "DELETE": 1
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "reino-unido/confirmation-funds-openapi.yaml",
+      "openapi": "3.0.0",
+      "titulo": "Confirmation of Funds API Specification",
+      "version": "4.0.1",
+      "ops_esperadas": 4,
+      "ops_extraidas": 4,
+      "schemas_esperados": 15,
+      "schemas_extraidos": 15,
+      "props_directas_esperadas": 30,
+      "props_extraidas": 30,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 2,
+        "GET": 1,
+        "DELETE": 1
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "reino-unido/event-notifications-openapi.yaml",
+      "openapi": "3.0.0",
+      "titulo": "Event Notification API Specification - TPP Endpoints",
+      "version": "4.0.1",
+      "ops_esperadas": 1,
+      "ops_extraidas": 1,
+      "schemas_esperados": 5,
+      "schemas_extraidos": 5,
+      "props_directas_esperadas": 16,
+      "props_extraidas": 16,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 1
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "reino-unido/events-openapi.yaml",
+      "openapi": "3.0.0",
+      "titulo": "Events API Specification - ASPSP Endpoints",
+      "version": "4.0.1",
+      "ops_esperadas": 5,
+      "ops_extraidas": 5,
+      "schemas_esperados": 12,
+      "schemas_extraidos": 12,
+      "props_directas_esperadas": 29,
+      "props_extraidas": 29,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 2,
+        "GET": 1,
+        "PUT": 1,
+        "DELETE": 1
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "reino-unido/payment-initiation-openapi.yaml",
+      "openapi": "3.0.0",
+      "titulo": "Payment Initiation API",
+      "version": "4.0.1",
+      "ops_esperadas": 41,
+      "ops_extraidas": 41,
+      "schemas_esperados": 110,
+      "schemas_extraidos": 110,
+      "props_directas_esperadas": 203,
+      "props_extraidas": 203,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 15,
+        "GET": 26
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "reino-unido/vrp-openapi.yaml",
+      "openapi": "3.0.0",
+      "titulo": "OBL VRP Profile",
+      "version": "4.0.1",
+      "ops_esperadas": 9,
+      "ops_extraidas": 9,
+      "schemas_esperados": 83,
+      "schemas_extraidos": 83,
+      "props_directas_esperadas": 152,
+      "props_extraidas": 152,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 3,
+        "GET": 3,
+        "DELETE": 1,
+        "PUT": 1,
+        "PATCH": 1
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "berlin-group-xs2a/core/psd2-api_v1.3.16-2025-11-27.openapi.yaml",
+      "openapi": "3.0.1",
+      "titulo": "NextGenPSD2 XS2A Framework",
+      "version": "1.3.16_2025-11-27",
+      "ops_esperadas": 45,
+      "ops_extraidas": 45,
+      "schemas_esperados": 396,
+      "schemas_extraidos": 396,
+      "props_directas_esperadas": 1250,
+      "props_extraidas": 1250,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 10,
+        "GET": 27,
+        "DELETE": 3,
+        "PUT": 5
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "berlin-group-xs2a/extendida/psd2-api-ais-single-cards_v1.3.0_2021-06-30.openapi.yaml",
+      "openapi": "3.0.1",
+      "titulo": "NextGenPSD2 XS2A Framework Implementation Guidelines Extended Services AIS for Single Cards",
+      "version": "1.3.0_2021-06-30",
+      "ops_esperadas": 4,
+      "ops_extraidas": 4,
+      "schemas_esperados": 72,
+      "schemas_extraidos": 72,
+      "props_directas_esperadas": 191,
+      "props_extraidas": 191,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "GET": 4
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "berlin-group-xs2a/extendida/psd2-api-confirmation-of-funds-consent_v2.0_2019-06-07.openapi.yaml",
+      "openapi": "3.0.1",
+      "titulo": "NextGenPSD2 XS2A Framework",
+      "version": "2.0 Mar 1st 2019",
+      "ops_esperadas": 4,
+      "ops_extraidas": 4,
+      "schemas_esperados": 68,
+      "schemas_extraidos": 68,
+      "props_directas_esperadas": 188,
+      "props_extraidas": 188,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 1,
+        "GET": 2,
+        "DELETE": 1
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "berlin-group-xs2a/extendida/psd2-api-securitiesAIS_v1.0.0_2024-10-31.openapi.yaml",
+      "openapi": "3.0.1",
+      "titulo": "openFinance API Framework Implementation Guidelines for Extended Services AIS for Securities Accounts",
+      "version": "1.0",
+      "ops_esperadas": 7,
+      "ops_extraidas": 7,
+      "schemas_esperados": 89,
+      "schemas_extraidos": 89,
+      "props_directas_esperadas": 294,
+      "props_extraidas": 294,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "GET": 7
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "berlin-group-xs2a/extendida/psd2-api-trusted_beneficiaries_v1.0.0_2020-05-19v1.openapi.yaml",
+      "openapi": "3.0.1",
+      "titulo": "NextGenPSD2 XS2A Framework",
+      "version": "1.0.0_2020-05-06v2",
+      "ops_esperadas": 1,
+      "ops_extraidas": 1,
+      "schemas_esperados": 47,
+      "schemas_extraidos": 47,
+      "props_directas_esperadas": 113,
+      "props_extraidas": 113,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "GET": 1
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "berlin-group-openfinance/core/BG_oFA_AIS_v2.4.1_20260713.openapi.yaml",
+      "openapi": "3.0.1",
+      "titulo": "openFinance API Framework XS2A API as PSD2 Interface Implementation Guidelines - Account Information Service",
+      "version": "2.4.1",
+      "ops_esperadas": 9,
+      "ops_extraidas": 9,
+      "schemas_esperados": 135,
+      "schemas_extraidos": 135,
+      "props_directas_esperadas": 467,
+      "props_extraidas": 467,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "GET": 9
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "berlin-group-openfinance/core/BG_oFA_BASK_v2.4_20260713.openapi.yaml",
+      "openapi": "3.0.1",
+      "titulo": "openFinance API Framework Implementation Guidelines Protocol Functions and Security Measures for V2.x- Signing Basket API",
+      "version": "2.4",
+      "ops_esperadas": 8,
+      "ops_extraidas": 8,
+      "schemas_esperados": 153,
+      "schemas_extraidos": 153,
+      "props_directas_esperadas": 459,
+      "props_extraidas": 459,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 2,
+        "GET": 4,
+        "DELETE": 1,
+        "PUT": 1
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "berlin-group-openfinance/core/BG_oFA_Consent_v2.1_20260713.openapi.yaml",
+      "openapi": "3.0.1",
+      "titulo": "Consent API for V2.x",
+      "version": "2.1",
+      "ops_esperadas": 14,
+      "ops_extraidas": 14,
+      "schemas_esperados": 165,
+      "schemas_extraidos": 165,
+      "props_directas_esperadas": 490,
+      "props_extraidas": 490,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 5,
+        "GET": 7,
+        "DELETE": 1,
+        "PUT": 1
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "berlin-group-openfinance/core/BG_oFA_PIIS_v2.4.1_20260713.openapi.yaml",
+      "openapi": "3.0.1",
+      "titulo": "openFinance API Framework XS2A API as PSD2 Interface Implementation Guidelines - Confirmation of Funds Service",
+      "version": "2.4.1",
+      "ops_esperadas": 1,
+      "ops_extraidas": 1,
+      "schemas_esperados": 60,
+      "schemas_extraidos": 60,
+      "props_directas_esperadas": 189,
+      "props_extraidas": 189,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 1
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "berlin-group-openfinance/core/BG_oFA_PIS_v2.4.1_20260713.openapi.yaml",
+      "openapi": "3.0.1",
+      "titulo": "openFinance API Framework XS2A API as PSD2 Interface Implementation Guidelines - Payment Initiation Service",
+      "version": "2.4.1",
+      "ops_esperadas": 12,
+      "ops_extraidas": 12,
+      "schemas_esperados": 217,
+      "schemas_extraidos": 217,
+      "props_directas_esperadas": 672,
+      "props_extraidas": 672,
+      "props_en_allof": 55,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 4,
+        "GET": 5,
+        "DELETE": 1,
+        "PUT": 2
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "berlin-group-openfinance/core/BG_oFA_PUSH_v2.4_20260713.openapi.yaml",
+      "openapi": "3.0.1",
+      "titulo": "openFinance API Framework Implementation Guidelines Protocol Functions and Security Measures for V2.x - Resource Status Notification",
+      "version": "2.4",
+      "ops_esperadas": 1,
+      "ops_extraidas": 1,
+      "schemas_esperados": 17,
+      "schemas_extraidos": 17,
+      "props_directas_esperadas": 3,
+      "props_extraidas": 3,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 1
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "berlin-group-openfinance/diccionario/BG_oFA_dataDictionary_v2.4.0_20260713.openapi.yaml",
+      "openapi": "3.0.1",
+      "titulo": "openFinance API Framework Data Dictionary",
+      "version": "2.4.0",
+      "ops_esperadas": 0,
+      "ops_extraidas": 0,
+      "schemas_esperados": 383,
+      "schemas_extraidos": 383,
+      "props_directas_esperadas": 1648,
+      "props_extraidas": 1648,
+      "props_en_allof": 35,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {},
+      "firmado": false,
+      "nota": "Sin operaciones: no entra al score."
+    },
+    {
+      "archivo": "berlin-group-openfinance/extendida/BG_oFA_Admin_v1.1_20260713.openapi.yaml",
+      "openapi": "3.0.1",
+      "titulo": "openFinance API Framework Implementation Guidelines Administrative Services",
+      "version": "1.1",
+      "ops_esperadas": 5,
+      "ops_extraidas": 5,
+      "schemas_esperados": 44,
+      "schemas_extraidos": 44,
+      "props_directas_esperadas": 170,
+      "props_extraidas": 170,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 2,
+        "GET": 2,
+        "DELETE": 1
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "berlin-group-openfinance/extendida/BG_oFA_DigitalCheques_v1.0.0_20261201.openapi.yaml",
+      "openapi": "3.0.1",
+      "titulo": "Digital Cheques",
+      "version": "1.0.0",
+      "ops_esperadas": 7,
+      "ops_extraidas": 7,
+      "schemas_esperados": 85,
+      "schemas_extraidos": 85,
+      "props_directas_esperadas": 168,
+      "props_extraidas": 168,
+      "props_en_allof": 2,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 4,
+        "GET": 2,
+        "DELETE": 1
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "berlin-group-openfinance/extendida/BG_oFA_Discovery_v1.2_20260713.openapi.yaml",
+      "openapi": "3.0.1",
+      "titulo": "openFinance API Framework Implementation Guidelines for Discovery Services",
+      "version": "1.2",
+      "ops_esperadas": 6,
+      "ops_extraidas": 6,
+      "schemas_esperados": 114,
+      "schemas_extraidos": 114,
+      "props_directas_esperadas": 463,
+      "props_extraidas": 463,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "GET": 6
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "berlin-group-openfinance/extendida/BG_oFA_Document_v1.0_20260713.openapi.yaml",
+      "openapi": "3.0.1",
+      "titulo": "openFinance API Framework Implementation Guidelines Document Services",
+      "version": "1.0",
+      "ops_esperadas": 4,
+      "ops_extraidas": 4,
+      "schemas_esperados": 100,
+      "schemas_extraidos": 100,
+      "props_directas_esperadas": 224,
+      "props_extraidas": 224,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 1,
+        "GET": 2,
+        "DELETE": 1
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "berlin-group-openfinance/extendida/BG_oFA_Mandates_v2.0_20260713.openapi.yaml",
+      "openapi": "3.0.1",
+      "titulo": "openFinance API Framework Implementation Guidelines Mandate Services",
+      "version": "2.0",
+      "ops_esperadas": 8,
+      "ops_extraidas": 8,
+      "schemas_esperados": 163,
+      "schemas_extraidos": 163,
+      "props_directas_esperadas": 481,
+      "props_extraidas": 481,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 2,
+        "GET": 4,
+        "DELETE": 1,
+        "PUT": 1
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "berlin-group-openfinance/extendida/BG_oFA_PushAIS_Notification_v2.3_20260713.openapi.yaml",
+      "openapi": "3.0.1",
+      "titulo": "openFinance API Framework Implementation Guidelines for Extended Services Push Account Information Services",
+      "version": "2.3",
+      "ops_esperadas": 4,
+      "ops_extraidas": 4,
+      "schemas_esperados": 160,
+      "schemas_extraidos": 160,
+      "props_directas_esperadas": 577,
+      "props_extraidas": 577,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 4
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "berlin-group-openfinance/extendida/BG_oFA_PushAIS_Subscription_v2.3_20260713.openapi.yaml",
+      "openapi": "3.0.1",
+      "titulo": "openFinance API Framework Implementation Guidelines for Extended Services Push Account Information Services",
+      "version": "2.3",
+      "ops_esperadas": 13,
+      "ops_extraidas": 13,
+      "schemas_esperados": 171,
+      "schemas_extraidos": 171,
+      "props_directas_esperadas": 552,
+      "props_extraidas": 552,
+      "props_en_allof": 5,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 3,
+        "GET": 7,
+        "DELETE": 2,
+        "PUT": 1
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "berlin-group-openfinance/extendida/BG_oFA_RTP_v2.2_20260522.openapi.yaml",
+      "openapi": "3.0.1",
+      "titulo": "Request to Pay Services API for V2.x",
+      "version": "2.2",
+      "ops_esperadas": 8,
+      "ops_extraidas": 8,
+      "schemas_esperados": 109,
+      "schemas_extraidos": 109,
+      "props_directas_esperadas": 235,
+      "props_extraidas": 235,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 2,
+        "GET": 4,
+        "DELETE": 2
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "berlin-group-openfinance/extendida/BG_oFA_VOP_v1.1_20260713.openapi.yaml",
+      "openapi": "3.0.1",
+      "titulo": "openFinance API Framework Extended Services Verification of Party (VOP)",
+      "version": "1.1",
+      "ops_esperadas": 5,
+      "ops_extraidas": 5,
+      "schemas_esperados": 95,
+      "schemas_extraidos": 95,
+      "props_directas_esperadas": 337,
+      "props_extraidas": 337,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 2,
+        "GET": 2,
+        "PUT": 1
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "berlin-group-openfinance/extendida/BG_oFA_XAIS_v2.2_20260713.openapi.yaml",
+      "openapi": "3.0.1",
+      "titulo": "openFinance API Framework Extended Account Information Services",
+      "version": "2.2",
+      "ops_esperadas": 21,
+      "ops_extraidas": 21,
+      "schemas_esperados": 235,
+      "schemas_extraidos": 235,
+      "props_directas_esperadas": 864,
+      "props_extraidas": 864,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "GET": 21
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "berlin-group-openfinance/extendida/BG_oFA_XPIS_v2.2_20260713.openapi.yaml",
+      "openapi": "3.0.1",
+      "titulo": "openFinance API Framework XS2A API as PSD2 Interface Implementation Guidelines - Extended Payment Initiation Service",
+      "version": "2.2",
+      "ops_esperadas": 21,
+      "ops_extraidas": 21,
+      "schemas_esperados": 200,
+      "schemas_extraidos": 200,
+      "props_directas_esperadas": 641,
+      "props_extraidas": 641,
+      "props_en_allof": 12,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 8,
+        "PUT": 3,
+        "DELETE": 2,
+        "GET": 8
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "francia-stet/StetPsd2Api_1.6.3.2.final_OAS2.yaml",
+      "openapi": "2.0",
+      "titulo": "PSD2 ASPSP services for AISP, PISP and CBPII.",
+      "version": "1.6.3.2",
+      "ops_esperadas": 15,
+      "ops_extraidas": 15,
+      "schemas_esperados": 0,
+      "schemas_extraidos": 0,
+      "props_directas_esperadas": 0,
+      "props_extraidas": 0,
+      "props_en_allof": 0,
+      "definitions_swagger2": 122,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "GET": 10,
+        "PUT": 2,
+        "POST": 3
+      },
+      "firmado": false,
+      "nota": "Swagger 2: los modelos están en definitions y el parser no los lee."
+    },
+    {
+      "archivo": "francia-stet/stetpsd2api-1.6.3.2.final-oas3.json",
+      "openapi": "3.0.1",
+      "titulo": "PSD2 ASPSP services for AISP, PISP and CBPII.",
+      "version": "1.6.3.2",
+      "ops_esperadas": 15,
+      "ops_extraidas": 15,
+      "schemas_esperados": 122,
+      "schemas_extraidos": 122,
+      "props_directas_esperadas": 402,
+      "props_extraidas": 402,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "GET": 10,
+        "PUT": 2,
+        "POST": 3
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "polonia-polishapi/PolishAPI-CallBack-ver3_0.yaml",
+      "openapi": "2.0",
+      "titulo": "Polish API",
+      "version": "3_0",
+      "ops_esperadas": 11,
+      "ops_extraidas": 11,
+      "schemas_esperados": 0,
+      "schemas_extraidos": 0,
+      "props_directas_esperadas": 0,
+      "props_extraidas": 0,
+      "props_en_allof": 0,
+      "definitions_swagger2": 30,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 11
+      },
+      "firmado": false,
+      "nota": "Swagger 2: los modelos están en definitions y el parser no los lee."
+    },
+    {
+      "archivo": "polonia-polishapi/PolishAPI-ver3_0.yaml",
+      "openapi": "2.0",
+      "titulo": "Polish API",
+      "version": "3_0",
+      "ops_esperadas": 27,
+      "ops_extraidas": 27,
+      "schemas_esperados": 0,
+      "schemas_extraidos": 0,
+      "props_directas_esperadas": 0,
+      "props_extraidas": 0,
+      "props_en_allof": 0,
+      "definitions_swagger2": 123,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 27
+      },
+      "firmado": false,
+      "nota": "Swagger 2: los modelos están en definitions y el parser no los lee."
+    },
+    {
+      "archivo": "polonia-polishapi/Zmiany_PolishAPI-ver3_0_1.yaml",
+      "openapi": "2.0",
+      "titulo": "Polish API",
+      "version": "3_0_1",
+      "ops_esperadas": 27,
+      "ops_extraidas": 27,
+      "schemas_esperados": 0,
+      "schemas_extraidos": 0,
+      "props_directas_esperadas": 0,
+      "props_extraidas": 0,
+      "props_en_allof": 0,
+      "definitions_swagger2": 128,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 27
+      },
+      "firmado": false,
+      "nota": "Swagger 2: los modelos están en definitions y el parser no los lee."
+    },
+    {
+      "archivo": "chequia-cobs/COBS_RuleBook_AISP_PISP_V09.0.0.0.yaml",
+      "openapi": "3.0.1",
+      "titulo": "Czech Open Banking Standard",
+      "version": "9.0.0",
+      "ops_esperadas": 50,
+      "ops_extraidas": 50,
+      "schemas_esperados": 0,
+      "schemas_extraidos": 0,
+      "props_directas_esperadas": 0,
+      "props_extraidas": 0,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "GET": 24,
+        "POST": 14,
+        "DELETE": 6,
+        "PUT": 6
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "australia-cdr/cds_banking.json",
+      "openapi": "3.0.3",
+      "titulo": "CDR Banking API",
+      "version": "1.36.0",
+      "ops_esperadas": 19,
+      "ops_extraidas": 19,
+      "schemas_esperados": 87,
+      "schemas_extraidos": 87,
+      "props_directas_esperadas": 370,
+      "props_extraidas": 370,
+      "props_en_allof": 30,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "GET": 16,
+        "POST": 3
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "nueva-zelanda/cuentas/account-info-nz-openapi.yaml",
+      "openapi": "3.0.3",
+      "titulo": "Account and Transaction API Specification",
+      "version": "v3.0.3",
+      "ops_esperadas": 26,
+      "ops_extraidas": 26,
+      "schemas_esperados": 22,
+      "schemas_extraidos": 22,
+      "props_directas_esperadas": 137,
+      "props_extraidas": 137,
+      "props_en_allof": 4,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 1,
+        "GET": 24,
+        "DELETE": 1
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "nueva-zelanda/pagos/payment-initiation-nz-openapi.yaml",
+      "openapi": "3.0.3",
+      "titulo": "Payment Initiation API Specification",
+      "version": "v3.0.3",
+      "ops_esperadas": 8,
+      "ops_extraidas": 8,
+      "schemas_esperados": 21,
+      "schemas_extraidos": 21,
+      "props_directas_esperadas": 79,
+      "props_extraidas": 79,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 3,
+        "GET": 4,
+        "DELETE": 1
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "barein/cuentas-transacciones.yaml",
+      "openapi": "3.0.0",
+      "titulo": "Account and Transaction API Specification",
+      "version": "1.0",
+      "ops_esperadas": 28,
+      "ops_extraidas": 28,
+      "schemas_esperados": 205,
+      "schemas_extraidos": 205,
+      "props_directas_esperadas": 445,
+      "props_extraidas": 445,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 1,
+        "GET": 26,
+        "PATCH": 1
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "barein/eventos-aspsp.yaml",
+      "openapi": "3.0.0",
+      "titulo": "Events API Specification - ASPSP Endpoints",
+      "version": "1.0",
+      "ops_esperadas": 5,
+      "ops_extraidas": 5,
+      "schemas_esperados": 16,
+      "schemas_extraidos": 16,
+      "props_directas_esperadas": 43,
+      "props_extraidas": 43,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "GET": 1,
+        "POST": 2,
+        "PUT": 1,
+        "DELETE": 1
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "barein/eventos-tpp.yaml",
+      "openapi": "3.0.0",
+      "titulo": "Event Notification API Specification - TPP Endpoints",
+      "version": "1.0",
+      "ops_esperadas": 1,
+      "ops_extraidas": 1,
+      "schemas_esperados": 7,
+      "schemas_extraidos": 7,
+      "props_directas_esperadas": 22,
+      "props_extraidas": 22,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 1
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "barein/pagos-parte-ii.yaml",
+      "openapi": "3.0.0",
+      "titulo": "Payment Initiation API - Part II",
+      "version": "1.0",
+      "ops_esperadas": 16,
+      "ops_extraidas": 16,
+      "schemas_esperados": 89,
+      "schemas_extraidos": 89,
+      "props_directas_esperadas": 292,
+      "props_extraidas": 292,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 6,
+        "GET": 10
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "barein/pagos.yaml",
+      "openapi": "3.0.0",
+      "titulo": "Payment Initiation API",
+      "version": "1.0",
+      "ops_esperadas": 28,
+      "ops_extraidas": 28,
+      "schemas_esperados": 109,
+      "schemas_extraidos": 109,
+      "props_directas_esperadas": 355,
+      "props_extraidas": 355,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 10,
+        "GET": 17,
+        "PATCH": 1
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "barein/productos.yaml",
+      "openapi": "3.0.0",
+      "titulo": "Sharing Product Details",
+      "version": "1.0",
+      "ops_esperadas": 1,
+      "ops_extraidas": 1,
+      "schemas_esperados": 40,
+      "schemas_extraidos": 40,
+      "props_directas_esperadas": 185,
+      "props_extraidas": 185,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "GET": 1
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "emiratos-nebras/v2.1/uae-account-information-openapi.yaml",
+      "openapi": "3.0.0",
+      "titulo": "UAE Account Information API",
+      "version": "v2.1",
+      "ops_esperadas": 15,
+      "ops_extraidas": 15,
+      "schemas_esperados": 247,
+      "schemas_extraidos": 247,
+      "props_directas_esperadas": 471,
+      "props_extraidas": 471,
+      "props_en_allof": 36,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "GET": 14,
+        "PATCH": 1
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "emiratos-nebras/v2.1/uae-account-opening-service-initiation-openapi.yaml",
+      "openapi": "3.0.0",
+      "titulo": "UAE Account Opening API",
+      "version": "v2.1",
+      "ops_esperadas": 3,
+      "ops_extraidas": 3,
+      "schemas_esperados": 66,
+      "schemas_extraidos": 66,
+      "props_directas_esperadas": 165,
+      "props_extraidas": 165,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 1,
+        "GET": 1,
+        "PATCH": 1
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "emiratos-nebras/v2.1/uae-atm-openapi.yaml",
+      "openapi": "3.0.0",
+      "titulo": "UAE ATM API",
+      "version": "v2.1",
+      "ops_esperadas": 1,
+      "ops_extraidas": 1,
+      "schemas_esperados": 18,
+      "schemas_extraidos": 18,
+      "props_directas_esperadas": 23,
+      "props_extraidas": 23,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "GET": 1
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "emiratos-nebras/v2.1/uae-authorization-endpoints-openapi.yaml",
+      "openapi": "3.0.0",
+      "titulo": "UAE Authorization Endpoints API",
+      "version": "v2.1",
+      "ops_esperadas": 2,
+      "ops_extraidas": 2,
+      "schemas_esperados": 127,
+      "schemas_extraidos": 127,
+      "props_directas_esperadas": 247,
+      "props_extraidas": 247,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 2
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "emiratos-nebras/v2.1/uae-bank-initiation-openapi.yaml",
+      "openapi": "3.0.0",
+      "titulo": "UAE Payment API",
+      "version": "v2.1",
+      "ops_esperadas": 12,
+      "ops_extraidas": 12,
+      "schemas_esperados": 148,
+      "schemas_extraidos": 148,
+      "props_directas_esperadas": 217,
+      "props_extraidas": 217,
+      "props_en_allof": 12,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "GET": 8,
+        "PATCH": 1,
+        "POST": 3
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "emiratos-nebras/v2.1/uae-confirmation-of-payee-openapi.yaml",
+      "openapi": "3.0.0",
+      "titulo": "UAE Confirmation of Payee API",
+      "version": "v2.1",
+      "ops_esperadas": 2,
+      "ops_extraidas": 2,
+      "schemas_esperados": 32,
+      "schemas_extraidos": 32,
+      "props_directas_esperadas": 67,
+      "props_extraidas": 67,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 2
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "emiratos-nebras/v2.1/uae-fx-service-initiation-openapi.yaml",
+      "openapi": "3.0.0",
+      "titulo": "UAE FX API",
+      "version": "v2.1",
+      "ops_esperadas": 4,
+      "ops_extraidas": 4,
+      "schemas_esperados": 83,
+      "schemas_extraidos": 83,
+      "props_directas_esperadas": 240,
+      "props_extraidas": 240,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 1,
+        "GET": 1,
+        "PATCH": 2
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "emiratos-nebras/v2.1/uae-insurance-openapi.yaml",
+      "openapi": "3.0.0",
+      "titulo": "UAE Insurance API",
+      "version": "v2.1",
+      "ops_esperadas": 52,
+      "ops_extraidas": 52,
+      "schemas_esperados": 253,
+      "schemas_extraidos": 253,
+      "props_directas_esperadas": 1091,
+      "props_extraidas": 1091,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 14,
+        "GET": 30,
+        "PATCH": 8
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "emiratos-nebras/v2.1/uae-product-openapi.yaml",
+      "openapi": "3.0.0",
+      "titulo": "UAE Product API",
+      "version": "v2.1",
+      "ops_esperadas": 2,
+      "ops_extraidas": 2,
+      "schemas_esperados": 82,
+      "schemas_extraidos": 82,
+      "props_directas_esperadas": 178,
+      "props_extraidas": 178,
+      "props_en_allof": 19,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "GET": 1,
+        "POST": 1
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "emiratos-nebras/v2.1/uae-webhook-template-openapi.yaml",
+      "openapi": "3.0.0",
+      "titulo": "UAE Webhook Template",
+      "version": "v2.1",
+      "ops_esperadas": 1,
+      "ops_extraidas": 1,
+      "schemas_esperados": 128,
+      "schemas_extraidos": 128,
+      "props_directas_esperadas": 194,
+      "props_extraidas": 194,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 1
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "emiratos-nebras/v2.1-errata1/uae-fx-service-initiation-openapi.yaml",
+      "openapi": "3.0.0",
+      "titulo": "UAE FX API",
+      "version": "v2.1-errata1",
+      "ops_esperadas": 4,
+      "ops_extraidas": 4,
+      "schemas_esperados": 83,
+      "schemas_extraidos": 83,
+      "props_directas_esperadas": 240,
+      "props_extraidas": 240,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 1,
+        "GET": 1,
+        "PATCH": 2
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "emiratos-nebras/v2.1-errata1/uae-insurance-openapi.yaml",
+      "openapi": "3.0.0",
+      "titulo": "UAE Insurance API",
+      "version": "v2.1-errata1",
+      "ops_esperadas": 52,
+      "ops_extraidas": 52,
+      "schemas_esperados": 276,
+      "schemas_extraidos": 276,
+      "props_directas_esperadas": 1116,
+      "props_extraidas": 1116,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 14,
+        "GET": 30,
+        "PATCH": 8
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "emiratos-nebras/v2.1-errata2/uae-account-information-openapi.yaml",
+      "openapi": "3.0.0",
+      "titulo": "UAE Account Information API",
+      "version": "v2.1-errata2",
+      "ops_esperadas": 15,
+      "ops_extraidas": 15,
+      "schemas_esperados": 247,
+      "schemas_extraidos": 247,
+      "props_directas_esperadas": 471,
+      "props_extraidas": 471,
+      "props_en_allof": 36,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "GET": 14,
+        "PATCH": 1
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "emiratos-nebras/v2.1-errata2/uae-authorization-endpoints-openapi.yaml",
+      "openapi": "3.0.0",
+      "titulo": "UAE Authorization Endpoints API",
+      "version": "v2.1-errata2",
+      "ops_esperadas": 2,
+      "ops_extraidas": 2,
+      "schemas_esperados": 130,
+      "schemas_extraidos": 130,
+      "props_directas_esperadas": 263,
+      "props_extraidas": 263,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 2
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "emiratos-nebras/v2.1-errata2/uae-bank-initiation-openapi.yaml",
+      "openapi": "3.0.0",
+      "titulo": "UAE Payment API",
+      "version": "v2.1-errata2",
+      "ops_esperadas": 12,
+      "ops_extraidas": 12,
+      "schemas_esperados": 148,
+      "schemas_extraidos": 148,
+      "props_directas_esperadas": 217,
+      "props_extraidas": 217,
+      "props_en_allof": 12,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "GET": 8,
+        "PATCH": 1,
+        "POST": 3
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "emiratos-nebras/v2.1-errata2/uae-confirmation-of-payee-openapi.yaml",
+      "openapi": "3.0.0",
+      "titulo": "UAE Confirmation of Payee API",
+      "version": "v2.1-errata2",
+      "ops_esperadas": 2,
+      "ops_extraidas": 2,
+      "schemas_esperados": 32,
+      "schemas_extraidos": 32,
+      "props_directas_esperadas": 67,
+      "props_extraidas": 67,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 2
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "emiratos-nebras/v2.1-errata2/uae-webhook-template-openapi.yaml",
+      "openapi": "3.0.0",
+      "titulo": "UAE Webhook Template",
+      "version": "v2.1-errata2",
+      "ops_esperadas": 1,
+      "ops_extraidas": 1,
+      "schemas_esperados": 128,
+      "schemas_extraidos": 128,
+      "props_directas_esperadas": 194,
+      "props_extraidas": 194,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 1
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "emiratos-nebras/v2.1-errata3/uae-authorization-endpoints-openapi.yaml",
+      "openapi": "3.0.0",
+      "titulo": "UAE Authorization Endpoints API",
+      "version": "v2.1-errata3",
+      "ops_esperadas": 2,
+      "ops_extraidas": 2,
+      "schemas_esperados": 138,
+      "schemas_extraidos": 138,
+      "props_directas_esperadas": 301,
+      "props_extraidas": 301,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 2
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "emiratos-nebras/v2.1-errata3/uae-bank-initiation-openapi.yaml",
+      "openapi": "3.0.0",
+      "titulo": "UAE Payment API",
+      "version": "v2.1-errata3",
+      "ops_esperadas": 12,
+      "ops_extraidas": 12,
+      "schemas_esperados": 157,
+      "schemas_extraidos": 157,
+      "props_directas_esperadas": 255,
+      "props_extraidas": 255,
+      "props_en_allof": 13,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "GET": 8,
+        "PATCH": 1,
+        "POST": 3
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "emiratos-nebras/v2.1-errata3/uae-insurance-openapi.yaml",
+      "openapi": "3.0.0",
+      "titulo": "UAE Insurance API",
+      "version": "v2.1-errata3",
+      "ops_esperadas": 52,
+      "ops_extraidas": 52,
+      "schemas_esperados": 276,
+      "schemas_extraidos": 276,
+      "props_directas_esperadas": 1116,
+      "props_extraidas": 1116,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 14,
+        "GET": 30,
+        "PATCH": 8
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "india-rebit/AA_2_1_0.yaml",
+      "openapi": "2.0",
+      "titulo": "Account Aggregator API",
+      "version": "2.1.0",
+      "ops_esperadas": 12,
+      "ops_extraidas": 12,
+      "schemas_esperados": 0,
+      "schemas_extraidos": 0,
+      "props_directas_esperadas": 0,
+      "props_extraidas": 0,
+      "props_en_allof": 0,
+      "definitions_swagger2": 40,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 8,
+        "GET": 4
+      },
+      "firmado": false,
+      "nota": "Swagger 2: los modelos están en definitions y el parser no los lee."
+    },
+    {
+      "archivo": "eslovaquia-vub/vub-psd2-api_1.3.12_2024-08-23.yaml",
+      "openapi": "3.0.1",
+      "titulo": "NextGenPSD2 XS2A Framework",
+      "version": "1.3.12_VUB_2024-08-23",
+      "ops_esperadas": 27,
+      "ops_extraidas": 27,
+      "schemas_esperados": 331,
+      "schemas_extraidos": 331,
+      "props_directas_esperadas": 999,
+      "props_extraidas": 999,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 10,
+        "GET": 14,
+        "DELETE": 3
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "mexico-cnbv/atm_open_data_specification-1.0.0.json",
+      "openapi": "2.0",
+      "titulo": "Open data ATM API specification",
+      "version": "1.0.0",
+      "ops_esperadas": 2,
+      "ops_extraidas": 2,
+      "schemas_esperados": 0,
+      "schemas_extraidos": 0,
+      "props_directas_esperadas": 0,
+      "props_extraidas": 0,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "GET": 1,
+        "HEAD": 1
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "bian/release14.0.0/semantic-apis/oas3 /yamls/SavingsAccount.yaml",
+      "openapi": "3.0.1",
+      "titulo": "Savings Account",
+      "version": "14.0.0",
+      "ops_esperadas": 34,
+      "ops_extraidas": 34,
+      "schemas_esperados": 251,
+      "schemas_extraidos": 251,
+      "props_directas_esperadas": 1282,
+      "props_extraidas": 1282,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 8,
+        "PUT": 17,
+        "GET": 9
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "bian/release14.0.0/semantic-apis/oas3 /yamls/CurrentAccount.yaml",
+      "openapi": "3.0.1",
+      "titulo": "Current Account",
+      "version": "14.0.0",
+      "ops_esperadas": 34,
+      "ops_extraidas": 34,
+      "schemas_esperados": 256,
+      "schemas_extraidos": 256,
+      "props_directas_esperadas": 1266,
+      "props_extraidas": 1266,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 8,
+        "PUT": 17,
+        "GET": 9
+      },
+      "firmado": true,
+      "nota": ""
+    },
+    {
+      "archivo": "bian/release14.0.0/semantic-apis/oas3 /yamls/PaymentOrderInitiation.yaml",
+      "openapi": "3.0.1",
+      "titulo": "Payment Order Initiation",
+      "version": "14.0.0",
+      "ops_esperadas": 7,
+      "ops_extraidas": 7,
+      "schemas_esperados": 137,
+      "schemas_extraidos": 137,
+      "props_directas_esperadas": 522,
+      "props_extraidas": 522,
+      "props_en_allof": 0,
+      "definitions_swagger2": 0,
+      "refs_no_definidos": 0,
+      "metodos": {
+        "POST": 1,
+        "PUT": 2,
+        "GET": 4
+      },
+      "firmado": true,
+      "nota": ""
+    }
+  ],
+  "protocolo": "2",
+  "instancias": [
+    {
+      "contrato": "reino-unido/account-info-openapi.yaml",
+      "bian": "SavingsAccount.yaml",
+      "corrida": true,
+      "protocolo": "2",
+      "S_lexico": 0.1724,
+      "S_minilm": 0.6138,
+      "E": 0.0601,
+      "C": 0.3,
+      "AlignmentScore_lexico": 0.1775,
+      "AlignmentScore": 0.3246,
+      "nivel_lexico": "Nula",
+      "nivel": "Nula",
+      "n_operaciones_contrato": 29,
+      "n_operaciones_bian": 34,
+      "n_pares": 3,
+      "tags_bian": 10,
+      "tags_cubiertos": 3,
+      "sensibilidad_pesos": [
+        {
+          "pesos": [
+            0.5,
+            0.3,
+            0.2
+          ],
+          "score": 0.3849,
+          "nivel": "Nula"
+        },
+        {
+          "pesos": [
+            0.2,
+            0.5,
+            0.3
+          ],
+          "score": 0.2428,
+          "nivel": "Nula"
+        }
+      ],
+      "etiquetado": false,
+      "F1": null,
+      "kappa": null,
+      "id": "T1"
+    },
+    {
+      "contrato": "reino-unido/account-info-openapi.yaml",
+      "bian": "CurrentAccount.yaml",
+      "corrida": true,
+      "protocolo": "2",
+      "S_lexico": 0.1724,
+      "S_minilm": 0.6211,
+      "E": 0.0601,
+      "C": 0.3,
+      "AlignmentScore_lexico": 0.1775,
+      "AlignmentScore": 0.3271,
+      "nivel_lexico": "Nula",
+      "nivel": "Nula",
+      "n_operaciones_contrato": 29,
+      "n_operaciones_bian": 34,
+      "n_pares": 3,
+      "tags_bian": 10,
+      "tags_cubiertos": 3,
+      "sensibilidad_pesos": [
+        {
+          "pesos": [
+            0.5,
+            0.3,
+            0.2
+          ],
+          "score": 0.3886,
+          "nivel": "Nula"
+        },
+        {
+          "pesos": [
+            0.2,
+            0.5,
+            0.3
+          ],
+          "score": 0.2443,
+          "nivel": "Nula"
+        }
+      ],
+      "etiquetado": false,
+      "F1": null,
+      "kappa": null,
+      "id": "T2"
+    },
+    {
+      "contrato": "reino-unido/payment-initiation-openapi.yaml",
+      "bian": "PaymentOrderInitiation.yaml",
+      "corrida": true,
+      "protocolo": "2",
+      "S_lexico": 0.0,
+      "S_minilm": null,
+      "E": 0.0,
+      "C": 0.0,
+      "AlignmentScore_lexico": 0.0,
+      "AlignmentScore": 0.0,
+      "nivel_lexico": "Nula",
+      "nivel": "Nula",
+      "n_operaciones_contrato": 41,
+      "n_operaciones_bian": 7,
+      "n_pares": 0,
+      "tags_bian": 4,
+      "tags_cubiertos": 0,
+      "sensibilidad_pesos": [
+        {
+          "pesos": [
+            0.5,
+            0.3,
+            0.2
+          ],
+          "score": 0.0,
+          "nivel": "Nula"
+        },
+        {
+          "pesos": [
+            0.2,
+            0.5,
+            0.3
+          ],
+          "score": 0.0,
+          "nivel": "Nula"
+        }
+      ],
+      "etiquetado": false,
+      "F1": null,
+      "kappa": null,
+      "id": "T3"
+    },
+    {
+      "contrato": "berlin-group-xs2a/core/psd2-api_v1.3.16-2025-11-27.openapi.yaml",
+      "bian": "SavingsAccount.yaml",
+      "corrida": true,
+      "protocolo": "2",
+      "S_lexico": 0.1033,
+      "S_minilm": 0.4276,
+      "E": 0.0503,
+      "C": 0.4,
+      "AlignmentScore_lexico": 0.1845,
+      "AlignmentScore": 0.2926,
+      "nivel_lexico": "Nula",
+      "nivel": "Nula",
+      "n_operaciones_contrato": 45,
+      "n_operaciones_bian": 34,
+      "n_pares": 4,
+      "tags_bian": 10,
+      "tags_cubiertos": 4,
+      "sensibilidad_pesos": [
+        {
+          "pesos": [
+            0.5,
+            0.3,
+            0.2
+          ],
+          "score": 0.3089,
+          "nivel": "Nula"
+        },
+        {
+          "pesos": [
+            0.2,
+            0.5,
+            0.3
+          ],
+          "score": 0.2307,
+          "nivel": "Nula"
+        }
+      ],
+      "etiquetado": false,
+      "F1": null,
+      "kappa": null,
+      "id": "T4"
+    },
+    {
+      "contrato": "berlin-group-xs2a/core/psd2-api_v1.3.16-2025-11-27.openapi.yaml",
+      "bian": "PaymentOrderInitiation.yaml",
+      "corrida": true,
+      "protocolo": "2",
+      "S_lexico": 0.0,
+      "S_minilm": null,
+      "E": 0.0,
+      "C": 0.0,
+      "AlignmentScore_lexico": 0.0,
+      "AlignmentScore": 0.0,
+      "nivel_lexico": "Nula",
+      "nivel": "Nula",
+      "n_operaciones_contrato": 45,
+      "n_operaciones_bian": 7,
+      "n_pares": 0,
+      "tags_bian": 4,
+      "tags_cubiertos": 0,
+      "sensibilidad_pesos": [
+        {
+          "pesos": [
+            0.5,
+            0.3,
+            0.2
+          ],
+          "score": 0.0,
+          "nivel": "Nula"
+        },
+        {
+          "pesos": [
+            0.2,
+            0.5,
+            0.3
+          ],
+          "score": 0.0,
+          "nivel": "Nula"
+        }
+      ],
+      "etiquetado": false,
+      "F1": null,
+      "kappa": null,
+      "id": "T5"
+    },
+    {
+      "contrato": "berlin-group-openfinance/core/BG_oFA_AIS_v2.4.1_20260713.openapi.yaml",
+      "bian": "SavingsAccount.yaml",
+      "corrida": true,
+      "protocolo": "2",
+      "S_lexico": 0.108,
+      "S_minilm": 0.4245,
+      "E": 0.2471,
+      "C": 0.4,
+      "AlignmentScore_lexico": 0.2517,
+      "AlignmentScore": 0.3572,
+      "nivel_lexico": "Nula",
+      "nivel": "Nula",
+      "n_operaciones_contrato": 9,
+      "n_operaciones_bian": 34,
+      "n_pares": 4,
+      "tags_bian": 10,
+      "tags_cubiertos": 4,
+      "sensibilidad_pesos": [
+        {
+          "pesos": [
+            0.5,
+            0.3,
+            0.2
+          ],
+          "score": 0.3664,
+          "nivel": "Nula"
+        },
+        {
+          "pesos": [
+            0.2,
+            0.5,
+            0.3
+          ],
+          "score": 0.3284,
+          "nivel": "Nula"
+        }
+      ],
+      "etiquetado": false,
+      "F1": null,
+      "kappa": null,
+      "id": "T6"
+    },
+    {
+      "contrato": "berlin-group-openfinance/core/BG_oFA_AIS_v2.4.1_20260713.openapi.yaml",
+      "bian": "CurrentAccount.yaml",
+      "corrida": true,
+      "protocolo": "2",
+      "S_lexico": 0.1208,
+      "S_minilm": 0.424,
+      "E": 0.2471,
+      "C": 0.4,
+      "AlignmentScore_lexico": 0.256,
+      "AlignmentScore": 0.357,
+      "nivel_lexico": "Nula",
+      "nivel": "Nula",
+      "n_operaciones_contrato": 9,
+      "n_operaciones_bian": 34,
+      "n_pares": 4,
+      "tags_bian": 10,
+      "tags_cubiertos": 4,
+      "sensibilidad_pesos": [
+        {
+          "pesos": [
+            0.5,
+            0.3,
+            0.2
+          ],
+          "score": 0.3661,
+          "nivel": "Nula"
+        },
+        {
+          "pesos": [
+            0.2,
+            0.5,
+            0.3
+          ],
+          "score": 0.3284,
+          "nivel": "Nula"
+        }
+      ],
+      "etiquetado": false,
+      "F1": null,
+      "kappa": null,
+      "id": "T7"
+    },
+    {
+      "contrato": "berlin-group-openfinance/core/BG_oFA_PIS_v2.4.1_20260713.openapi.yaml",
+      "bian": "PaymentOrderInitiation.yaml",
+      "corrida": true,
+      "protocolo": "2",
+      "S_lexico": 0.0,
+      "S_minilm": null,
+      "E": 0.0,
+      "C": 0.0,
+      "AlignmentScore_lexico": 0.0,
+      "AlignmentScore": 0.0,
+      "nivel_lexico": "Nula",
+      "nivel": "Nula",
+      "n_operaciones_contrato": 12,
+      "n_operaciones_bian": 7,
+      "n_pares": 0,
+      "tags_bian": 4,
+      "tags_cubiertos": 0,
+      "sensibilidad_pesos": [
+        {
+          "pesos": [
+            0.5,
+            0.3,
+            0.2
+          ],
+          "score": 0.0,
+          "nivel": "Nula"
+        },
+        {
+          "pesos": [
+            0.2,
+            0.5,
+            0.3
+          ],
+          "score": 0.0,
+          "nivel": "Nula"
+        }
+      ],
+      "etiquetado": false,
+      "F1": null,
+      "kappa": null,
+      "id": "T8"
+    },
+    {
+      "contrato": "francia-stet/stetpsd2api-1.6.3.2.final-oas3.json",
+      "bian": "SavingsAccount.yaml",
+      "corrida": true,
+      "protocolo": "2",
+      "S_lexico": 0.0173,
+      "S_minilm": 0.4941,
+      "E": 0.0375,
+      "C": 0.1,
+      "AlignmentScore_lexico": 0.0516,
+      "AlignmentScore": 0.2105,
+      "nivel_lexico": "Nula",
+      "nivel": "Nula",
+      "n_operaciones_contrato": 15,
+      "n_operaciones_bian": 34,
+      "n_pares": 1,
+      "tags_bian": 10,
+      "tags_cubiertos": 1,
+      "sensibilidad_pesos": [
+        {
+          "pesos": [
+            0.5,
+            0.3,
+            0.2
+          ],
+          "score": 0.2783,
+          "nivel": "Nula"
+        },
+        {
+          "pesos": [
+            0.2,
+            0.5,
+            0.3
+          ],
+          "score": 0.1476,
+          "nivel": "Nula"
+        }
+      ],
+      "etiquetado": false,
+      "F1": null,
+      "kappa": null,
+      "id": "T9"
+    },
+    {
+      "contrato": "francia-stet/stetpsd2api-1.6.3.2.final-oas3.json",
+      "bian": "PaymentOrderInitiation.yaml",
+      "corrida": true,
+      "protocolo": "2",
+      "S_lexico": 0.0186,
+      "S_minilm": 0.4346,
+      "E": 0.02,
+      "C": 0.25,
+      "AlignmentScore_lexico": 0.0962,
+      "AlignmentScore": 0.2349,
+      "nivel_lexico": "Nula",
+      "nivel": "Nula",
+      "n_operaciones_contrato": 15,
+      "n_operaciones_bian": 7,
+      "n_pares": 1,
+      "tags_bian": 4,
+      "tags_cubiertos": 1,
+      "sensibilidad_pesos": [
+        {
+          "pesos": [
+            0.5,
+            0.3,
+            0.2
+          ],
+          "score": 0.2733,
+          "nivel": "Nula"
+        },
+        {
+          "pesos": [
+            0.2,
+            0.5,
+            0.3
+          ],
+          "score": 0.1719,
+          "nivel": "Nula"
+        }
+      ],
+      "etiquetado": false,
+      "F1": null,
+      "kappa": null,
+      "id": "T10"
+    },
+    {
+      "contrato": "chequia-cobs/COBS_RuleBook_AISP_PISP_V09.0.0.0.yaml",
+      "bian": "SavingsAccount.yaml",
+      "corrida": true,
+      "protocolo": "2",
+      "S_lexico": 0.0304,
+      "S_minilm": 0.3794,
+      "E": 0.012,
+      "C": 0.1,
+      "AlignmentScore_lexico": 0.0475,
+      "AlignmentScore": 0.1638,
+      "nivel_lexico": "Nula",
+      "nivel": "Nula",
+      "n_operaciones_contrato": 50,
+      "n_operaciones_bian": 34,
+      "n_pares": 1,
+      "tags_bian": 10,
+      "tags_cubiertos": 1,
+      "sensibilidad_pesos": [
+        {
+          "pesos": [
+            0.5,
+            0.3,
+            0.2
+          ],
+          "score": 0.2133,
+          "nivel": "Nula"
+        },
+        {
+          "pesos": [
+            0.2,
+            0.5,
+            0.3
+          ],
+          "score": 0.1119,
+          "nivel": "Nula"
+        }
+      ],
+      "etiquetado": false,
+      "F1": null,
+      "kappa": null,
+      "id": "T11"
+    },
+    {
+      "contrato": "chequia-cobs/COBS_RuleBook_AISP_PISP_V09.0.0.0.yaml",
+      "bian": "PaymentOrderInitiation.yaml",
+      "corrida": true,
+      "protocolo": "2",
+      "S_lexico": 0.0,
+      "S_minilm": null,
+      "E": 0.0,
+      "C": 0.0,
+      "AlignmentScore_lexico": 0.0,
+      "AlignmentScore": 0.0,
+      "nivel_lexico": "Nula",
+      "nivel": "Nula",
+      "n_operaciones_contrato": 50,
+      "n_operaciones_bian": 7,
+      "n_pares": 0,
+      "tags_bian": 4,
+      "tags_cubiertos": 0,
+      "sensibilidad_pesos": [
+        {
+          "pesos": [
+            0.5,
+            0.3,
+            0.2
+          ],
+          "score": 0.0,
+          "nivel": "Nula"
+        },
+        {
+          "pesos": [
+            0.2,
+            0.5,
+            0.3
+          ],
+          "score": 0.0,
+          "nivel": "Nula"
+        }
+      ],
+      "etiquetado": false,
+      "F1": null,
+      "kappa": null,
+      "id": "T12"
+    },
+    {
+      "contrato": "australia-cdr/cds_banking.json",
+      "bian": "SavingsAccount.yaml",
+      "corrida": true,
+      "protocolo": "2",
+      "S_lexico": 0.0421,
+      "S_minilm": 0.4349,
+      "E": 0.0634,
+      "C": 0.2,
+      "AlignmentScore_lexico": 0.1018,
+      "AlignmentScore": 0.2328,
+      "nivel_lexico": "Nula",
+      "nivel": "Nula",
+      "n_operaciones_contrato": 19,
+      "n_operaciones_bian": 34,
+      "n_pares": 2,
+      "tags_bian": 10,
+      "tags_cubiertos": 2,
+      "sensibilidad_pesos": [
+        {
+          "pesos": [
+            0.5,
+            0.3,
+            0.2
+          ],
+          "score": 0.2765,
+          "nivel": "Nula"
+        },
+        {
+          "pesos": [
+            0.2,
+            0.5,
+            0.3
+          ],
+          "score": 0.1787,
+          "nivel": "Nula"
+        }
+      ],
+      "etiquetado": false,
+      "F1": null,
+      "kappa": null,
+      "id": "T13"
+    },
+    {
+      "contrato": "australia-cdr/cds_banking.json",
+      "bian": "PaymentOrderInitiation.yaml",
+      "corrida": true,
+      "protocolo": "2",
+      "S_lexico": 0.0,
+      "S_minilm": null,
+      "E": 0.0,
+      "C": 0.0,
+      "AlignmentScore_lexico": 0.0,
+      "AlignmentScore": 0.0,
+      "nivel_lexico": "Nula",
+      "nivel": "Nula",
+      "n_operaciones_contrato": 19,
+      "n_operaciones_bian": 7,
+      "n_pares": 0,
+      "tags_bian": 4,
+      "tags_cubiertos": 0,
+      "sensibilidad_pesos": [
+        {
+          "pesos": [
+            0.5,
+            0.3,
+            0.2
+          ],
+          "score": 0.0,
+          "nivel": "Nula"
+        },
+        {
+          "pesos": [
+            0.2,
+            0.5,
+            0.3
+          ],
+          "score": 0.0,
+          "nivel": "Nula"
+        }
+      ],
+      "etiquetado": false,
+      "F1": null,
+      "kappa": null,
+      "id": "T14"
+    }
+  ]
+}

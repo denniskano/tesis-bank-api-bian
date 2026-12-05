@@ -1,0 +1,40 @@
+<mxfile host="app.diagrams.net" agent="Cursor" version="32.7.4">
+  <diagram id="puerta" name="Puerta">
+    <mxGraphModel dx="1100" dy="500" grid="1" gridSize="8" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="880" pageHeight="400" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="a" value="&lt;b&gt;Jaccard del recurso&lt;/b&gt;&lt;br&gt;≥ 0,40" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E7EEF6;strokeColor=#234E70;fontSize=15;fontColor=#1B2838;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="16" y="16" width="250" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="b" value="&lt;b&gt;Último tramo de la ruta&lt;/b&gt;&lt;br&gt;igual a la cabeza del dominio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E7EEF6;strokeColor=#234E70;fontSize=15;fontColor=#1B2838;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="314" y="16" width="252" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="c" value="&lt;b&gt;Mismo verbo&lt;/b&gt;&lt;br&gt;Jaccard ≥ 0,25 y la cabeza coincide" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E7EEF6;strokeColor=#234E70;fontSize=15;fontColor=#1B2838;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="614" y="16" width="250" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="o" value="basta una" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=14;fontColor=#234E70;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="314" y="112" width="252" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="h" value="&lt;b&gt;Húngaro de peso máximo&lt;/b&gt;&lt;br&gt;solo entre los candidatos. Cada operación, a lo sumo una vez." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCEFE1;strokeColor=#1F6B3A;fontSize=15;fontColor=#1B2838;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="180" y="148" width="520" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="z" value="&lt;b&gt;Si ninguna se cumple&lt;/b&gt;&lt;br&gt;la operación entra en E como 0. No hay par." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8F4EA;strokeColor=#8A6A12;fontSize=15;fontColor=#1B2838;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry x="180" y="256" width="520" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="esq" value="&lt;b&gt;Esquema&lt;/b&gt;&lt;br&gt;No abre la puerta. Entra en el peso de e_pair, no en el candidato." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F6F8;strokeColor=#6E675E;dashed=1;dashPattern=8 4;fontSize=14;fontColor=#1B2838;align=left;verticalAlign=middle;spacingLeft=10;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry x="16" y="256" width="148" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="a1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#234E70;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.15;entryY=0;" edge="1" parent="1" source="a" target="h">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#234E70;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="b" target="h">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#234E70;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.85;entryY=0;" edge="1" parent="1" source="c" target="h">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,124 @@
+# Alignment protocol. The team fixed these numbers. They do not come from labels.
+# Changing a number here changes the score. The weights in each block sum to 1.
+# Version 2, 2 Dec 2026: resource and action are separate, schema is inside E
+# and does not open the gate, and a pair is a global assignment. S v1 does not open pairs.
+
+version: "2"
+
+decimals: 4
+
+alignment:
+  official_weights:
+    S: "1/3"
+    E: "1/3"
+    C: "1/3"
+  sensitivity_weights:
+    - {S: "0.50", E: "0.30", C: "0.20"}
+    - {S: "0.20", E: "0.50", C: "0.30"}
+  levels:
+    - {name: Alta, start: "0.80"}
+    - {name: Media, start: "0.60"}
+    - {name: Baja, start: "0.40"}
+  below_last: Nula
+
+structural:
+  # These six weights sum to 1 and were not estimated from labels.
+  # The old name weight, 0.40, is now resource 0.25 and action 0.10.
+  # Path and verb each drop by 0.05. That 0.15 moves to schema.
+  weights:
+    resource: "0.25"
+    action: "0.10"
+    path: "0.20"
+    verb: "0.15"
+    depth: "0.15"
+    schema: "0.15"
+  gate:
+    resource_jaccard: "0.40"
+    same_verb_jaccard: "0.25"
+    # The same verb is not enough when the last path token is not the domain head.
+    # account-access-consents ends in consent, not in account.
+    same_verb_requires_head: true
+  path_floor_if_resource: "0.80"
+  # BIAN V8.1 guide: the operationId starts with one of these 17 terms.
+  action_terms:
+    - activate
+    - configure
+    - feedback
+    - create
+    - initiate
+    - register
+    - evaluate
+    - provide
+    - update
+    - control
+    - exchange
+    - capture
+    - execute
+    - request
+    - grant
+    - retrieve
+    - notify
+  families:
+    query: [retrieve, notify]
+    open: [create, initiate, register, evaluate, provide]
+    act: [update, control, exchange, capture, execute, request, grant]
+    direct: [activate, configure, feedback]
+  verb_to_family:
+    GET: query
+    HEAD: query
+    POST: open
+    PUT: act
+    PATCH: act
+    DELETE: act
+  # Open Banking envelope. These are not the business resource.
+  ignored_schema_terms: [data, link, links, meta, self, next, prev, first, last]
+  http:
+    same_verb: "1.0"
+    same_family: "0.5"
+    different: "0.0"
+  read_verbs: [GET, HEAD]
+  write_verbs: [POST, PUT, PATCH, DELETE]
+
+tokens:
+  stop: [get, retrieve, id, ids, post, put, patch, delete, head, options, trace, http, api, v1, v2]
+  min_length: 1
+  pattern: '[a-z0-9]+'
+  camel: '(?<=[a-z0-9])(?=[A-Z])'
+  stem:
+    min_length: 3
+    strip_trailing_s: true
+    keep_if_ends_with: ss
+
+catalog:
+  prefixes: ["CR -", "BQ -"]
+  resource_from: "CR -"
+
+semantic:
+  v0: tfidf+jaccard-lexical-v0
+  v0_weights: {jaccard: "0.5", tfidf: "0.5"}
+  # MiniLM scores pairs the gate has already closed. It does not open or close pairs.
+  use_v1: true
+  v1_model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+  normalize_embeddings: true
+  cosine_cuts: ["0.45", "0.55", "0.65"]
+  report_cut: "0.55"
+  tfidf:
+    smooth_n: 1
+    smooth_df: 1
+    sum: "1.0"
+
+parser:
+  verbs: [get, post, put, patch, delete, head, options, trace]
+  operation_prefixes: 'InCR|UpCR|CoCR|ReCR|InBQ|UpBQ|CoBQ|ReBQ|ExBQ'
+  preferred_response: "200"
+  fallback_response: "201"
+  separators: '[_/{}\-]+'
+
+bian:
+  raw_url: "https://raw.githubusercontent.com/bian-official/public/main/release14.0.0/semantic-apis/oas3%20/yamls"
+  api_url: "https://api.github.com/repos/bian-official/public/contents/release14.0.0/semantic-apis/oas3%20/yamls"
+
+map:
+  stop: [contract, api, opendata, services, service, and]
+  min_length: 2
+  minimum_jaccard: "0.40"

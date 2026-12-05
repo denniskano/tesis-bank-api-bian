@@ -49,7 +49,7 @@ Ehsan et al.\ \cite{Ehsan2022} cubren 16 artículos de testing RESTful. La métr
 
 El StructuralScore se apoya en Shvaiko y Euzenat \cite{Shvaiko2005}: correspondencia entre esquemas, no un clasificador. El aviso de El Bayadh et al.\ \cite{ElBayadh2015} justifica no fiar el expediente a una sola medida. El SemanticScore de esta corrida es el coseno de un encoder de frases ya entrenado \cite{Schneider2023,Reimers2019}, no un BERT ajustado a BIAN \cite{He2022} ni una pregunta a un modelo generativo \cite{Hertling2023}.
 
-El Bayadh separa cuatro familias. La terminológica es el S léxico, y en el piloto se queda entre 0,00 y 0,03: el YAML está en portugués y el dominio en inglés. La estructural es E. La semántica es el coseno de MiniLM. La extensional pediría filas de datos, movimientos, saldos reales. El archivo no las trae. Trae el contrato.
+El Bayadh separa cuatro familias. La terminológica es el S léxico. En T1 a T14, cuando hay pares, queda entre 0,02 y 0,17. La estructural es E. La semántica es el coseno de MiniLM, entre 0,38 y 0,62 en esos mismos pares. La extensional pediría filas de datos, movimientos, saldos reales. El archivo no las trae. Trae el contrato.
 
 Mainas et al.\ \cite{Mainas2023} pasan el YAML a RDF, con una ontología REST. OE1 no hace eso. Deja una fila por operación. El vocabulario del score sale de esa tabla y del dominio ya normalizado. No sale de un texto suelto.
 
@@ -61,7 +61,7 @@ Dado un contrato y un Service Domain emparejado, el procedimiento normaliza, cal
 
 En la corrida oficial $\alpha = \beta = \gamma = 1/3$. La sensibilidad usa $(0{,}50,\ 0{,}30,\ 0{,}20)$ y $(0{,}20,\ 0{,}50,\ 0{,}30)$ sin cambiar el número oficial. El nivel es Alta si el score llega a 0,80, Media entre 0,60 y 0,79, Baja entre 0,40 y 0,59, y Nula por debajo de 0,40. Esos cortes no se aprenden.
 
-CoverageScore no es el \textit{code coverage} de las pruebas \cite{Ehsan2022}. Es la fracción de tags \texttt{CR} y \texttt{BQ} del Service Domain que recibieron al menos un par. S se promedia solo sobre los pares que el greedy dejó. Las operaciones del contrato que se quedaron solas entran en E como cero, y no entran en S.
+CoverageScore no es el \textit{code coverage} de las pruebas \cite{Ehsan2022}. Es la fracción de tags \texttt{CR} y \texttt{BQ} del Service Domain que recibieron al menos un par. S se promedia solo sobre los pares que la asignación dejó. Las operaciones del contrato que se quedaron solas entran en E como cero, y no entran en S.
 
 \section{Definición de términos}
 
@@ -81,13 +81,13 @@ Abajo, el vocabulario del score. Alineación es el cruce entre el archivo y el d
     Behavior & Acción de negocio definida en el Service Domain. \\
     Business object & Entidad del dominio (una orden de pago, una cuenta) referida en el modelo. \\
     SemanticScore (S) & Parecido de significado entre los textos emparejados, en $[0,1]$. \\
-    StructuralScore (E) & Correspondencia de nombre, ruta, verbo y profundidad, en $[0,1]$. No es una métrica de \textit{runtime}. \\
+    StructuralScore (E) & Correspondencia de recurso, acción, ruta, verbo, profundidad y esquema, en $[0,1]$. No es una métrica de \textit{runtime}. \\
     CoverageScore (C) & Fracción de tags \texttt{CR}/\texttt{BQ} del dominio que recibieron par, en $[0,1]$. \\
     AlignmentScore & $(S+E+C)/3$ en la corrida oficial, con nivel Alta, Media, Baja o Nula. \\
     Schema matching & Correspondencia entre esquemas. Base de E \cite{Shvaiko2005}. \\
     Alineación & Correspondencia estructural y semántica entre el contrato y un Service Domain. \\
     Desalineación & Una de las cuatro de la tipología del capítulo I: estructural, semántica, de modelado, o de verbo y ruta. \\
-    Instancia & Un contrato ya elegido contra un Service Domain ya elegido. I1 es \texttt{accounts} 2.4.2 contra Savings Account. No es el producto de los 38 YAML por los 258 dominios. \\
+    Instancia & Un contrato contra un Service Domain. T1 fija Savings Account de antemano. El procedimiento repite esa unidad contra cada dominio firmado e informa el de mayor E. \\
     Tag CR / BQ & Etiqueta del YAML de BIAN. CR es el registro de control del dominio. BQ califica un behavior, como Charge o Deposit. C es la fracción de esos tags que recibió al menos un par. \\
     Nivel & Alta, Media, Baja o Nula, con cortes fijos. No es una clase aprendida. \\
     \bottomrule
