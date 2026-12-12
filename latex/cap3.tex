@@ -72,7 +72,7 @@ Si firma, \texttt{evaluate\_file} llama a \texttt{score\_against} una vez por ca
 
 \subsection{Datos}
 
-La población es cualquier par contrato OpenAPI bancario $\times$ Service Domain BIAN. El corpus de esta tesis son los contratos que el 2 de diciembre de 2026 se bajaron sin cuenta. La referencia es BIAN v14.0.0, commit \texttt{b58bf4c}, en \texttt{bian-official/public}. En la pasada del 3 de diciembre la referencia útil son 242 Service Domains con operaciones firmadas. 16 YAML no tienen operaciones y quedan fuera del score. No hay datos personales. El parser lee OpenAPI 3.x. Si el estándar no migró, Swagger 2 no firma: los modelos están en \texttt{definitions}.
+La población es cualquier par contrato OpenAPI bancario $\times$ Service Domain BIAN. El corpus de esta tesis son los contratos que el 2 de diciembre de 2026 se bajaron sin cuenta. La referencia es BIAN v14.0.0, commit \texttt{b58bf4c}, en \texttt{bian-official/public}. En la pasada del 3 de diciembre la referencia útil son 242 Service Domains con operaciones firmadas. 16 YAML no tienen operaciones y quedan fuera del score. No hay datos personales. El parser lee OpenAPI 3.x: los modelos salen de \texttt{components}. No firmar quiere decir que el archivo sigue en el corpus y en el informe, pero no tiene AlignmentScore, porque la extracción no coincidió con lo que el archivo declara. En Swagger 2 los modelos viven en \texttt{definitions}, y el parser no los lee. PolishAPI, el Swagger 2 de STET y ReBIT no firman por eso. Los cajeros de la CNBV también son Swagger 2. No traen modelos en \texttt{definitions}, firman, ningún dominio abre un par y quedan en Nula.
 
 \begin{table}[ht]
   \centering
@@ -90,8 +90,8 @@ La población es cualquier par contrato OpenAPI bancario $\times$ Service Domain
     Polonia & PolishAPI 3.0, 3 archivos & Polaco e inglés & No firma. Swagger 2 \\
     Chequia & COBS 9.0.0 & Inglés & VirtualAccount, Nula \\
     Australia & CDR banca 1.36.0 & Inglés & DirectDebit, Nula. Energía y telecomunicaciones no entran \\
-    Nueva Zelanda & Payments NZ, cuentas y pagos & Inglés & Nula. La licencia del README no está cerrada \\
-    Baréin & CBB Open Banking v1.0.0, 6 archivos & Inglés & Pagos, parte II: StandingOrder, Media. El resto, Nula. El YAML dice \texttt{TBC-licence} \\
+    Nueva Zelanda & Payments NZ, cuentas y pagos & Inglés & Nula. Público en la fuente. El YAML no se reproduce \\
+    Baréin & CBB Open Banking v1.0.0, 6 archivos & Inglés & Pagos, parte II: StandingOrder, Media. El resto, Nula. El YAML dice \texttt{TBC-licence} y no se reproduce \\
     Emiratos & 20 YAML en Nebras & Inglés & Nula. El sitio se declara comunitario, no el de CBUAE \\
     Eslovaquia & VÚB, XS2A de un banco & Inglés & cuenta interna, Nula \\
     India & ReBIT Account Aggregator 2.1.0 & Inglés & No firma. Swagger 2. No es el contrato de cuentas de un banco \\
@@ -453,7 +453,7 @@ Un equipo de arquitectura puede leer el nivel como una señal del instrumento. N
 
 No estimamos VAN, TIR, ROI ni un costo evitado. El plazo del anexo es cinco meses. Las licencias y el despliegue salen a cero soles. «Reducir retrabajo» no es un ahorro medido. No hay despliegue en un banco. No declaramos TRL. No medimos minutos de corrida ni el hardware. No hay plan de mantenimiento con responsables. La corrida está en el equipo de los autores. El S léxico no usa GPU. La primera vez, MiniLM se descarga. T1 a T14 se regeneran con \path{corpus/run_corpus.py}. El informe del corpus, cada archivo contra los 242 dominios, se regenera con \path{corpus/evaluate_contract.py}.
 
-El pipeline lee OpenAPI 3 y los YAML de BIAN. No está conectado a un core bancario ni a un catálogo en producción. No hay datos de clientes. El riesgo que sí existe es de licencia y de custodia de los YAML públicos. BIAN v14 en este repositorio es el release 14.0.0, commit \texttt{b58bf4c}, Apache-2.0. Nueva Zelanda y Baréin no tienen la licencia cerrada. Chequia no la declara. Nebras es un repositorio comunitario, no el de CBUAE. openFinance del Berlin Group se bajó de carpetas \texttt{licenceRestricted} y no se redistribuye hasta leer la licencia. FDX y CBI Globe piden cuenta y no entraron. La salida sirve a quien revisa un contrato antes de mapearlo a un Service Domain. No describimos roles, adopción ni un plan de cambio.
+El pipeline lee OpenAPI 3 y los YAML de BIAN. No está conectado a un core bancario ni a un catálogo en producción. No hay datos de clientes. BIAN v14 en este repositorio es el release 14.0.0, commit \texttt{b58bf4c}, Apache-2.0. Payments NZ, Baréin, Chequia, Nebras y openFinance están publicados en internet. Eso alcanza para consultar el archivo y calcular el score. No autoriza, por sí solo, pegar el YAML en esta tesis ni volver a publicarlo. El PDF informa el nombre del archivo, el dominio y el AlignmentScore, y no reproduce esos cinco YAML. Payments NZ no cierra la licencia en su README. El YAML de Baréin dice \texttt{TBC-licence}. Chequia no declara licencia. Nebras es un repositorio comunitario, no el de CBUAE. openFinance se bajó, sin cuenta, de carpetas \texttt{licenceRestricted}. FDX y CBI Globe piden cuenta y no entraron. La salida sirve a quien revisa un contrato antes de mapearlo a un Service Domain. No describimos roles, adopción ni un plan de cambio.
 
 Los scores del procedimiento son los de la tabla~\ref{tab:evaluacion}: un archivo, el dominio de mayor E, el AlignmentScore y la tipología. El 0,56 de StandingOrder es el de los pagos del Reino Unido. El 0,61 es el de la parte II de Baréin. No se extienden a otro archivo. T1 a T14 responden otra pregunta, con el dominio fijado de antemano, y esas catorce filas quedan en Nula. El procedimiento se repite con los comandos del anexo.
 

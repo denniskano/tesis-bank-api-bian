@@ -33,7 +33,7 @@ India, VÚB, K&H y los cajeros de la CNBV están en el mismo árbol con rol de i
 
 FDX y CBI Globe piden cuenta. Los PDF no entran al parser. De Australia no se copian energía ni telecomunicaciones. No se copió el historial de Berlin Group ni el release candidate v2.2 de Nebras.
 
-Nueva Zelanda y Baréin no tienen la licencia cerrada. Chequia no la declara. El openFinance de diciembre está en carpetas `licenceRestricted` del GitLab: el archivo se baja sin cuenta y no se redistribuye hasta leer esa licencia. Nebras es un repositorio comunitario, no el de CBUAE.
+Payments NZ, Baréin, Chequia, Nebras y openFinance están publicados en internet. Eso alcanza para consultarlos y calcular el score. No autoriza pegar el YAML en la tesis ni volver a publicarlo. Payments NZ no cierra la licencia en su README. El YAML de Baréin dice `TBC-licence`. Chequia no la declara. Nebras es un repositorio comunitario, no el de CBUAE. openFinance se bajó, sin cuenta, de carpetas `licenceRestricted`.
 
 El código está en `src/alignment/`. `config/process.yml` dice qué archivos entran y en qué orden se informa el dominio. Los pesos, las puertas y los cortes están en `config/protocol.yml`.
 

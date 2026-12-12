@@ -138,7 +138,7 @@ No las borramos y no añadimos otra. Cada una nombra el producto de un objetivo.
 
 Los factores son decisiones de diseño. Los ratios son los números. En la corrida del 5 de diciembre los factores ya están elegidos: tabla y no grafo, asignación en bloque, seis pesos en E (0,25 / 0,10 / 0,20 / 0,15 / 0,15 / 0,15), S léxico y MiniLM, pesos iguales en el score oficial.
 
-Lo que fijamos nosotros, y no sale de etiquetas, es independiente de diseño: los pesos de E, la puerta, el modelo MiniLM y la regla de C. Lo que sale de la corrida del 5 de diciembre es dependiente de esa corrida: S, E, C, AlignmentScore y nivel, en T1 a T14. Lo que sale del etiquetado es otra dependiente: el veredicto de cada fila de M1, y de ahí la precisión, el recall y el F1 de cada especialista, más el kappa entre ellos. Alta, Media, Baja y Nula no son una variable validada. Son cortes de diseño.
+Lo que fijamos nosotros, y no sale de etiquetas, es independiente de diseño: los pesos de E, la puerta, el modelo MiniLM y la regla de C. Lo que sale de la corrida del 5 de diciembre es dependiente de esa corrida. A las 05:40:34 UTC el procedimiento puntúa los 61 archivos firmados contra los 242 dominios e informa el de mayor E: S, E, C, AlignmentScore y nivel. T1 a T14 son la otra pregunta, con el dominio fijado de antemano, y quedan en Nula. Lo que sale del etiquetado es otra dependiente: el veredicto de cada fila de M1, y de ahí la precisión, el recall y el F1 de cada especialista, más el kappa entre ellos. Alta, Media, Baja y Nula no son una variable validada. Son cortes de diseño.
 
 \begin{table}[H]
   \centering

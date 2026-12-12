@@ -125,16 +125,16 @@ Asignación en bloque. Entra si el Jaccard del recurso llega a 0,40, o el últim
 E &
 El schema matching deja un E de la correspondencia REST--dominio. &
 Media de $e_{\mathrm{pair}}$ sobre las operaciones del contrato. La que no tiene par entra como 0. Número de pares de la asignación. &
-Los mismos archivos de la fase 2. Esos pares quedan congelados para S. T3, T5, T12 y T14 no abren PaymentOrderInitiation: la ruta termina en \texttt{payment}. \\
+Los mismos archivos de la fase 2. Esos pares quedan congelados para S. T3, T5, T8, T12 y T14 no abren PaymentOrderInitiation: la ruta termina en \texttt{payment}, no en \texttt{initiation}. \\
 4. OE3, P2 &
 No se sabe el parecido entre los términos del dominio y los nombres del contrato. &
 Calcular S. &
 S en $[0,1]$, léxico y MiniLM, por separado. &
 Similitud &
-Sobre los pares que congeló E. v0: (Jaccard + coseno TF-IDF) / 2. v1: coseno de paraphrase-multilingual-MiniLM-L12-v2, ya entrenado, sin fine-tuning. El par no lo arma un modelo generativo. E y C no se recalculan. &
+Sobre los pares que congeló E. S léxico: (Jaccard + coseno TF-IDF) / 2. S MiniLM: coseno de paraphrase-multilingual-MiniLM-L12-v2, ya entrenado, sin fine-tuning. El S del AlignmentScore es el MiniLM. El léxico no entra a esa fórmula. El par no lo arma un modelo generativo. E y C no se recalculan. &
 S &
 S separa un concepto alineado de uno que no lo está. &
-S v0 y S v1, cada uno en $[0,1]$. Los cortes de coseno 0,45 / 0,55 / 0,65 no recortan el S oficial. &
+S léxico y S MiniLM, cada uno en $[0,1]$. Los cortes de coseno 0,45 / 0,55 / 0,65 no recortan el S oficial. &
 Los mismos pares de la fase 3. Sin ajuste y sin GPU obligatoria. \\
 5. OE4, P4 &
 No hay un indicador que junte S, E y la cobertura, ni una escala para leerlo. P3, las tipologías, se lee en los pares. No es un quinto score. &
@@ -195,14 +195,14 @@ Ratio & Definición & Escala & Cálculo & Control \\
 \bottomrule
 \endlastfoot
 E & Correspondencia estructural & $[0,1]$ & Media de $e_{\mathrm{pair}}$ sobre todas las operaciones del contrato. Sin par, entra 0 & Pesos 0,25 / 0,10 / 0,20 / 0,15 / 0,15 / 0,15 \\
-S & Parecido de los textos emparejados & $[0,1]$ & v0: media de Jaccard y coseno TF-IDF. v1: coseno MiniLM. Solo los pares & Mismos pares. Sin fine-tuning \\
+S & Parecido de los textos emparejados & $[0,1]$ & Léxico: media de Jaccard y TF-IDF. Oficial: coseno MiniLM, sobre los mismos pares & Mismos pares. Sin fine-tuning \\
 C & Tags CR/BQ del dominio con al menos un par & $[0,1]$ & Tags con par / tags del dominio & No se copian tags al YAML de origen \\
 AlignmentScore & Indicador de la instancia & $[0,1]$ & $(S+E+C)/3$ & Los tres pesos suman 1 \\
 Nivel & Lectura del score & 4 clases & 0,80 / 0,60 / 0,40 & Convención de diseño. M1 no la movió \\
 Extracción & Completitud del parser & ratio & Extraídos / declarados en el archivo & Firma 64/70, 5 de diciembre de 2026 \\
 \end{longtable}
 
-Los factores de la tabla son los de T1 a T14, corrida del 5 de diciembre: tabla (no grafo ni RDF); asignación en bloque; Jaccard con TF-IDF y MiniLM; pesos iguales en el número oficial, y dos juegos de sensibilidad que no lo reemplazan.
+Los factores de la tabla son los de la corrida del 5 de diciembre, la de los 61 archivos y la de T1 a T14: tabla (no grafo ni RDF); asignación en bloque; S léxico y MiniLM; pesos iguales en el número oficial, y dos juegos de sensibilidad que no lo reemplazan.
 
 \chapter{Diseño factorial}
 \label{anexo:factorial}

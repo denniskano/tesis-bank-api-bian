@@ -1,0 +1,408 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[spanish,es-tabla,shorthands=off]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\graphicspath{{../latex/figuras/}}
+
+\definecolor{uni}{HTML}{1B3A4B}
+\definecolor{tinta}{HTML}{1B2838}
+\definecolor{papel}{HTML}{F7F4EF}
+\definecolor{media}{HTML}{1F6B3A}
+\definecolor{baja}{HTML}{8A5A12}
+\definecolor{nula}{HTML}{6E675E}
+
+\setbeamercolor{normal text}{fg=tinta,bg=white}
+\setbeamercolor{structure}{fg=uni}
+\setbeamercolor{frametitle}{bg=uni,fg=white}
+\setbeamercolor{title}{fg=uni}
+\setbeamercolor{subtitle}{fg=uni}
+\setbeamercolor{author}{fg=tinta}
+\setbeamercolor{date}{fg=tinta}
+\setbeamercolor{institute}{fg=tinta}
+\setbeamercolor{title page}{bg=white,fg=tinta}
+\setbeamercolor{block title}{bg=uni,fg=white}
+\setbeamercolor{block body}{bg=papel,fg=tinta}
+\setbeamercolor{itemize item}{fg=uni}
+\setbeamercolor{itemize subitem}{fg=uni}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{%
+    \begin{beamercolorbox}[wd=\paperwidth,ht=2.6ex,dp=1.2ex,leftskip=1.2em,rightskip=1.2em]{frametitle}%
+      \usebeamerfont{author in head/foot}\color{white}%
+      Grupo 10 \hfill Resultados preliminares \hfill \insertframenumber\,/\,\inserttotalframenumber%
+    \end{beamercolorbox}}%
+}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{title}{size=\Large,series=\bfseries}
+
+\title{Alineación entre contratos OpenAPI bancarios y BIAN}
+\subtitle{Resultados preliminares del corpus}
+\author{Alex Mancilla Antay \and Dennis Jack Paitan Cano}
+\institute{Universidad Nacional de Ingeniería\\ Maestría en Inteligencia Artificial}
+\date{11 de diciembre de 2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+\begin{frame}{Lo que ya está corrido}
+  El 5 de diciembre de 2026 el procedimiento recorrió cada archivo firmado del corpus contra 242 Service Domains de BIAN e informó el de mayor correspondencia estructural.
+
+  \vspace{0.6em}
+  \begin{columns}[T]
+    \begin{column}{0.24\textwidth}
+      \begin{block}{61}
+        \centering archivos con score
+      \end{block}
+    \end{column}
+    \begin{column}{0.24\textwidth}
+      \begin{block}{1 Media}
+        \centering Baréin, pagos, 0,61
+      \end{block}
+    \end{column}
+    \begin{column}{0.24\textwidth}
+      \begin{block}{2 Baja}
+        \centering Reino Unido 0,56\\ openFinance 0,55
+      \end{block}
+    \end{column}
+    \begin{column}{0.24\textwidth}
+      \begin{block}{58 Nula}
+        \centering ninguno llega a Alta
+      \end{block}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.9em}
+  El número es el AlignmentScore, la media de S, E y C. No es un dictamen de negocio. Los cortes 0,80 / 0,60 / 0,40 son convención de diseño.
+\end{frame}
+
+\begin{frame}{La pregunta}
+  Antes de integrar, ¿el YAML de una API bancaria cuenta el mismo negocio que el Service Domain BIAN con el que se lo empareja?
+
+  \vspace{0.5em}
+  El archivo trae rutas, el verbo, el \texttt{operationId} y los \texttt{\$ref}. El dominio trae behaviors y objetos de negocio. Si uno dice \texttt{paymentRequest} y el otro \texttt{PaymentOrder}, esa comparación no dejaba un número.
+
+  \vspace{0.5em}
+  El producto es ese número, por archivo: el dominio informado, S, E, C, el AlignmentScore y el nivel.
+\end{frame}
+
+\begin{frame}{El corpus}
+  El 2 de diciembre de 2026 se bajaron, sin cuenta, 67 OpenAPI. BIAN v14.0.0, commit \texttt{b58bf4c}, Apache-2.0: 242 Service Domains con operaciones.
+
+  \vspace{0.45em}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \begin{tabular}{@{}llr@{}}
+        \toprule
+        Origen & Contrato & OpenAPI \\
+        \midrule
+        Reino Unido & Read/Write 4.0.1 & 6 \\
+        Berlin Group & XS2A & 5 \\
+        Berlin Group & openFinance & 18 \\
+        Francia & STET 1.6.3.2 & 2 \\
+        Polonia & PolishAPI 3.0 & 3 \\
+        Chequia & COBS 9.0.0 & 1 \\
+        Australia & CDR banca 1.36.0 & 1 \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{tabular}{@{}lr@{}}
+        \toprule
+        Origen & OpenAPI \\
+        \midrule
+        Nueva Zelanda, Payments NZ & 2 \\
+        Baréin, CBB 1.0.0 & 6 \\
+        Emiratos, Nebras & 20 \\
+        Eslovaquia, VÚB & 1 \\
+        India, ReBIT 2.1.0 & 1 \\
+        México, cajeros CNBV & 1 \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.5em}
+  \footnotesize Las dos tablas suman 67. FDX y CBI Globe piden cuenta y no entraron. No hay YAML de un banco emisor. VÚB es el XS2A de un banco, no el estándar del país.
+\end{frame}
+
+\begin{frame}{Quién entra al score}
+  Firmar es comprobar que lo extraído coincide con lo que el archivo declara. Si no firma, el archivo sigue en el informe y no tiene AlignmentScore.
+
+  \vspace{0.45em}
+  De 67 archivos, firman 61 y se puntúan contra los 242 dominios. Seis no firman:
+  \begin{itemize}
+    \item PolishAPI, el Swagger 2 de STET y ReBIT: los modelos están en \texttt{definitions} y el parser no los lee.
+    \item El diccionario de openFinance: no trae operaciones.
+  \end{itemize}
+
+  \vspace{0.2em}
+  Los cajeros de la CNBV son Swagger 2, no traen esos modelos, firman y quedan en Nula.
+
+  \vspace{0.35em}
+  \footnotesize
+  La firma 64 de 70 es otra cuenta: esos 61 más tres Service Domains que T1 a T14 fijan y que también firman. El procedimiento puntúa los 61.
+\end{frame}
+
+\begin{frame}{El procedimiento}
+  Entra un OpenAPI, o una carpeta. Sale un dominio, un score y un nivel. Varios archivos no se promedian.
+
+  \vspace{0.4em}
+  \begin{enumerate}
+    \item \texttt{evaluate\_contract.py} lee el archivo y lo firma.
+    \item Si firma, \texttt{score\_against} lo cruza con cada Service Domain firmado.
+    \item La puerta arma los pares. El esquema no abre la puerta. La operación sin par entra en E como 0.
+    \item Se informa el dominio de mayor E, no el de mayor AlignmentScore.
+  \end{enumerate}
+
+  \vspace{0.35em}
+  \[
+    \mathrm{AlignmentScore}=\frac{S+E+C}{3}
+  \]
+
+  \footnotesize
+  S oficial es el coseno MiniLM, solo sobre los pares que la puerta ya cerró. El S léxico no entra. C es la fracción de tags CR y BQ del dominio con al menos un par.
+\end{frame}
+
+\begin{frame}{Arquitectura}
+  \vspace{-0.45em}
+  \begin{center}
+    \includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{arquitectura-lamina.pdf}
+  \end{center}
+\end{frame}
+
+\begin{frame}{parser.py lee y firma}
+  PyYAML lee el YAML y \texttt{json} lee el JSON. \texttt{process\_file} recorre \texttt{paths} y se queda con los verbos del protocolo. Cada operación queda en una fila: ruta, verbo, \texttt{operationId}, parámetros y el esquema de \texttt{components}. El Service Domain de BIAN pasa por el mismo parser.
+
+  \vspace{0.45em}
+  La firma no alinea. \texttt{load} compara esa extracción con lo que el archivo declara:
+  \begin{itemize}
+    \item el mismo número de operaciones, de esquemas y de propiedades directas;
+    \item ningún \texttt{\$ref} sin definición;
+    \item hay operaciones, y el archivo no es Swagger 2 con modelos en \texttt{definitions}.
+  \end{itemize}
+
+  \vspace{0.2em}
+  Si no coincide, el informe guarda la causa y ese archivo no tiene pares ni score.
+\end{frame}
+
+\begin{frame}{Cómo un OpenAPI hace match con BIAN}
+  El match es operación contra operación, en \texttt{matching.py}. No es archivo contra archivo.
+
+  \vspace{0.3em}
+  La puerta abre si se cumple una de tres. El parecido es el Jaccard: intersección de tokens sobre su unión.
+  \begin{itemize}
+    \item El recurso, tomado del \texttt{operationId} y de la ruta, llega al menos a 0,40.
+    \item El último tramo de la ruta es la cabeza del nombre del dominio.
+    \item El verbo HTTP es el mismo, el Jaccard del recurso llega al menos a 0,25 y esa cabeza coincide.
+  \end{itemize}
+
+  \vspace{0.15em}
+  El esquema no abre la puerta. Entre las que pasan, la asignación húngara de peso máximo deja cada operación del contrato con a lo sumo un behavior. El peso es el E de ese par. El algoritmo está escrito en \texttt{matching.py}. Quien no recibe par entra en E como 0.
+\end{frame}
+
+\begin{frame}{Qué entra en E y en C}
+  E de un par es una suma. Los seis pesos están en \texttt{protocol.yml}, suman uno y no salen de etiquetas.
+
+  \vspace{0.35em}
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    Pieza & Recurso & Acción & Ruta & Verbo & Profundidad & Esquema \\
+    \midrule
+    Peso & 0,25 & 0,10 & 0,20 & 0,15 & 0,15 & 0,15 \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.45em}
+  El verbo vale 1 si es el mismo, 0,5 si los dos son de lectura o los dos de escritura, y 0 si no. La acción vale 1 si el primer término del \texttt{operationId} cae en la misma familia, y 0 si no. E del archivo es la media de esas notas, ceros incluidos.
+
+  \vspace{0.35em}
+  C es otra fracción: de las etiquetas CR y BQ del dominio, cuántas recibieron al menos un par. El S léxico, media de Jaccard y del coseno TF-IDF, se calcula aquí y no entra al AlignmentScore.
+\end{frame}
+
+\begin{frame}{semantic.py y protocol.py}
+  \texttt{semantic.py} calcula el S oficial. Carga MiniLM, \texttt{paraphrase-multilingual-MiniLM-L12-v2}, ya entrenado y sin ajuste. Normaliza los vectores y el coseno es el producto punto. Solo corre sobre los pares que la puerta ya cerró. Si no hay pares, no corre. No abre ni cierra pares.
+
+  \vspace{0.5em}
+  \texttt{protocol.py} no calcula un parecido. Lee \texttt{protocol.yml} y cierra el número:
+  \[
+    \mathrm{AlignmentScore}=\frac{S+E+C}{3}
+  \]
+  Los cortes 0,80, 0,60 y 0,40 ponen Alta, Media, Baja o Nula. Esos números no están escritos en el código. De los 242 dominios se informa el de mayor E.
+\end{frame}
+
+\begin{frame}{Los niveles son convención}
+  \begin{columns}[c]
+    \begin{column}{0.46\textwidth}
+      \begin{tabular}{@{}ll@{}}
+        \toprule
+        Nivel & AlignmentScore \\
+        \midrule
+        Alta & 0,80 o más \\
+        Media & 0,60 a 0,79 \\
+        Baja & 0,40 a 0,59 \\
+        Nula & menor que 0,40 \\
+        \bottomrule
+      \end{tabular}
+
+      \vspace{0.8em}
+      Los cortes se fijaron antes de la muestra M1. M1 no se usó para moverlos.
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      Dos juegos de pesos, $(0{,}50,\ 0{,}30,\ 0{,}20)$ y $(0{,}20,\ 0{,}50,\ 0{,}30)$, no reemplazan el tercio oficial.
+
+      \vspace{0.5em}
+      En el dominio informado, cinco archivos cambian de nivel. T1 a T14 siguen en Nula.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{El corpus, por nivel}
+  \vspace{-0.4em}
+  \begin{center}
+    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{grafico-niveles.pdf}
+  \end{center}
+  \vspace{-0.6em}
+  {\footnotesize Nula se parte en dos: 33 archivos no abren ningún par. La trama es el archivo que no firma.}
+\end{frame}
+
+\begin{frame}{Los tres que salen de Nula}
+  \small
+  \begin{tabular}{@{}p{0.30\textwidth}p{0.22\textwidth}rrp{0.16\textwidth}@{}}
+    \toprule
+    Archivo & Dominio & S & E & Nivel \\
+    \midrule
+    Baréin, pagos, parte II\\ 16 operaciones, 10 pares & StandingOrder & 0,54 & 0,28 & Media, 0,61 \\
+    Reino Unido, pagos\\ 41 operaciones, 10 pares & StandingOrder & 0,58 & 0,11 & Baja, 0,56 \\
+    openFinance, XPIS\\ 21 operaciones, 6 pares & PaymentOrder Initiation & 0,51 & 0,15 & Baja, 0,55 \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.7em}
+  En los tres, C es 1,00. S es MiniLM. El YAML de openFinance no se reproduce en la tesis. El score sí está.
+
+  \vspace{0.35em}
+  \footnotesize
+  Baréin pasa de 0,60 porque E es 0,28. En el Reino Unido, un MiniLM de 0,58 no saca el archivo de Baja: E es 0,11 y los tres pesos son iguales.
+\end{frame}
+
+\begin{frame}{De los que abren un par, tres pasan 0,40}
+  \vspace{-0.6em}
+  \begin{center}
+    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{grafico-scores.pdf}
+  \end{center}
+  \vspace{-0.7em}
+  {\footnotesize Los otros 33 firmados quedan en 0 y no entran. Las líneas son los cortes 0,40 y 0,60.}
+\end{frame}
+
+\begin{frame}{Se informa el dominio de mayor E}
+  El score más alto de la tabla puede no ser el que se informa.
+
+  \vspace{0.45em}
+  \small
+  \begin{tabular}{@{}p{0.34\textwidth}p{0.30\textwidth}p{0.28\textwidth}@{}}
+    \toprule
+    Archivo & Se informa & No se informa \\
+    \midrule
+    Reino Unido, cuentas & VirtualAccount, 0,33 & DirectDebit, 0,38 \\
+    Baréin, cuentas & VirtualAccount, 0,31 & StandingOrder, 0,55 \\
+    openFinance, AIS & SavingsAccount, 0,36 & InvestmentAccount, 0,48 \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.7em}
+  En los tres, el dominio que queda fuera tiene más AlignmentScore y menos E. La regla es la de mayor E.
+\end{frame}
+
+\begin{frame}{T1 a T14 responden otra pregunta}
+  Ahí el dominio ya viene fijado. No es el que el procedimiento elige. Las catorce filas quedan en Nula.
+
+  \vspace{0.35em}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      En T1, cuentas del Reino Unido contra SavingsAccount:
+      \begin{itemize}
+        \item 3 pares de 29 operaciones
+        \item S MiniLM 0,61
+        \item E 0,06 \quad C 0,30
+        \item AlignmentScore 0,32, Nula
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      El mismo archivo de pagos del Reino Unido:
+      \begin{itemize}
+        \item Fijado a PaymentOrderInitiation: 0 pares, score 0
+        \item Elegido por E: StandingOrder, 0,56, Baja
+      \end{itemize}
+      \vspace{0.4em}
+      La ruta termina en \texttt{payment}, no en \texttt{initiation}. Por eso T3, T5, T8, T12 y T14 no abren ese dominio.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{La tipología se lee en los pares}
+  No es un cuarto score. Sobre el dominio informado, los 61 archivos firmados se cuentan así. Un archivo puede entrar en más de una barra.
+
+  \vspace{-0.2em}
+  \begin{center}
+    \includegraphics[width=0.92\textwidth,height=0.62\textheight,keepaspectratio]{grafico-tipos.pdf}
+  \end{center}
+  \vspace{-0.3em}
+  {\footnotesize Estructural: 61. Semántica: 17. Modelado: 13. REST / contrato: 7. Los 33 sin par son solo estructurales.}
+\end{frame}
+
+\begin{frame}{M1 no valida el AlignmentScore}
+  El 4 de diciembre, Junior Sanchez Encalada y Daniel Olano Burga etiquetaron 73 filas. La pregunta era si las dos operaciones hablan del mismo recurso de negocio. Alex y Dennis no etiquetaron esa muestra. La hoja no mostraba scores.
+
+  \vspace{0.4em}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Especialista & Precisión & Recall & F1 \\
+    \midrule
+    Junior Sanchez Encalada & 0,8750 & 0,7368 & 0,8000 \\
+    Daniel Olano Burga & 0,8750 & 0,8235 & 0,8485 \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.55em}
+  Acuerdan en 59 de 73. Kappa 0,51. No comparten falsos positivos ni falsos negativos. No se promedian los dos F1.
+
+  \vspace{0.25em}
+  \footnotesize
+  El F1 único no está: 14 filas esperan al asesor, que sigue por designar.
+\end{frame}
+
+\begin{frame}{Lo que este resultado no dice}
+  \begin{itemize}
+    \item Un nivel no es un dictamen de negocio. Baja y Nula no se extienden de un archivo a otro.
+    \item Payments NZ, Baréin, Chequia, Nebras y openFinance están en internet. Eso alcanza para consultarlos y calcular el score. El PDF no reproduce esos YAML. BIAN es Apache-2.0.
+    \item No hay YAML de un banco emisor, ni despliegue, ni VAN, ni TIR.
+    \item No hay desviación, intervalo ni prueba de significancia. No los calculamos.
+  \end{itemize}
+
+  \vspace{0.6em}
+  El corpus ya pasó. Un archivo nuevo entra por el mismo comando:
+
+  \vspace{0.3em}
+  \centering
+  \texttt{python corpus/evaluate\_contract.py} \quad y la ruta del YAML.
+\end{frame}
+
+\begin{frame}{Para la sustentación}
+  \begin{enumerate}
+    \item Hay un procedimiento: un OpenAPI entra y sale un dominio, un score y un nivel.
+    \item El corpus público ya pasó. De 61 archivos con score, uno es Media, dos son Baja y 58 son Nula.
+    \item Casi todo queda en Nula porque E pesa igual que S. Un MiniLM alto no compensa una correspondencia estructural baja.
+    \item T1 a T14 fijan el dominio de antemano. Esa pregunta también queda en Nula.
+    \item M1 da dos lecturas externas. No cierra un F1 único ni valida el AlignmentScore.
+  \end{enumerate}
+\end{frame}
+
+\end{document}
