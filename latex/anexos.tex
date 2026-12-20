@@ -31,10 +31,10 @@ Otra persona clona este repositorio.
 \begin{lstlisting}
 git clone https://github.com/denniskano/tesis-bank-api-bian.git
 cd tesis-bank-api-bian
-python corpus/run_corpus.py
-python corpus/evaluate_contract.py corpus --output resultados/evaluacion/corpus
+python src/corpus/run_corpus.py
+python src/corpus/evaluate_contract.py corpus --output resultados/evaluacion/corpus
 \end{lstlisting}
 
-Python 3.11 o superior. Hacen falta PyYAML, sentence-transformers y numpy. La primera vez, la corrida descarga MiniLM. \path{run_corpus.py} deja T1 a T14, con el dominio fijado, en \path{resultados/INFORME.md}. \path{evaluate_contract.py} acepta un YAML, varios, o una carpeta. Informa, para cada archivo que firma, el Service Domain de mayor E. El JSON de \path{resultados/evaluacion/corpus/} es el de ese comando sobre \path{corpus/}. La tabla de cada archivo está en el capítulo III. Un archivo nuevo entra por el mismo comando, con su ruta.
+Python 3.11 o superior. Hacen falta PyYAML, sentence-transformers y numpy. La primera vez, la corrida descarga MiniLM. \path{src/corpus/run_corpus.py} deja T1 a T14, con el dominio fijado, en \path{resultados/INFORME.md}. \path{src/corpus/evaluate_contract.py} acepta un YAML, varios, o una carpeta. Informa, para cada archivo que firma, el Service Domain de mayor E. El JSON de \path{resultados/evaluacion/corpus/} es el de ese comando sobre \path{corpus/}. La tabla de cada archivo está en el capítulo III. Un archivo nuevo entra por el mismo comando, con su ruta.
 
 \input{anexos-plan}

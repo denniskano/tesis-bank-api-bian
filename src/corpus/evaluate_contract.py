@@ -8,9 +8,9 @@ averaged. There are no labels, no F1 and no kappa.
 
 From the thesis root:
 
-  python corpus/evaluate_contract.py contract.yaml
-  python corpus/evaluate_contract.py accounts.yaml payments.yaml
-  python corpus/evaluate_contract.py contract.yaml --domain SavingsAccount.yaml
+  python src/corpus/evaluate_contract.py contract.yaml
+  python src/corpus/evaluate_contract.py accounts.yaml payments.yaml
+  python src/corpus/evaluate_contract.py contract.yaml --domain SavingsAccount.yaml
 """
 from __future__ import annotations
 

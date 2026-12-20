@@ -849,7 +849,7 @@ def report_markdown(oe1: dict, scores: list[dict]) -> str:
         "",
         "1. MiniLM scores the pairs the gate already closed.",
         "2. The typology is read from those pairs. It is not a fourth score.",
-        "3. Do not score every file against every Service Domain from this closure script. The thesis command is evaluate_contract.py.",
+        "3. Do not score every file against every Service Domain from this closure script. The thesis command is src/corpus/evaluate_contract.py.",
         "",
     ]
     return "\n".join(lines)

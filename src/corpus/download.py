@@ -15,8 +15,8 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
-TESIS = ROOT.parent
+TESIS = Path(__file__).resolve().parents[2]
+ROOT = TESIS / "corpus"
 PILOTO_OFB = TESIS.parent / "piloto-bank-api-bian" / "data" / "contract"
 FECHA = "2026-12-02"
 UA = {"User-Agent": "grupo10-tesis-corpus"}

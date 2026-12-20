@@ -9,7 +9,7 @@ Open Finance Brasil no se volvió a bajar. `open-finance-brasil/` es la copia de
 Cada carpeta es una fuente. `manifiesto.json` guarda la versión, la URL, el SHA-256 y lo que falló. Para repetir la descarga:
 
 ```bash
-python3 corpus/download.py
+python3 src/corpus/download.py
 ```
 
 ## Qué quedó fijo
@@ -35,16 +35,16 @@ FDX y CBI Globe piden cuenta. Los PDF no entran al parser. De Australia no se co
 
 Payments NZ, Baréin, Chequia, Nebras y openFinance están publicados en internet. Eso alcanza para consultarlos y calcular el score. No autoriza pegar el YAML en la tesis ni volver a publicarlo. Payments NZ no cierra la licencia en su README. El YAML de Baréin dice `TBC-licence`. Chequia no la declara. Nebras es un repositorio comunitario, no el de CBUAE. openFinance se bajó, sin cuenta, de carpetas `licenceRestricted`.
 
-El código está en `src/alignment/`. `config/process.yml` dice qué archivos entran y en qué orden se informa el dominio. Los pesos, las puertas y los cortes están en `config/protocol.yml`.
+El cálculo está en `src/alignment/`. Los comandos están en `src/corpus/`. La hoja M1 se arma con `src/etiquetado/build_sample.py`. `config/process.yml` dice qué archivos entran y en qué orden se informa el dominio. Los pesos, las puertas y los cortes están en `config/protocol.yml`.
 
 ## Evaluar un contrato
 
 Desde la raíz de la tesis, con un Python que tenga PyYAML y, para S MiniLM, `sentence-transformers`. Uno o más YAML o JSON. Cada archivo se firma y se puntúa con el protocolo 2 contra la referencia pinneada. El resultado informa el Service Domain de mayor E y su AlignmentScore. S MiniLM no abre pares. Varios archivos no se promedian. No hay F1 ni kappa.
 
 ```bash
-python corpus/evaluate_contract.py contract.yaml
-python corpus/evaluate_contract.py accounts.yaml payments.yaml
-python corpus/evaluate_contract.py contract.yaml --domain SavingsAccount.yaml
+python src/corpus/evaluate_contract.py contract.yaml
+python src/corpus/evaluate_contract.py accounts.yaml payments.yaml
+python src/corpus/evaluate_contract.py contract.yaml --domain SavingsAccount.yaml
 ```
 
 Si el archivo es Swagger 2, el parser no lo firma y el informe lo dice. Los 16 YAML de BIAN sin operaciones no entran al recorrido.

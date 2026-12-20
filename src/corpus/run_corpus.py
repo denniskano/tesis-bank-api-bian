@@ -3,7 +3,7 @@
 
 The parser and the score live in this repository. There are no labels, no F1
 and no kappa. A contract that is not in that list is scored with
-evaluate_contract.py.
+src/corpus/evaluate_contract.py.
 """
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-TESIS = Path(__file__).resolve().parents[1]
+TESIS = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(TESIS / "src"))
 
 from alignment.matching import (  # noqa: E402

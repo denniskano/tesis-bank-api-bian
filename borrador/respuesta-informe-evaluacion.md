@@ -1,6 +1,6 @@
 # Respuesta al informe del 27 de noviembre de 2026
 
-Esta nota responde al informe del 27 de noviembre sobre el borrador del 21 de noviembre. El borrador del 5 de diciembre la sustituye. El resultado oficial es la corrida de `corpus/evaluate_contract.py`: 67 archivos en las carpetas, 61 firmados, uno en Media, dos en Baja y 58 en Nula. T1 a T14 responden la pregunta con el dominio fijado, y se regeneran con `corpus/run_corpus.py`. I1 a I6 no están en la tesis. No adjuntar esta nota como si describiera el PDF actual.
+Esta nota responde al informe del 27 de noviembre sobre el borrador del 21 de noviembre. El borrador del 5 de diciembre la sustituye. El resultado oficial es la corrida de `src/corpus/evaluate_contract.py`: 67 archivos en las carpetas, 61 firmados, uno en Media, dos en Baja y 58 en Nula. T1 a T14 responden la pregunta con el dominio fijado, y se regeneran con `src/corpus/run_corpus.py`. I1 a I6 no están en la tesis. No adjuntar esta nota como si describiera el PDF actual.
 
 Grupo 10. Alex Mancilla Antay y Dennis Jack Paitan Cano. Asesor: por designar.
 
@@ -139,11 +139,11 @@ En la corrida del 6 de noviembre las propiedades se cuentan en `properties` dire
 
 En el protocolo 2, la bolsa de esquema que entra al peso schema de E recorre `$ref`, `allOf` y objetos en línea. Esa bolsa no modifica el conteo OE1. La firma del 5 de diciembre, 64 de 70, sigue pidiendo propiedades directas. Esos 70 son los 67 de las carpetas más los tres dominios que T1 a T14 fijan.
 
-Sale de `corpus/run_corpus.py` y de `resultados/INFORME.md`.
+Sale de `src/corpus/run_corpus.py` y de `resultados/INFORME.md`.
 
 ## Alcance
 
-El resultado oficial es el del 5 de diciembre de 2026. `corpus/evaluate_contract.py` recorrió las 67 carpetas del corpus contra los 242 Service Domains firmados e informó el de mayor E. Firman 61. Uno queda en Media, dos en Baja y 58 en Nula. Ninguno llega a Alta. T1 a T14, en `resultados/matching_v2/`, responden otra pregunta: el dominio ya viene fijado, y las catorce filas quedan en Nula. La firma 64 de 70 de `resultados/INFORME.md` suma esos 61 y los tres dominios que T1 a T14 fijan. I1 a I6 no están en la tesis y no son ese resultado.
+El resultado oficial es el del 5 de diciembre de 2026. `src/corpus/evaluate_contract.py` recorrió las 67 carpetas del corpus contra los 242 Service Domains firmados e informó el de mayor E. Firman 61. Uno queda en Media, dos en Baja y 58 en Nula. Ninguno llega a Alta. T1 a T14, en `resultados/matching_v2/`, responden otra pregunta: el dominio ya viene fijado, y las catorce filas quedan en Nula. La firma 64 de 70 de `resultados/INFORME.md` suma esos 61 y los tres dominios que T1 a T14 fijan. I1 a I6 no están en la tesis y no son ese resultado.
 
 Sale de `resultados/evaluacion/corpus/INFORME.md` y de `resultados/INFORME.md`.
 
@@ -171,9 +171,9 @@ El pipeline lee OpenAPI 3 y los YAML de BIAN. No está conectado a un core banca
 
 No hay datos de clientes. El riesgo que sí existe es de licencia y de custodia de los YAML públicos. BIAN v14 en este repositorio es el release 14.0.0, commit `b58bf4c`, Apache-2.0. Nueva Zelanda y Baréin no tienen la licencia cerrada. Chequia no la declara. Nebras es un repositorio comunitario, no el de CBUAE. openFinance del Berlin Group se bajó de carpetas `licenceRestricted` y no se redistribuye hasta leer la licencia. Por eso T6, T7 y T8 no están en la tabla de arriba. FDX y CBI Globe piden cuenta y no entraron.
 
-La salida sirve a quien revisa un contrato antes de mapearlo a un Service Domain. No describimos roles, adopción ni un plan de cambio. T1 a T14 se repiten con `corpus/run_corpus.py`. El corpus, con `corpus/evaluate_contract.py`. El score de un archivo no se extiende al de otro.
+La salida sirve a quien revisa un contrato antes de mapearlo a un Service Domain. No describimos roles, adopción ni un plan de cambio. T1 a T14 se repiten con `src/corpus/run_corpus.py`. El corpus, con `src/corpus/evaluate_contract.py`. El score de un archivo no se extiende al de otro.
 
-Sale de `corpus/README.md` y de `corpus/evaluate_contract.py`.
+Sale de `corpus/README.md` y de `src/corpus/evaluate_contract.py`.
 
 ## Estilo
 

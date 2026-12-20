@@ -5,7 +5,7 @@ from pathlib import Path
 
 import yaml
 
-TESIS = Path(__file__).resolve().parents[1]
+TESIS = Path(__file__).resolve().parents[2]
 
 
 def start(path: Path | None = None) -> dict:

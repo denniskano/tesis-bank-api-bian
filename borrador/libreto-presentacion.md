@@ -136,10 +136,16 @@ Esta lámina es el mismo recorrido de la figura de arquitectura de la tesis, en 
 
 Señalar el documento. Es un YAML o un JSON. Puede ser un archivo o una carpeta.
 
-Señalar la línea de comandos. Las dos cajas llaman a la misma función, `score_against`, que vive en `src/alignment`.
+Señalar la línea de comandos. Los dos programas están en `src/corpus`. Los dos llaman a `score_against`, que está en `src/corpus/run_corpus.py`. El cálculo de la puerta, el húngaro y MiniLM sigue en `src/alignment`.
 
-- `evaluate_contract.py` es el procedimiento. Recorre los 242 Service Domains e informa el de mayor E.
-- `run_corpus.py` no recorre los 242. Usa el dominio que ya está escrito en `process.yml`. Eso es T1 a T14.
+- `src/corpus/evaluate_contract.py` es el procedimiento. Recorre los 242 Service Domains e informa el de mayor E.
+- `src/corpus/run_corpus.py` no recorre los 242. Usa el dominio que ya está escrito en `process.yml`. Eso es T1 a T14.
+
+Al señalar «informa el de mayor E», decir cómo se elige. `score_against` corre una vez por cada Service Domain firmado. En cada corrida la puerta arma los pares, el húngaro asigna, y E de ese dominio es la media de la nota de cada operación del contrato. La operación sin par entra como cero. S y C se calculan en la misma corrida, y el AlignmentScore es la media de los tres. Esos tres no eligen el dominio.
+
+De las 242 corridas se descartan las que no abrieron ningún par. Entre las que sí abrieron, se ordena por E de mayor a menor. El primero de esa lista es el dominio informado. Si dos dominios empatan en E, gana el de mayor AlignmentScore. Si empatan en E y en AlignmentScore, el informe se queda con los dos. Después, si todavía hay empate, se mira el número de pares y, al final, el nombre.
+
+Un dominio puede tener más AlignmentScore y quedar fuera. En cuentas del Reino Unido, DirectDebit llega a 0,38 y VirtualAccount a 0,33. Se informa VirtualAccount, porque su E es mayor. Si ningún dominio abre un par, no hay a quién informar y el score del archivo es 0. Eso les pasa a 33 de los 61 firmados.
 
 `process.yml` es el cilindro de la derecha. Ahí están las carpetas del corpus y el dominio fijado. `protocol.yml` no está en ese cilindro: lo lee `protocol.py`, abajo a la derecha. Ahí viven la puerta, los pesos de E, la fórmula y los cortes. No están escritos en el código.
 
@@ -342,7 +348,7 @@ Eso no valida el AlignmentScore. M1 juzga filas de operaciones. El score juzga u
 El corpus de esta tesis ya pasó. Un archivo nuevo entra por el mismo comando:
 
 ```bash
-python corpus/evaluate_contract.py
+python src/corpus/evaluate_contract.py
 ```
 
 y la ruta del YAML.

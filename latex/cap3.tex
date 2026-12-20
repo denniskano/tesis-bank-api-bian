@@ -1,6 +1,6 @@
 \chapter{Propuesta y desarrollo de la solución}
 
-Los números de este capítulo salen de dos corridas del 5 de diciembre de 2026. A las 04:50:49 UTC, \path{corpus/run_corpus.py} puntuó T1 a T14 con el dominio fijado en \path{config/process.yml}. A las 05:40:34 UTC, \path{corpus/evaluate_contract.py} puntuó cada archivo de esas carpetas contra los 242 Service Domains firmados e informó el de mayor E. Esa segunda corrida es el procedimiento: entra un OpenAPI, o varios, y sale el dominio, el AlignmentScore y el nivel. Varios archivos no se promedian. El informe está en \path{resultados/evaluacion/corpus/INFORME.md}.
+Los números de este capítulo salen de dos corridas del 5 de diciembre de 2026. A las 04:50:49 UTC, \path{src/corpus/run_corpus.py} puntuó T1 a T14 con el dominio fijado en \path{config/process.yml}. A las 05:40:34 UTC, \path{src/corpus/evaluate_contract.py} puntuó cada archivo de esas carpetas contra los 242 Service Domains firmados e informó el de mayor E. Esa segunda corrida es el procedimiento: entra un OpenAPI, o varios, y sale el dominio, el AlignmentScore y el nivel. Varios archivos no se promedian. El informe está en \path{resultados/evaluacion/corpus/INFORME.md}.
 
 \section{Presentación de la propuesta de solución}
 
@@ -12,7 +12,7 @@ El objetivo general pide un número por par contrato $\times$ dominio. La propue
   \item MiniLM recalcula solo S, sobre los pares que el paso anterior ya cerró. E y C no se tocan. MiniLM no abre ni cierra pares.
 \end{enumerate}
 
-\path{corpus/evaluate_contract.py} firma el archivo. Si firma, calcula S, E, C y el AlignmentScore contra cada Service Domain de la referencia que tiene operaciones y que el parser firmó. Informa el de mayor E. Si empatan E y el AlignmentScore, informa los dos. El nivel sale de ese score. No sale del score más alto de la tabla: un dominio puede puntuar más y no informarse, si su E es menor. No promedia varios archivos. No hay YAML de un banco emisor. No entrenamos un clasificador.
+\path{src/corpus/evaluate_contract.py} firma el archivo. Si firma, calcula S, E, C y el AlignmentScore contra cada Service Domain de la referencia que tiene operaciones y que el parser firmó. Informa el de mayor E. Si empatan E y el AlignmentScore, informa los dos. El nivel sale de ese score. No sale del score más alto de la tabla: un dominio puede puntuar más y no informarse, si su E es menor. No promedia varios archivos. No hay YAML de un banco emisor. No entrenamos un clasificador.
 
 \begin{table}[ht]
   \centering
@@ -35,7 +35,7 @@ El objetivo general pide un número por par contrato $\times$ dominio. La propue
 
 \subsection{El código, de punta a punta}
 
-El desarrollo cabe en cuatro módulos. \path{src/alignment/parser.py} lee el archivo. \path{src/alignment/matching.py} arma los pares y calcula E, el S léxico y C. \path{src/alignment/semantic.py} calcula el coseno MiniLM. \path{src/alignment/protocol.py} lee \path{config/protocol.yml}: la puerta, los pesos de E, la fórmula y los niveles. \path{config/process.yml} lista las carpetas del corpus, la referencia BIAN y, para T1 a T14, el dominio fijado.
+El cálculo cabe en cuatro módulos. Los comandos están en \path{src/corpus/}. \path{src/etiquetado/build_sample.py} arma la hoja M1 y no calcula el score. \path{src/alignment/parser.py} lee el archivo. \path{src/alignment/matching.py} arma los pares y calcula E, el S léxico y C. \path{src/alignment/semantic.py} calcula el coseno MiniLM. \path{src/alignment/protocol.py} lee \path{config/protocol.yml}: la puerta, los pesos de E, la fórmula y los niveles. \path{config/process.yml} lista las carpetas del corpus, la referencia BIAN y, para T1 a T14, el dominio fijado.
 
 \begin{figure}[ht]
   \centering
@@ -53,11 +53,11 @@ La figura~\ref{fig:componentes} abre esos cuatro módulos. Ahí está la librer�
   \label{fig:componentes}
 \end{figure}
 
-La entrada es \path{corpus/evaluate_contract.py}. Acepta un archivo, varios, o una carpeta. \texttt{expand} junta los \texttt{.yaml}, \texttt{.yml} y \texttt{.json}, y no mete en esa lista nada que esté bajo la carpeta de BIAN. La referencia es el pin \texttt{b58bf4c}: 258 YAML, 242 con operaciones firmadas. Los 16 sin operaciones no entran al score.
+La entrada es \path{src/corpus/evaluate_contract.py}. Acepta un archivo, varios, o una carpeta. \texttt{expand} junta los \texttt{.yaml}, \texttt{.yml} y \texttt{.json}, y no mete en esa lista nada que esté bajo la carpeta de BIAN. La referencia es el pin \texttt{b58bf4c}: 258 YAML, 242 con operaciones firmadas. Los 16 sin operaciones no entran al score.
 
-Cada archivo pasa por \texttt{process\_file}. El parser recorre \texttt{paths}, se queda con los verbos del protocolo y arma una fila por operación: ruta, verbo, \texttt{operationId}, tags, parámetros, cuerpo y respuesta. Los esquemas salen de \texttt{components}. \texttt{load}, en \path{corpus/run_corpus.py}, compara esa extracción con lo que el archivo declara. Firma si hay operaciones, el archivo no es Swagger 2 con modelos en \texttt{definitions}, las operaciones y los esquemas coinciden con el conteo declarado, las propiedades directas coinciden, y no queda un \texttt{\$ref} sin definición. Si no firma, el informe lo dice y ese archivo no tiene score.
+Cada archivo pasa por \texttt{process\_file}. El parser recorre \texttt{paths}, se queda con los verbos del protocolo y arma una fila por operación: ruta, verbo, \texttt{operationId}, tags, parámetros, cuerpo y respuesta. Los esquemas salen de \texttt{components}. \texttt{load}, en \path{src/corpus/run_corpus.py}, compara esa extracción con lo que el archivo declara. Firma si hay operaciones, el archivo no es Swagger 2 con modelos en \texttt{definitions}, las operaciones y los esquemas coinciden con el conteo declarado, las propiedades directas coinciden, y no queda un \texttt{\$ref} sin definición. Si no firma, el informe lo dice y ese archivo no tiene score.
 
-Si firma, \texttt{evaluate\_file} llama a \texttt{score\_against} una vez por cada Service Domain firmado. Esa función es la misma que usa \path{corpus/run_corpus.py} cuando el dominio ya viene escrito en \path{config/process.yml}. El orden dentro de \texttt{score\_against} es este.
+Si firma, \texttt{evaluate\_file} llama a \texttt{score\_against} una vez por cada Service Domain firmado. Esa función es la misma que usa \path{src/corpus/run_corpus.py} cuando el dominio ya viene escrito en \path{config/process.yml}. El orden dentro de \texttt{score\_against} es este.
 
 \begin{enumerate}
   \item \texttt{annotate\_schemas} cuelga de cada operación la bolsa de propiedades. Esa bolsa sigue \texttt{\$ref}, \texttt{allOf} y los objetos en línea. No cambia el conteo de la firma.
@@ -451,7 +451,7 @@ Un equipo de arquitectura puede leer el nivel como una señal del instrumento. N
 
 \section{Estimación del impacto de la solución}
 
-No estimamos VAN, TIR, ROI ni un costo evitado. El plazo del anexo es cinco meses. Las licencias y el despliegue salen a cero soles. «Reducir retrabajo» no es un ahorro medido. No hay despliegue en un banco. No declaramos TRL. No medimos minutos de corrida ni el hardware. No hay plan de mantenimiento con responsables. La corrida está en el equipo de los autores. El S léxico no usa GPU. La primera vez, MiniLM se descarga. T1 a T14 se regeneran con \path{corpus/run_corpus.py}. El informe del corpus, cada archivo contra los 242 dominios, se regenera con \path{corpus/evaluate_contract.py}.
+No estimamos VAN, TIR, ROI ni un costo evitado. El plazo del anexo es cinco meses. Las licencias y el despliegue salen a cero soles. «Reducir retrabajo» no es un ahorro medido. No hay despliegue en un banco. No declaramos TRL. No medimos minutos de corrida ni el hardware. No hay plan de mantenimiento con responsables. La corrida está en el equipo de los autores. El S léxico no usa GPU. La primera vez, MiniLM se descarga. T1 a T14 se regeneran con \path{src/corpus/run_corpus.py}. El informe del corpus, cada archivo contra los 242 dominios, se regenera con \path{src/corpus/evaluate_contract.py}.
 
 El pipeline lee OpenAPI 3 y los YAML de BIAN. No está conectado a un core bancario ni a un catálogo en producción. No hay datos de clientes. BIAN v14 en este repositorio es el release 14.0.0, commit \texttt{b58bf4c}, Apache-2.0. Payments NZ, Baréin, Chequia, Nebras y openFinance están publicados en internet. Eso alcanza para consultar el archivo y calcular el score. No autoriza, por sí solo, pegar el YAML en esta tesis ni volver a publicarlo. El PDF informa el nombre del archivo, el dominio y el AlignmentScore, y no reproduce esos cinco YAML. Payments NZ no cierra la licencia en su README. El YAML de Baréin dice \texttt{TBC-licence}. Chequia no declara licencia. Nebras es un repositorio comunitario, no el de CBUAE. openFinance se bajó, sin cuenta, de carpetas \texttt{licenceRestricted}. FDX y CBI Globe piden cuenta y no entraron. La salida sirve a quien revisa un contrato antes de mapearlo a un Service Domain. No describimos roles, adopción ni un plan de cambio.
 
