@@ -65,7 +65,7 @@ El objetivo de más arriba, el del sector, es otro: que un equipo de arquitectur
   \item[OE1.] Normalizar el contrato y el dominio a una fila por operación: ruta, verbo, \texttt{operationId}, esquema y texto.
   \item[OE2.] Emparejar operaciones de forma estructural, en bloque, y calcular E.
   \item[OE3.] Calcular S sobre esos pares. Hay un S léxico y un S con MiniLM. El segundo no se ajusta con datos nuestros.
-  \item[OE4.] Integrar S, E y C en el AlignmentScore y asignar el nivel. Precisión, recall y F1 quedaron en dos lecturas de M1. El kappa es 0,51. El F1 único no está.
+  \item[OE4.] Integrar S, E y C en el AlignmentScore y asignar el nivel. Precisión, recall y F1 quedaron en dos lecturas de M1. El kappa es 0,51. Un tercer especialista resolvió las 14 filas en desacuerdo. El F1 de esas 73 filas es 0,7059.
 \end{description}
 
 \begin{table}[H]
@@ -89,7 +89,7 @@ El objetivo de más arriba, el del sector, es otro: que un equipo de arquitectur
 
 H1 a H4, en la sección de hipótesis de trabajo, son proposiciones de diseño. Dicen cómo esperamos que se comporte el instrumento. No son hipótesis estadísticas y no las contrastamos con una prueba. El artefacto es el modelo S, E y C: investigación tecnológica, de diseño. No encuestamos a nadie. Otra persona puede correr el procedimiento.
 
-Lo que sí contrastamos, el 4 de diciembre de 2026, es el veredicto de dos especialistas contra la asignación del protocolo 2, en 73 filas de la muestra M1. No contrastamos los cortes de nivel. No contrastamos el AlignmentScore de T1 a T14.
+Lo que sí contrastamos, el 4 de diciembre de 2026, es el veredicto de dos especialistas contra la asignación del protocolo 2, en 73 filas de la muestra M1. El 20 de diciembre un tercer especialista resolvió las 14 filas en las que esos dos no coincidían. No contrastamos los cortes de nivel. No contrastamos el AlignmentScore de T1 a T14.
 
 Cinco pasos. Primero se fija el modelo: entradas, S, E, C, la media de los tres y los cortes de nivel. Esos cortes (0,80 / 0,60 / 0,40) son convención de diseño. No salen de etiquetas. Segundo, se adquiere el YAML y se deja en tabla: operación, ruta, verbo, esquema, texto. No armamos grafo ni RDF. Tercero, la asignación estructural en bloque. Cuarto, el S, léxico y luego MiniLM, sobre los pares que el tercero congeló. Quinto, C y el AlignmentScore.
 
@@ -97,8 +97,8 @@ El corpus de la tesis son los contratos públicos del capítulo III. El 5 de dic
 
 La población es cualquier par OpenAPI bancario $\times$ Service Domain. Los YAML salen de los repositorios públicos de cada estándar y de \texttt{bian-official/public}, release 14.0.0, commit \texttt{b58bf4c}. No hay datos de clientes. No hay YAML de un banco emisor. El especialista recibió la hoja en blanco. No recibió scores ni la clave del equipo. openFinance del Berlin Group no entró a M1: la licencia no está leída. No hay un comité de ética en este trabajo.
 
-Etiquetamos por separado, según el recurso de negocio, no según el verbo. Junior Sanchez Encalada y Daniel Olano Burga lo hicieron el 4 de diciembre de 2026. Alex y Dennis no etiquetaron esa muestra. Si no coinciden, adjudica el asesor. El asesor sigue por designar. Hay dos F1 y un kappa. No hay F1 único: 14 filas siguen abiertas.
+Etiquetamos por separado, según el recurso de negocio, no según el verbo. Junior Sanchez Encalada y Daniel Olano Burga lo hicieron el 4 de diciembre de 2026. Alex y Dennis no etiquetaron esa muestra. Coinciden en 59 de 73 filas. Las 14 en desacuerdo las resolvió un tercer especialista, Diomedes Pablo Alejando. La hoja es \path{etiquetado/desacuerdos-m1-resuelto.xlsx}. El asesor sigue por designar. Hay dos F1, un kappa y, después de esa resolución, un F1 de 0,7059. No promediamos 0,8000 y 0,8485.
 
-El despliegue, el \textit{fuzzing} y la latencia no entran. Tampoco usamos el contrato como entrada de una prueba \cite{Ehsan2022,Golmohammadi2024}. FDX existe para Estados Unidos y Canadá, y el YAML no se baja sin registro.
+El despliegue en un banco, el \textit{fuzzing} y la latencia no entran. La interfaz local del capítulo III envuelve el protocolo 2 y no sustituye la corrida del 5 de diciembre. Tampoco usamos el contrato como entrada de una prueba \cite{Ehsan2022,Golmohammadi2024}. FDX existe para Estados Unidos y Canadá, y el YAML no se baja sin registro.
 
 \input{cap1-complemento}

@@ -138,14 +138,14 @@ S léxico y S MiniLM, cada uno en $[0,1]$. Los cortes de coseno 0,45 / 0,55 / 0,
 Los mismos pares de la fase 3. Sin ajuste y sin GPU obligatoria. \\
 5. OE4, P4 &
 No hay un indicador que junte S, E y la cobertura, ni una escala para leerlo. P3, las tipologías, se lee en los pares. No es un quinto score. &
-Calcular C, el AlignmentScore y el nivel. La sensibilidad de los pesos ya está. Hay dos F1 y un kappa. El F1 único espera al asesor. &
-C, el score, el nivel (Alta $\geq 0{,}80$, Media 0,60--0,79, Baja 0,40--0,59, Nula menor que 0,40). Dos F1 y kappa 0,51. El F1 único sigue abierto. &
+Calcular C, el AlignmentScore y el nivel. La sensibilidad de los pesos ya está. Hay dos F1, un kappa y, tras el tercer especialista, F1 0,7059. &
+C, el score, el nivel (Alta $\geq 0{,}80$, Media 0,60--0,79, Baja 0,40--0,59, Nula menor que 0,40). Dos F1, kappa 0,51 y F1 0,7059. &
 Pesos $\alpha$, $\beta$, $\gamma$ &
 Oficial: los tres valen $1/3$. Sensibilidad: $(0{,}50,\ 0{,}30,\ 0{,}20)$ y $(0{,}20,\ 0{,}50,\ 0{,}30)$. &
 AlignmentScore &
 La media de S, E y C se puede clasificar por nivel. &
 C es tags CR/BQ con par sobre tags del dominio. Score $(S+E+C)/3$. En M1, un acierto es una fila asignada marcada coincide. Un falso positivo es una fila asignada marcada no coincide. Un falso negativo es una fila no asignada marcada coincide. &
-Los pesos oficiales son los del número que se reporta. Etiquetamos por recurso de negocio, no por el verbo. El asesor adjudica el desacuerdo. Sigue por designar. \\
+Los pesos oficiales son los del número que se reporta. Etiquetamos por recurso de negocio, no por el verbo. El tercer especialista resolvió el desacuerdo. El asesor sigue por designar. \\
 \end{longtable}
 \end{landscape}
 
@@ -170,7 +170,7 @@ Los pesos oficiales son los del número que se reporta. Etiquetamos por recurso 
     P4 & El indicador por instancia & \S 1.4 y fase 5 \\
     Prototipo & Parser, asignación en bloque y MiniLM. Cada archivo firmado contra los 242 dominios & Capítulo III \\
     Muestra & Las carpetas de \path{config/process.yml}. T1 a T14 fijan el dominio. Fuera: el banco emisor & \S 1.8 y capítulo III \\
-    Etiquetas & Dos F1 (0,8000 y 0,8485) y kappa 0,51. Sin F1 único & \S 1.5 \\
+    Etiquetas & Dos F1 (0,8000 y 0,8485), kappa 0,51 y F1 0,7059 tras el tercer especialista & \S 1.5 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -207,7 +207,7 @@ Los factores de la tabla son los de la corrida del 5 de diciembre, la de los 61 
 \chapter{Diseño factorial}
 \label{anexo:factorial}
 
-El diseño factorial completo no aplica. El producto es el procedimiento y los scores, no un experimento que cruce todas las alternativas. Los factores ya tienen una configuración (anexo anterior). Lo que sí entra es la sensibilidad de los tres pesos. El F1 de M1 es el de cada especialista. No es un F1 único del emparejamiento.
+El diseño factorial completo no aplica. El producto es el procedimiento y los scores, no un experimento que cruce todas las alternativas. Los factores ya tienen una configuración (anexo anterior). Lo que sí entra es la sensibilidad de los tres pesos. El F1 de M1 se lee por especialista y, después de resolver las 14 filas, como 0,7059. Ese F1 no valida el AlignmentScore.
 
 \chapter{Administración del trabajo}
 \label{anexo:admin}
@@ -236,8 +236,8 @@ El plazo de los datos generales es septiembre 2026 a enero 2027. El asesor sigue
   \end{tabular}
 \end{table}
 
-El presupuesto de licencias y de despliegue es cero soles: \LaTeX{}, Python, Zotero y Git. El acceso a IEEE y ACM sale de la matrícula. La impresión, si hace falta, no pasa de 30 soles y la pagan los dos. No hay financiamiento externo. La corrida está en los equipos de los dos. No calculamos VAN, TIR, ROI ni costo evitado.
+El presupuesto de licencias y de despliegue es cero soles: \LaTeX{}, Python, Zotero y Git. El acceso a IEEE y ACM sale de la matrícula. La impresión, si hace falta, no pasa de 30 soles y la pagan los dos. No hay financiamiento externo. La corrida está en los equipos de los dos. La medición del 20 de diciembre de 2026 fue en un Apple M3, 8 núcleos y 16 GB, con Docker de 8 CPU y 7,651 GiB, y tardó 5 minutos y 52 segundos. No calculamos VAN, TIR, ROI ni costo evitado.
 
 Alex lleva los capítulos I y II, la cadena de búsqueda, la brecha y la lectura de los niveles. Jack lleva el prototipo, los capítulos III y IV, y los anexos de operación. El corpus público, las figuras y el etiquetado son de los dos. Cada uno revisa el bloque del otro antes de cerrar el borrador.
 
-El etiquetado externo ya está: dos F1 y un kappa de 0,51. El riesgo que el cronograma deja abierto es la adjudicación. Sin asesor no hay quien resuelva las 14 filas, y sin ese cierre no hay F1 único.
+El etiquetado externo ya está: dos F1, un kappa de 0,51 y, después del tercer especialista, F1 0,7059. El asesor sigue por designar. Esa designación ya no deja abiertas las 14 filas.

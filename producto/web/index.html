@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenAPI alignment with BIAN</title>
+  <link rel="stylesheet" href="vendor/codemirror/codemirror.min.css">
+  <link rel="stylesheet" href="vendor/codemirror/theme/material-darker.min.css">
+  <link rel="stylesheet" href="vendor/codemirror/addon/fold/foldgutter.min.css">
+  <link rel="stylesheet" href="vendor/codemirror/addon/dialog/dialog.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <div>
+        <strong>BIAN Alignment</strong>
+        <span>OpenAPI · protocol 2</span>
+      </div>
+    </div>
+    <nav class="menubar" aria-label="Editor menus">
+      <div class="menu">
+        <button type="button" class="menu-btn" data-menu="file" aria-haspopup="true" aria-expanded="false">File</button>
+        <div class="menu-list" data-menu-list="file" hidden>
+          <button type="button" data-action="import-url">Import URL</button>
+          <button type="button" data-action="import-file">Import File</button>
+          <button type="button" data-action="load-example">Load Example</button>
+          <button type="button" data-action="save-yaml">Save as YAML</button>
+          <button type="button" data-action="save-json">Convert and Save as JSON</button>
+        </div>
+      </div>
+      <div class="menu">
+        <button type="button" class="menu-btn" data-menu="edit" aria-haspopup="true" aria-expanded="false">Edit</button>
+        <div class="menu-list" data-menu-list="edit" hidden>
+          <button type="button" data-action="undo">Undo</button>
+          <button type="button" data-action="redo">Redo</button>
+          <button type="button" data-action="find">Find</button>
+          <button type="button" data-action="replace">Replace</button>
+          <button type="button" data-action="jump">Jump to Line</button>
+          <button type="button" data-action="comment">Toggle Comment</button>
+          <button type="button" data-action="fold">Fold All</button>
+          <button type="button" data-action="unfold">Unfold All</button>
+          <button type="button" data-action="convert-json">Convert to JSON</button>
+          <button type="button" data-action="convert-yaml">Convert to YAML</button>
+          <button type="button" data-action="clear">Clear</button>
+        </div>
+      </div>
+    </nav>
+    <p class="top-note">The map shows which operations received a structural pair. The score summarizes the protocol. Neither one is a business verdict.</p>
+    <div class="top-meta">
+      <span id="worker-pill" class="pill">Checking worker</span>
+      <span id="model-pill" class="pill">Reviewer ranker: not trained</span>
+    </div>
+  </header>
+
+  <div class="workspace" id="workspace">
+    <section class="editor-pane" aria-label="Contract">
+      <div class="pane-bar">
+        <div>
+          <span class="pane-kicker">Contract</span>
+          <strong>OpenAPI Editor</strong>
+        </div>
+        <div class="pane-actions">
+          <label class="btn ghost file-btn">
+            Import
+            <input id="files" type="file" multiple accept=".yaml,.yml,.json">
+          </label>
+          <button id="demo" class="btn ghost" type="button">Example</button>
+          <button id="run" class="btn primary" type="button">Evaluate</button>
+        </div>
+      </div>
+      <div id="file-list" class="file-list" hidden></div>
+      <div class="editor-shell">
+        <textarea id="pasted" spellcheck="false" placeholder="openapi: 3.0.3&#10;info:&#10;  title: Contract&#10;paths: {}"></textarea>
+      </div>
+      <div class="editor-status">
+        <p id="status" class="status" role="status"></p>
+        <p id="cursor-status" class="status">Ln 1, Col 1 · YAML</p>
+      </div>
+      <div id="diagnostics" class="diagnostics" hidden></div>
+    </section>
+
+    <div id="splitter" class="splitter" role="separator" aria-orientation="vertical" aria-label="Resize editor" aria-valuemin="280" aria-valuemax="900" tabindex="0"></div>
+
+    <div id="contract-summary" class="contract-summary" hidden></div>
+
+    <aside class="nav-pane" aria-label="Operation index">
+      <div class="pane-bar light">
+        <div>
+          <span class="pane-kicker">Operations</span>
+          <strong>Index</strong>
+        </div>
+      </div>
+      <div id="filters" class="filters" hidden>
+        <button type="button" class="chip active" data-filter="todas">All</button>
+        <button type="button" class="chip" data-filter="alineada">Aligned pair</button>
+        <button type="button" class="chip" data-filter="no_alineada">Unaligned</button>
+        <button type="button" class="chip" data-filter="corregida">Corrected</button>
+      </div>
+      <nav id="op-nav" class="op-nav">
+        <p class="nav-empty">Evaluate a contract to list its operations.</p>
+      </nav>
+    </aside>
+
+    <section class="result-pane" aria-label="Operation detail">
+      <div class="pane-bar light">
+        <div>
+          <span class="pane-kicker">Detail</span>
+          <strong>Operation and BIAN pair</strong>
+        </div>
+      </div>
+      <div id="result" class="result">
+        <div class="empty">
+          <p class="empty-kicker">No evaluation</p>
+          <h2>Load a contract and click Evaluate</h2>
+          <p>The index lists each operation. The detail shows the BIAN pair from the reported domain and the expert review.</p>
+        </div>
+      </div>
+      <footer class="review-bar">
+        <label>Reviewer
+          <input id="reviewer" type="text" placeholder="Name" autocomplete="name">
+        </label>
+        <button id="train" class="btn ghost" type="button">Train from corrections</button>
+        <p id="train-status" class="status" role="status"></p>
+      </footer>
+    </section>
+  </div>
+  <script src="vendor/codemirror/codemirror.min.js"></script>
+  <script src="vendor/codemirror/mode/yaml/yaml.min.js"></script>
+  <script src="vendor/codemirror/mode/javascript/javascript.min.js"></script>
+  <script src="vendor/codemirror/addon/fold/foldcode.min.js"></script>
+  <script src="vendor/codemirror/addon/fold/foldgutter.min.js"></script>
+  <script src="vendor/codemirror/addon/fold/indent-fold.min.js"></script>
+  <script src="vendor/codemirror/addon/fold/brace-fold.min.js"></script>
+  <script src="vendor/codemirror/addon/fold/comment-fold.min.js"></script>
+  <script src="vendor/codemirror/addon/edit/matchbrackets.min.js"></script>
+  <script src="vendor/codemirror/addon/edit/closebrackets.min.js"></script>
+  <script src="vendor/codemirror/addon/search/searchcursor.min.js"></script>
+  <script src="vendor/codemirror/addon/search/search.min.js"></script>
+  <script src="vendor/codemirror/addon/search/jump-to-line.min.js"></script>
+  <script src="vendor/codemirror/addon/dialog/dialog.min.js"></script>
+  <script src="vendor/codemirror/addon/comment/comment.min.js"></script>
+  <script src="vendor/codemirror/addon/selection/active-line.min.js"></script>
+  <script src="vendor/codemirror/addon/display/placeholder.min.js"></script>
+  <script src="vendor/js-yaml/js-yaml.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -15,7 +15,9 @@
     De qué está hecho el score & En 26 de los 28 archivos con pares, E es el tramo más corto de la media \\
     Dominio fijado, T1 a T14 & Las catorce filas en Nula. Los dos juegos de pesos no cambian ese nivel \\
     Tipología & Estructural en los 61. Semántica en 17, modelado en 13, REST en 7 \\
-    M1, dos especialistas & F1 0,8000 y 0,8485. Kappa 0,51. Sin falso positivo ni falso negativo en común. 14 filas abiertas \\
+    M1 & F1 0,8000 y 0,8485. Kappa 0,51. El tercer especialista cerró 14 filas. F1 0,7059 \\
+    Dispersión de los 61 firmados & Mínimo 0, mediana 0, máximo 0,6066. En los 28 con pares, mediana 0,3325 \\
+    Hardware y minutos, 20 dic 2026 & Apple M3, 8 núcleos, 16 GB. Docker: 8 CPU y 7,651 GiB. 5 min 52 s \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -27,9 +29,10 @@
   \item En T3, T5, T8, T12 y T14 la puerta no abre ningún par contra PaymentOrderInitiation. Esa desalineación, con el dominio fijado, es estructural. La ruta termina en \texttt{payment}, no en \texttt{initiation}.
   \item El procedimiento, sobre los 67 archivos de las carpetas del corpus, informa el dominio de mayor E. 61 firman. Uno queda en Media: la parte II de pagos de Baréin, StandingOrder, 0,61. Dos quedan en Baja: pagos del Reino Unido, StandingOrder, 0,56, y el XPIS de openFinance, PaymentOrderInitiation, 0,55. 58 quedan en Nula. Seis no firman. Ninguno llega a Alta. En 33 archivos firmados ningún dominio abre un par: la desalineación es estructural. Donde hay pares, la mayoría de las operaciones sigue sin par, y el resto se lee como REST, modelado o semántica según la tabla del capítulo III.
   \item El dominio informado no es el de mayor score. En cuentas del Reino Unido, DirectDebit llega a 0,38 y no se informa: se informa VirtualAccount, 0,33, porque su E es mayor. En cinco archivos los otros pesos cambian el nivel. En T1 a T14 no lo cambian.
-  \item Los cortes 0,80 / 0,60 / 0,40 siguen siendo una convención. El protocolo 2, cruzado con Junior Sanchez Encalada y con Daniel Olano Burga, da dos F1: 0,8000 y 0,8485. El kappa es 0,51. No comparten falsos positivos ni falsos negativos. Eso no valida el AlignmentScore.
+  \item Los cortes 0,80 / 0,60 / 0,40 siguen siendo una convención. El protocolo 2, cruzado con Junior Sanchez Encalada y con Daniel Olano Burga, da dos F1: 0,8000 y 0,8485. El kappa es 0,51. No comparten falsos positivos ni falsos negativos. Diomedes Pablo Alejando resolvió las 14 filas. El F1 de M1, con esas decisiones, es 0,7059. No promediamos los dos F1. Eso no valida el AlignmentScore.
   \item T1/T2, T4/T5, T6/T7, T9/T10, T11/T12 y T13/T14 comparten archivo. No son catorce contratos distintos. El YAML de openFinance no se reproduce. Su score sí está en la tabla del procedimiento.
-  \item Las 14 filas de \path{etiquetado/desacuerdos-m1.xlsx} quedan abiertas mientras el asesor siga por designar. No hay F1 único.
+  \item Las 14 filas de \path{etiquetado/desacuerdos-m1.xlsx} quedaron resueltas en \path{etiquetado/desacuerdos-m1-resuelto.xlsx}. El asesor sigue por designar. Esa designación ya no deja abierto el F1 de M1.
+  \item El 20 de diciembre de 2026 la repetición del procedimiento sobre las 13 carpetas del corpus tardó 5 minutos y 52 segundos en un Apple M3 con 8 núcleos y 16 GB, dentro de Docker con 8 CPU y 7,651 GiB. Los scores coincidieron con el 5 de diciembre. No declaramos TRL. No hay despliegue en un banco ni en un host de nube.
 \end{enumerate}
 
 \section{Recomendaciones}
@@ -37,7 +40,8 @@
 \begin{enumerate}
   \item Repetir el procedimiento con \texttt{python} \path{src/corpus/evaluate_contract.py} y la ruta del YAML, o de la carpeta. El corpus de esta tesis ya pasó. Cada archivo firmado tiene dominio informado, score, nivel y tipología.
   \item Payments NZ, Baréin, Chequia, Nebras y openFinance están publicados en internet. Eso alcanza para consultarlos y calcular el score. No autoriza pegar el YAML en la tesis ni volver a publicarlo. El PDF informa el archivo, el dominio y el AlignmentScore. BIAN es Apache-2.0. No leer el YAML de ReBIT como el contrato de cuentas de un banco. No tratar el repositorio de Nebras como el de CBUAE.
-  \item El etiquetado externo de M1 ya está. Falta que el asesor resuelva las 14 filas. Recién ahí hay un F1 único. Esas filas no comparten el error de un lector con el del otro.
-  \item Designar asesor. Las 14 filas de desacuerdo no tienen quién las adjudique.
+  \item El etiquetado externo de M1 ya está, incluidas las 14 filas que resolvió el tercer especialista. Esas filas no compartían el error de un lector con el del otro.
+  \item Designar asesor. La revisión de la tesis sigue pendiente de esa designación.
   \item No meter el YAML de un banco emisor. El procedimiento ya recorre el corpus público contra los 242 dominios. Un archivo nuevo entra por el mismo comando.
+  \item La interfaz local muestra, por operación, si hubo par estructural y, si lo hubo, el coseno MiniLM. No cambia el protocolo 2 ni los scores del 5 de diciembre. El contrato de demostración no entra a la tabla de resultados.
 \end{enumerate}

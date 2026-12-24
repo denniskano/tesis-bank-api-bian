@@ -1,0 +1,11 @@
+.git
+borrador
+latex
+presentacion
+resultados
+corpus
+etiquetado
+fuentes
+**/__pycache__
+**/.terraform
+producto/datos

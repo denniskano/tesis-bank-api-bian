@@ -10,7 +10,7 @@
         Programa: Maestría en Inteligencia Artificial.
   \item \textbf{Lugar:} Universidad Nacional de Ingeniería, Lima, Perú.
   \item \textbf{Duración estimada:} 5 meses (septiembre 2026 -- enero 2027).
-  \item \textbf{Estado de este archivo:} borrador, 5 de diciembre de 2026. Los capítulos que todavía no están redactados llevan el título y la marca de pendiente.
+  \item \textbf{Estado de este archivo:} borrador, 20 de diciembre de 2026. Los scores del corpus siguen siendo la corrida del 5 de diciembre de 2026. Ese 20 de diciembre se midió una repetición: 5 minutos y 52 segundos, Apple M3, 8 núcleos, 16 GB, Docker con 8 CPU y 7,651 GiB. Los scores coincidieron. Las 14 filas de desacuerdo de M1 quedaron resueltas ese mismo día. Los capítulos que todavía no están redactados llevan el título y la marca de pendiente.
 \end{enumerate}
 
 \chapter*{Dedicatoria}
@@ -44,9 +44,9 @@ Queremos saber, antes de integrar, si el YAML de una API bancaria cuenta el mism
 
 En la mesa abrimos el archivo y el dominio. Paths, el \texttt{operationId}, los \texttt{\$ref}. Si el contrato dice \texttt{paymentRequest} y el dominio dice \texttt{PaymentOrder}, esa comparación no produce un número. Sobre esa instancia calculamos S, E y C, y los tres entran en el AlignmentScore.
 
-El 5 de diciembre de 2026 el parser firmó 64 de 70 archivos. Esos 70 son los 67 de las carpetas del corpus más tres Service Domains que T1 a T14 fijan y que también se firman. De esos 67, firman 61. El procedimiento recorre cada uno de esos 61 contra 242 Service Domains e informa el de mayor E. De esos 61, uno queda en Media, dos en Baja y 58 en Nula. Ninguno llega a Alta. Con el dominio fijado, T1 a T14 quedan en Nula. En T1, MiniLM es 0,61 y el score es 0,32: E es 0,06. Dos especialistas etiquetaron la muestra M1. Sus F1 son 0,8000 y 0,8485. No comparten falsos positivos ni falsos negativos. El kappa es 0,51. El F1 único sigue abierto.
+El 5 de diciembre de 2026 el parser firmó 64 de 70 archivos. Esos 70 son los 67 de las carpetas del corpus más tres Service Domains que T1 a T14 fijan y que también se firman. De esos 67, firman 61. El procedimiento recorre cada uno de esos 61 contra 242 Service Domains e informa el de mayor E. De esos 61, uno queda en Media, dos en Baja y 58 en Nula. Ninguno llega a Alta. Con el dominio fijado, T1 a T14 quedan en Nula. En T1, MiniLM es 0,61 y el score es 0,32: E es 0,06. Dos especialistas etiquetaron la muestra M1. Sus F1 son 0,8000 y 0,8485. No comparten falsos positivos ni falsos negativos. El kappa es 0,51. Un tercer especialista, Diomedes Pablo Alejando, resolvió las 14 filas en desacuerdo. Con esas decisiones, el F1 de M1 es 0,7059. No promediamos los dos F1. Ese número no valida el AlignmentScore.
 
-Lo que no entra es el YAML de un banco emisor y el despliegue. El cruce del corpus contra los 242 dominios sí entra. Está en el capítulo III.
+Lo que no entra es el YAML de un banco emisor y el despliegue en un banco. El cruce del corpus contra los 242 dominios sí entra. Está en el capítulo III. El 20 de diciembre de 2026 esa repetición, sobre las 13 carpetas, tardó 5 minutos y 52 segundos en un Apple M3 con Docker. Los scores coincidieron con el 5 de diciembre. Después de esa corrida armamos una interfaz local que envuelve el mismo protocolo 2. Esa interfaz no cambia los números del 5 de diciembre.
 
 \vspace{0.4cm}
 \noindent\textbf{Palabras clave:} OpenAPI; BIAN; AlignmentScore; schema matching; API bancaria; alineación estructural.
@@ -58,7 +58,7 @@ Lo que no entra es el YAML de un banco emisor y el despliegue. El cruce del corp
 % Draft, not closed. Do not treat this as a translation of the Spanish summary.
 % Read it aloud and replace any sentence you would not say in the defense.
 
-On 5 December 2026 the parser signed 64 of 70 files. Those 70 are the 67 files in the corpus folders plus three BIAN service domains that T1--T14 fix and that are also signed. Of the 67, 61 sign. The procedure scores each of those 61 against 242 BIAN service domains and reports the domain with the highest structural score. Of those 61, one is Media, two are Baja and 58 are Nula: Alta, Media, Baja and Nula are the four bands of the protocol. None reaches Alta. With the domain fixed in advance, T1--T14 all sit at Nula. On T1, MiniLM is 0.61 and the score is 0.32, because E is 0.06. Two external raters labeled sample M1. Their F1 values are 0.8000 and 0.8485. They share no false positive and no false negative. Cohen's kappa is 0.51. A single F1 is still open: 14 rows wait for the advisor, who is not yet appointed. An issuing-bank YAML stays outside the study. The corpus scan is the result reported in Chapter III.
+On 5 December 2026 the parser signed 64 of 70 files. Those 70 are the 67 files in the corpus folders plus three BIAN service domains that T1--T14 fix and that are also signed. Of the 67, 61 sign. The procedure scores each of those 61 against 242 BIAN service domains and reports the domain with the highest structural score. Of those 61, one is Media, two are Baja and 58 are Nula: Alta, Media, Baja and Nula are the four bands of the protocol. None reaches Alta. With the domain fixed in advance, T1--T14 all sit at Nula. On T1, MiniLM is 0.61 and the score is 0.32, because E is 0.06. Two external raters labeled sample M1. Their F1 values are 0.8000 and 0.8485. They share no false positive and no false negative. Cohen's kappa is 0.51. A third rater, Diomedes Pablo Alejando, resolved the 14 disputed rows. With those decisions, the M1 F1 is 0.7059. We do not average the two F1 values. That figure does not validate the AlignmentScore. The advisor is still not appointed. An issuing-bank YAML stays outside the study. The corpus scan is the result reported in Chapter III. On 20 December 2026 a repeat of that scan over the 13 corpus folders took 5 minutes and 52 seconds on an Apple M3 with Docker. The scores matched 5 December. A later local interface wraps the same protocol. It does not change those scores.
 
 \vspace{0.4cm}
 \noindent\textbf{Keywords:} OpenAPI; BIAN; AlignmentScore; schema matching; banking API; structural alignment.
@@ -70,4 +70,6 @@ El cruce entre el contrato que publica el banco y el Service Domain que usa el a
 
 Ese número es el AlignmentScore. Sale de tres piezas: parecido de significado (S), correspondencia de la jerarquía REST (E) y cobertura de los conceptos del dominio (C). El objeto es el contrato OpenAPI bancario. El 5 de diciembre el procedimiento puntuó cada archivo firmado del corpus contra la referencia BIAN e informó el dominio de mayor E. De 61 archivos, uno queda en Media, dos en Baja y 58 en Nula.
 
-Los capítulos I y II fijan el objeto y de dónde sale cada score. El III trae el dominio informado, la tipología de los pares, T1 a T14 con el dominio fijado, y la muestra M1. El IV no estira el score de un archivo al de otro.
+En M1, Junior Sanchez Encalada y Daniel Olano Burga etiquetaron 73 filas. Sus F1 son 0,8000 y 0,8485. El kappa es 0,51. Un tercer especialista resolvió las 14 filas en desacuerdo. El F1 de esa lectura es 0,7059. No valida el AlignmentScore.
+
+Los capítulos I y II fijan el objeto y de dónde sale cada score. El III trae el dominio informado, la tipología de los pares, T1 a T14 con el dominio fijado, la muestra M1 y la interfaz local que envuelve el mismo protocolo. El IV no estira el score de un archivo al de otro.

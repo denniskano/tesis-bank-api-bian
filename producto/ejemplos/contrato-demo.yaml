@@ -1,0 +1,73 @@
+openapi: 3.0.3
+info:
+  title: Demo contract
+  version: "1.0.0"
+paths:
+  /accounts:
+    get:
+      operationId: listAccounts
+      summary: List accounts
+      responses:
+        "200":
+          description: Account list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AccountList"
+  /accounts/{accountId}/balances:
+    get:
+      operationId: retrieveAccountBalance
+      summary: Retrieve the balance of one account
+      parameters:
+        - name: accountId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Balance
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Balance"
+  /payments:
+    post:
+      operationId: initiatePayment
+      summary: Initiate a payment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Payment"
+      responses:
+        "201":
+          description: Payment initiated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Payment"
+components:
+  schemas:
+    AccountList:
+      type: object
+      properties:
+        accounts:
+          type: array
+          items:
+            type: string
+    Balance:
+      type: object
+      properties:
+        amount:
+          type: string
+        currency:
+          type: string
+    Payment:
+      type: object
+      properties:
+        amount:
+          type: string
+        creditor:
+          type: string

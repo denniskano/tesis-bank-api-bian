@@ -52,7 +52,7 @@ Cada instancia se nombra con la fuente, el dominio y la versión. T1 es el YAML 
 
 \section{Ámbito y delimitación}
 
-El ámbito es el archivo público, no el banco. La tabla fija sector, artefactos, técnica, geografía y tiempo. Quedan fuera el despliegue, las pruebas de penetración y medir latencia en ejecución.
+El ámbito es el archivo público, no el banco. La tabla fija sector, artefactos, técnica, geografía y tiempo. Quedan fuera el despliegue en un banco, las pruebas de penetración y medir latencia en ejecución.
 
 \begin{table}[H]
   \centering
@@ -74,7 +74,7 @@ El ámbito es el archivo público, no el banco. La tabla fija sector, artefactos
 \section{Alcances y limitaciones}
 \label{sec:alcances}
 
-El procedimiento ya recorre cada archivo firmado del corpus contra los 242 dominios firmados e informa el de mayor E. La tabla separa eso de lo que sigue fuera: el YAML de un banco emisor y el despliegue. El YAML de openFinance no se reproduce. Su score sí está.
+El procedimiento ya recorre cada archivo firmado del corpus contra los 242 dominios firmados e informa el de mayor E. La tabla separa eso de lo que sigue fuera: el YAML de un banco emisor y el despliegue en un banco. La interfaz local no es ese despliegue. El YAML de openFinance no se reproduce. Su score sí está.
 
 \begin{table}[H]
   \centering
@@ -87,10 +87,10 @@ El procedimiento ya recorre cada archivo firmado del corpus contra los 242 domin
     \midrule
     Medir alineación estructural y semántica entre un contrato OpenAPI y un Service Domain & No desplegar APIs \\
     Dejar métricas que otra persona pueda repetir & No sustituir una certificación ni una auditoría legal \\
-    El modelo S, E, C y el AlignmentScore & No desplegar, y no meter el YAML de un banco emisor \\
+    El modelo S, E, C y el AlignmentScore & No desplegar en un banco, y no meter el YAML de un banco emisor \\
     El corpus de contratos públicos del capítulo III & FDX y los PDF sin YAML no entran al parser \\
     Cada archivo firmado contra los 242 dominios, con dominio informado por E & T1 a T14 fijan el dominio de antemano y no sustituyen esa lectura \\
-    Niveles Alta, Media, Baja y Nula, y las cuatro tipologías leídas en los pares & Los cortes son convención. Hay dos F1. No hay F1 único \\
+    Niveles Alta, Media, Baja y Nula, y las cuatro tipologías leídas en los pares & Los cortes son convención. El F1 de M1 no valida el AlignmentScore \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -138,7 +138,7 @@ No las borramos y no añadimos otra. Cada una nombra el producto de un objetivo.
 
 Los factores son decisiones de diseño. Los ratios son los números. En la corrida del 5 de diciembre los factores ya están elegidos: tabla y no grafo, asignación en bloque, seis pesos en E (0,25 / 0,10 / 0,20 / 0,15 / 0,15 / 0,15), S léxico y MiniLM, pesos iguales en el score oficial.
 
-Lo que fijamos nosotros, y no sale de etiquetas, es independiente de diseño: los pesos de E, la puerta, el modelo MiniLM y la regla de C. Lo que sale de la corrida del 5 de diciembre es dependiente de esa corrida. A las 05:40:34 UTC el procedimiento puntúa los 61 archivos firmados contra los 242 dominios e informa el de mayor E: S, E, C, AlignmentScore y nivel. T1 a T14 son la otra pregunta, con el dominio fijado de antemano, y quedan en Nula. Lo que sale del etiquetado es otra dependiente: el veredicto de cada fila de M1, y de ahí la precisión, el recall y el F1 de cada especialista, más el kappa entre ellos. Alta, Media, Baja y Nula no son una variable validada. Son cortes de diseño.
+Lo que fijamos nosotros, y no sale de etiquetas, es independiente de diseño: los pesos de E, la puerta, el modelo MiniLM y la regla de C. Lo que sale de la corrida del 5 de diciembre es dependiente de esa corrida. A las 05:40:34 UTC el procedimiento puntúa los 61 archivos firmados contra los 242 dominios e informa el de mayor E: S, E, C, AlignmentScore y nivel. T1 a T14 son la otra pregunta, con el dominio fijado de antemano, y quedan en Nula. Lo que sale del etiquetado es otra dependiente: el veredicto de cada fila de M1, y de ahí la precisión, el recall y el F1 de cada especialista, el kappa entre ellos, y el F1 de 0,7059 después de que el tercer especialista resolvió las 14 filas. Alta, Media, Baja y Nula no son una variable validada. Son cortes de diseño.
 
 \begin{table}[H]
   \centering
